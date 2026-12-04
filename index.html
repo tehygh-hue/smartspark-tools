@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSpark Tools — free money calculators that actually add up</title>
+<meta name="description" content="Three free calculators: find the subscriptions leaking your paycheck, see what compound interest really does, and split your salary with the 50/30/20 rule. No sign-up, no email.">
+<link rel="canonical" href="https://tehygh-hue.github.io/smartspark-tools/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="SmartSpark Tools — free money calculators">
+<meta property="og:description" content="Subscription leak finder, compound interest simulator, and the 50/30/20 budget splitter. Runs in your browser, nothing to sign up for.">
+<meta property="og:url" content="https://tehygh-hue.github.io/smartspark-tools/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SmartSpark Tools",
+  "url": "https://tehygh-hue.github.io/smartspark-tools/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free subscription leak, compound interest, and 50/30/20 budget calculators."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to the calculators</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/smartspark-tools/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="#leaks">Subscription leaks</a>
+      <a href="#compound">Compound interest</a>
+      <a href="#budget">50/30/20</a>
+      <a href="#picks">Tools we use</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">money, minus the spreadsheet</p>
+      <h1>Most people are leaking <em>$200 a month</em> and calling it normal.</h1>
+      <p class="hero-lead">Three calculators that show you where it goes — the subscriptions you forgot, the years a small monthly deposit buys you, and whether your paycheck is split like you think it is. Free, instant, nothing stored.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#leaks">Find my leak
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#compound">Run the numbers</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No account, no email</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated Dec 2026</span>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Example subscription audit">
+      <p class="eyebrow" style="margin-bottom:.7rem">example audit</p>
+      <div class="row"><span>Streaming (3 services)</span><b>$38.47</b></div>
+      <div class="row"><span>Music + cloud storage</span><b>$14.98</b></div>
+      <div class="row"><span>AI + app subscriptions</span><b>$30.00</b></div>
+      <div class="row"><span>Gym you visit twice a month</span><b>$39.99</b></div>
+      <div class="big"><span>Per year</span><strong class="mono">$1,481</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Invested at 7% for 10 years: <b class="mono" style="color:var(--ink)">$21,366</b> — before you add a single new subscription.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculators</p>
+      <h2>Pick the one that stings.</h2>
+      <p>Every number updates as you type. Nothing is saved, nothing is sent anywhere — reload the page and it is all gone.</p>
+    </div>
+
+    <!-- 01 subscriptions -->
+    <article class="tool" id="leaks">
+      <div class="tool-head">
+        <span class="tool-num">01</span>
+        <div>
+          <h3>The subscription leak</h3>
+          <p>List what renews every month. The total is what you are actually paying for "a few apps".</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="sub-label"><span>What you pay</span><span class="mono">Amount</span></div>
+          <div class="sub-list" id="sub-list">
+            <div class="sub-row">
+              <input type="text" value="Netflix" aria-label="Subscription name">
+              <select class="cycle" aria-label="Billing cycle"><option value="m">/month</option><option value="y">/year</option></select>
+              <div class="input"><span class="pre">$</span><input class="amount" type="number" min="0" step="0.01" value="15.49" aria-label="Amount"></div>
+              <button class="sub-del" type="button" aria-label="Remove subscription">×</button>
+            </div>
+            <div class="sub-row">
+              <input type="text" value="Spotify Premium" aria-label="Subscription name">
+              <select class="cycle" aria-label="Billing cycle"><option value="m">/month</option><option value="y">/year</option></select>
+              <div class="input"><span class="pre">$</span><input class="amount" type="number" min="0" step="0.01" value="11.99" aria-label="Amount"></div>
+              <button class="sub-del" type="button" aria-label="Remove subscription">×</button>
+            </div>
+            <div class="sub-row">
+              <input type="text" value="iCloud+ 200GB" aria-label="Subscription name">
+              <select class="cycle" aria-label="Billing cycle"><option value="m">/month</option><option value="y">/year</option></select>
+              <div class="input"><span class="pre">$</span><input class="amount" type="number" min="0" step="0.01" value="2.99" aria-label="Amount"></div>
+              <button class="sub-del" type="button" aria-label="Remove subscription">×</button>
+            </div>
+            <div class="sub-row">
+              <input type="text" value="ChatGPT Plus" aria-label="Subscription name">
+              <select class="cycle" aria-label="Billing cycle"><option value="m">/month</option><option value="y">/year</option></select>
+              <div class="input"><span class="pre">$</span><input class="amount" type="number" min="0" step="0.01" value="20.00" aria-label="Amount"></div>
+              <button class="sub-del" type="button" aria-label="Remove subscription">×</button>
+            </div>
+            <div class="sub-row">
+              <input type="text" value="Gym membership" aria-label="Subscription name">
+              <select class="cycle" aria-label="Billing cycle"><option value="m">/month</option><option value="y">/year</option></select>
+              <div class="input"><span class="pre">$</span><input class="amount" type="number" min="0" step="0.01" value="39.99" aria-label="Amount"></div>
+              <button class="sub-del" type="button" aria-label="Remove subscription">×</button>
+            </div>
+          </div>
+          <button class="add-row" id="add-sub" type="button">+ Add another subscription</button>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Burning per year</span>
+            <span class="val mono" id="sub-year">$1,086</span>
+          </div>
+          <div class="kv">
+            <div><span>Per month</span><span class="mono" id="sub-month">$90.46</span></div>
+            <div><span>Per week</span><span class="mono" id="sub-week">$20.82</span></div>
+            <div><span>Subscriptions counted</span><span class="mono" id="sub-count">5</span></div>
+            <div class="accent"><span>Same money, invested 10 yrs at 7%</span><span class="mono" id="sub-future">$15,657</span></div>
+          </div>
+          <p class="callout" id="sub-callout">Cancel three of these and you keep <b class="mono">$366</b> a year. That is a flight, not a rounding error.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 compound -->
+    <article class="tool" id="compound">
+      <div class="tool-head">
+        <span class="tool-num">02</span>
+        <div>
+          <h3>Compound interest simulator</h3>
+          <p>What a monthly deposit becomes over time, and how much of it is money you never deposited.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="c-start">Starting amount <small>what you have today</small></label>
+            <div class="input"><span class="pre">$</span><input id="c-start" type="number" min="0" step="100" value="5000"></div>
+          </div>
+          <div class="field">
+            <label for="c-monthly">Monthly deposit <small>automatic transfer</small></label>
+            <div class="input"><span class="pre">$</span><input id="c-monthly" type="number" min="0" step="25" value="400"></div>
+          </div>
+          <div class="field">
+            <label for="c-rate">Expected annual return <small>% — S&amp;P 500 has averaged ~10% nominal</small></label>
+            <div class="input"><span class="pre">%</span><input id="c-rate" type="number" min="0" max="30" step="0.5" value="7"></div>
+          </div>
+          <div class="field">
+            <label for="c-years">Years invested <small id="years-out">25 years</small></label>
+            <input id="c-years" type="range" min="1" max="40" step="1" value="25" style="width:100%;accent-color:var(--accent)">
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Balance at the end</span>
+            <span class="val mono" id="c-final">$352,656</span>
+          </div>
+          <div class="chart-wrap">
+            <svg class="chart" id="c-chart" viewBox="0 0 420 190" role="img" aria-label="Balance growth chart: contributions versus investment growth"></svg>
+          </div>
+          <div class="kv">
+            <div><span>You put in</span><span class="mono" id="c-contrib">$125,000</span></div>
+            <div class="accent"><span>Growth (interest earned)</span><span class="mono" id="c-growth">$227,656</span></div>
+            <div><span>Growth as share of balance</span><span class="mono" id="c-share">65%</span></div>
+          </div>
+          <p class="callout" id="c-callout">Money you deposited is <b>35%</b> of the final balance. The rest is time doing the work.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 budget -->
+    <article class="tool" id="budget">
+      <div class="tool-head">
+        <span class="tool-num">03</span>
+        <div>
+          <h3>50/30/20 paycheck split</h3>
+          <p>Take-home pay in, three buckets out. Adjust the preset if your rent eats more than half.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="b-income">Monthly take-home pay <small>after tax, what lands in your account</small></label>
+            <div class="input"><span class="pre">$</span><input id="b-income" type="number" min="0" step="100" value="5200"></div>
+          </div>
+          <div class="field">
+            <label for="b-preset">Split</label>
+            <div class="input">
+              <select id="b-preset" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                <option value="50,30,20">50 / 30 / 20 — the classic</option>
+                <option value="60,25,15">60 / 25 / 15 — high rent city</option>
+                <option value="55,25,20">55 / 25 / 20 — paying off debt</option>
+                <option value="45,25,30">45 / 25 / 30 — aggressive saver</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Quick reality check</label>
+            <p style="font-size:.84rem;color:var(--muted)">If your rent alone is above the "needs" number, the split is not the problem — the housing cost is. Drop rent in your head and see what is left for food, transport and insurance.</p>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Left to save each month</span>
+            <span class="val mono" id="b-save">$1,040</span>
+          </div>
+          <div class="bars">
+            <div class="bar-item">
+              <div class="bar-top"><span id="b-needs-lbl">Needs · 50%</span><b class="mono" id="b-needs">$2,600</b></div>
+              <div class="bar-track"><div class="bar-fill needs" id="b-needs-bar" style="width:50%"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-top"><span id="b-wants-lbl">Wants · 30%</span><b class="mono" id="b-wants">$1,560</b></div>
+              <div class="bar-track"><div class="bar-fill wants" id="b-wants-bar" style="width:30%"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-top"><span id="b-sav-lbl">Savings · 20%</span><b class="mono" id="b-savings">$1,040</b></div>
+              <div class="bar-track"><div class="bar-fill savings" id="b-sav-bar" style="width:20%"></div></div>
+            </div>
+          </div>
+          <div class="kv">
+            <div><span>Saved per year</span><span class="mono" id="b-year">$12,480</span></div>
+            <div class="accent"><span>That savings, invested 30 yrs at 7%</span><span class="mono" id="b-future">$1,268,770</span></div>
+          </div>
+          <p class="callout">The 50/30/20 rule is a starting point, not a law. What matters is that <b>savings leave the account on payday</b>, before the wants bucket sees the money.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if you want an app for it</p>
+      <h2>Tools worth the $0 tier</h2>
+      <p>You do not need any of these to use the calculators above. When a spreadsheet stops being enough, these are the ones people actually keep using after month two.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">subscription audit</span>
+        <h3>Rocket Money</h3>
+        <p>Finds recurring charges across your linked accounts and can cancel some of them for you. The free tier covers the audit; canceling is what the paid tier sells.</p>
+        <span class="price">Free tier · premium ~$6–12/mo</span>
+        <a href="https://www.rocketmoney.com/" target="_blank" rel="noopener">Visit Rocket Money ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">budgeting</span>
+        <h3>YNAB</h3>
+        <p>Envelope budgeting that forces every dollar into a category. The steepest learning curve here and the one that changes behavior most.</p>
+        <span class="price">~$14.99/mo or $109/yr · 34-day trial</span>
+        <a href="https://www.ynab.com/" target="_blank" rel="noopener">Visit YNAB ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">net worth</span>
+        <h3>Empower (Personal Dashboard)</h3>
+        <p>Free net-worth tracker that pulls 401(k), brokerage and bank accounts into one number. You will get a call from their advisory side eventually.</p>
+        <span class="price">Free dashboard · advisory is paid</span>
+        <a href="https://www.empower.com/" target="_blank" rel="noopener">Visit Empower ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">investing</span>
+        <h3>Fidelity</h3>
+        <p>Zero-commission index funds, no account minimum, and a decent solo 401(k) if you are self-employed. Boring in the way investing should be.</p>
+        <span class="price">$0 account fees · expense ratios apply</span>
+        <a href="https://www.fidelity.com/" target="_blank" rel="noopener">Visit Fidelity ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">cash back</span>
+        <h3>Ibotta</h3>
+        <p>Receipt-scanning cash back on groceries. Small amounts, real money, no monthly fee — best used for a few stores you already shop.</p>
+        <span class="price">Free</span>
+        <a href="https://ibotta.com/" target="_blank" rel="noopener">Visit Ibotta ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">credit report</span>
+        <h3>AnnualCreditReport.com</h3>
+        <p>The only federally authorized site for free weekly reports from all three bureaus. Skip anything that charges a card to "unlock" your score.</p>
+        <span class="price">Free · official</span>
+        <a href="https://www.annualcreditreport.com/" target="_blank" rel="noopener">Visit AnnualCreditReport ↗</a>
+      </article>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;max-width:70ch">Prices and terms are the vendors' and change without notice — check before signing up. Some links on this page may earn a commission in the future; nothing here is a paid placement today, and no tool pays to be listed.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>The three things people get wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Annual vs monthly pricing</h3>
+        <p>A "$120/year" plan is $10 a month, not $120 a month. Mixing the two inflates an audit by 12×, which is why the leak calculator asks for the billing cycle on every row.</p>
+      </div>
+      <div class="guide">
+        <h3>Nominal vs real return</h3>
+        <p>7% nominal with 3% inflation buys about 4% more stuff. The compound simulator shows nominal dollars: subtract inflation from the return box if you want today's purchasing power.</p>
+      </div>
+      <div class="guide">
+        <h3>Order of operations</h3>
+        <p>An employer 401(k) match is an instant 50–100% return, so it beats debt above ~8% and every subscription cancel. Capture the match, then kill high-interest debt, then optimize the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Do you store the numbers I type?</summary>
+        <p>No. Every calculation runs in your browser with JavaScript and disappears when you close the tab. There is no account, no analytics pixel on the inputs, and no server receiving them.</p>
+      </details>
+      <details>
+        <summary>Is a 7% return realistic?</summary>
+        <p>Historically the S&amp;P 500 has returned about 10% a year before inflation (roughly 7% after) over long periods, with brutal stretches in between. It is a reasonable planning number, not a promise — and it assumes you do not sell in a crash.</p>
+      </details>
+      <details>
+        <summary>Why 50/30/20 and not something more detailed?</summary>
+        <p>Because a budget you keep beats a perfect one you abandon. 50% needs, 30% wants, 20% savings is coarse enough to remember and strict enough to force a decision. Once it sticks, move to a zero-based system.</p>
+      </details>
+      <details>
+        <summary>Can I use this for a business?</summary>
+        <p>The compound calculator works for any recurring contribution. The subscription audit works for SaaS stacks too — swap the names and put annual contracts on the /year setting.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/smartspark-tools/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#leaks">Subscription leaks</a>
+        <a href="#compound">Compound interest</a>
+        <a href="#budget">50/30/20</a>
+        <a href="#picks">Tools</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. Returns are hypothetical and not guaranteed; markets lose money in real life. Vendor prices and terms belong to the vendors.</p>
+      <p>© 2026 SmartSpark Tools</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
