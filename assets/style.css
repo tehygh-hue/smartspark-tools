@@ -193,7 +193,7 @@ a { color: inherit; text-decoration: none; }
 .input .pre { color: var(--muted); font-size: .88rem; }
 .input input {
   border: 0; background: transparent; outline: 0; font: inherit; font-size: 1rem; color: var(--ink);
-  width: 100%; font-variant-numeric: tabular-nums;
+  width: 100%; min-width: 0; font-variant-numeric: tabular-nums;
 }
 .input input::-webkit-outer-spin-button, .input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .input input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
@@ -201,7 +201,7 @@ a { color: inherit; text-decoration: none; }
 /* subscription rows */
 
 .sub-list { display: grid; gap: .5rem; }
-.sub-row { display: grid; grid-template-columns: 1fr 108px 88px 28px; gap: .4rem; align-items: center; }
+.sub-row { display: grid; grid-template-columns: 1fr 100px 104px 26px; gap: .4rem; align-items: center; }
 .sub-row input, .sub-row select {
   font: inherit; font-size: .88rem; color: var(--ink); background: var(--bg);
   border: 1px solid var(--line-strong); border-radius: 9px; padding: .45rem .55rem; outline: 0; width: 100%;
