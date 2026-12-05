@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-End Tax Moves Checklist &amp; Calculator (2026) — keep about $2,400 before Dec 31</title>
+<meta name="description" content="Five year-end tax moves worth about $2,400 in a 24% bracket, with a free calculator that shows what each one saves you and the exact December 31 deadline. Built on 2026 IRS limits: 401(k) $24,500, HSA $8,750 family, standard deduction $32,200 joint.">
+<link rel="canonical" href="https://tehygh-hue.github.io/smartspark-tools/year-end-tax/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="Year-End Tax Moves Checklist &amp; Calculator (2026)">
+<meta property="og:description" content="Five moves that keep about $2,400 before December 31 — with the deadline, the exact fix and the number to check for each. Free calculator, nothing stored.">
+<meta property="og:url" content="https://tehygh-hue.github.io/smartspark-tools/year-end-tax/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261205a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Year-End Tax Moves Calculator",
+  "url": "https://tehygh-hue.github.io/smartspark-tools/year-end-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Shows what five year-end tax moves save in a given bracket using 2026 IRS limits: 401(k) top-up, payroll HSA, loss harvesting, charitable bunching, and FSA forfeiture."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://tehygh-hue.github.io/smartspark-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "Year-End Tax Moves", "item": "https://tehygh-hue.github.io/smartspark-tools/year-end-tax/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the deadline for the 401(k) top-up?",
+      "acceptedAnswer": { "@type": "Answer", "text": "December 31, and in practice a few days earlier: the money has to come out of a paycheck, so the deferral election must reach payroll before the last payroll run of the year. Nothing can be added in January for the prior year." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I still contribute to an HSA for 2026 after December 31?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you contribute directly to the HSA yourself you have until the tax filing deadline in April 2027. But you lose the payroll route, which also skips Social Security and Medicare tax (7.65%), so a payroll contribution before December 31 is worth about a third more in a 24% bracket." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does tax-loss harvesting save money at year end?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Realized losses first offset realized gains. Up to $3,000 of leftover net loss can be deducted against ordinary income each year and the rest carries forward. At a 24% marginal rate, $3,000 of harvested loss is about $720 of tax. Watch the wash-sale rule: buying the same or a substantially identical security 30 days before or after the sale cancels the loss." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does charitable giving always lower my tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only if you itemize. With the 2026 standard deduction at $32,200 for joint filers and $16,100 for single filers, a donation only changes the tax bill once your total itemized deductions pass that line. That is why bunching two years of giving into one year, often through a donor-advised fund, works better than giving the same amount every year." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to money left in an FSA at the end of the year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In most plans you forfeit it. Some plans allow a 2½-month grace period or a small carryover, so check your plan documents before December 31. Spending the balance on eligible care, glasses, contacts or eligible dependent care is not a tax trick, it is money you have already set aside." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tax advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an educational estimate based on 2026 federal limits and a flat marginal rate. It ignores phaseouts, state rules, Alternative Minimum Tax and your own plan documents. Verify every figure with your plan or a tax professional before acting on it." }
+    }
+  ]
+}
+</script>
+<style>
+  /* year-end tax page — reuses the shared tokens and components */
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-tax { padding-top: 1.2rem; }
+  .hero-tax h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  /* calculator */
+  .yt-grid { display: grid; grid-template-columns: 1.08fr .92fr; }
+  .yt-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .yt-row:first-of-type { border-top: 0; padding-top: 0; }
+  .yt-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .yt-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .yt-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .yt-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .yt-controls { display: flex; gap: .4rem; align-items: center; }
+  .yt-controls .input { flex: 1; }
+  .yt-controls select {
+    font: inherit; font-size: .84rem; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .5rem; max-width: 48%;
+  }
+  .yt-split { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .yt-out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .yt-out-row span:first-child { color: var(--ink-soft); }
+  .yt-out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--green); flex: none; }
+  .yt-out-row .amt.zero { color: var(--muted); font-weight: 500; }
+  .yt-out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .yt-total-note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+  .yt-bad { background: color-mix(in srgb, var(--red) 10%, transparent); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+
+  /* move cards */
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 96px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  /* deadlines */
+  .deadline-list { display: grid; gap: .1rem; border-left: 2px solid var(--line-strong); padding-left: 1.2rem; margin-top: .6rem; }
+  .deadline-list div { position: relative; padding: .6rem 0; font-size: .9rem; color: var(--ink-soft); }
+  .deadline-list div::before { content: ""; position: absolute; left: -1.53rem; top: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .deadline-list b { color: var(--ink); }
+
+  /* playbook band */
+  .playbook {
+    background: linear-gradient(135deg, var(--card) 0%, var(--accent-wash) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: var(--r-lg); padding: clamp(1.3rem, 3vw, 2rem);
+    display: grid; grid-template-columns: 1.3fr .7fr; gap: 1.4rem; align-items: center;
+  }
+  .playbook h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); margin: .5rem 0 .6rem; }
+  .playbook p { font-size: .92rem; color: var(--ink-soft); }
+  .playbook ul { margin: .7rem 0 0; padding-left: 1.1rem; font-size: .88rem; color: var(--ink-soft); }
+  .playbook li { margin-bottom: .28rem; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; display: block; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+
+  @media (max-width: 960px) {
+    .yt-grid, .playbook { grid-template-columns: 1fr; }
+    .yt-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .yt-split { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/smartspark-tools/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/smartspark-tools/#leaks">Subscription leaks</a>
+      <a href="/smartspark-tools/#compound">Compound interest</a>
+      <a href="/smartspark-tools/#budget">50/30/20</a>
+      <a href="/smartspark-tools/year-end-tax/" aria-current="page">Year-end tax</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<nav class="wrap bcrumb" aria-label="Breadcrumb">
+  <a href="/smartspark-tools/">SmartSpark Tools</a> / Year-end tax moves
+</nav>
+
+<section class="hero hero-tax">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">before december 31</p>
+      <h1>Year-end tax moves: <em>about $2,400</em> is still on the table — but only for a few more weeks.</h1>
+      <p class="hero-lead">Four moves that cut this year's tax and one that stops you forfeiting money you already earned. Each has a hard deadline, an exact fix, and one number to check. The calculator below runs your own bracket against 2026 IRS limits.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Run my numbers
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#checklist">See the checklist</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 2026 IRS limits</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 5 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>401(k) deferral</span><b class="mono">$24,500</b></div>
+        <div><span>HSA · family</span><b class="mono">$8,750</b></div>
+        <div><span>Std. deduction · joint</span><b class="mono">$32,200</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Where $2,400 comes from">
+      <p class="eyebrow" style="margin-bottom:.7rem">the arithmetic</p>
+      <div class="row"><span>401(k) top-up · $1,500</span><b>$360</b></div>
+      <div class="row"><span>Payroll HSA · $2,000</span><b>$633</b></div>
+      <div class="row"><span>Harvest losses · $3,000</span><b>$720</b></div>
+      <div class="row"><span>Bunch giving · $1,200</span><b>$288</b></div>
+      <div class="row"><span>FSA you would forfeit</span><b>$399</b></div>
+      <div class="big"><span>Kept by Dec 31</span><strong class="mono">$2,400</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">A 24% federal bracket, no state tax. Four of the five are tax you stop paying; the FSA line is your own money you stop losing. Change the numbers in the calculator and the total moves.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What your bracket actually keeps</h2>
+      <p>Put in your marginal rate and how much of each move you can still fit in before December 31. Every figure recalculates as you type, and nothing is stored.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Year-end tax move calculator</h3>
+          <p>Estimates the tax saved by each move at a flat marginal rate. No phaseouts, no AMT, no state specifics beyond the rate you type.</p>
+        </div>
+      </div>
+      <div class="tool-body yt-grid">
+        <div class="tool-inputs yt-inputs" style="border-right:1px solid var(--line)">
+          <div class="yt-split" style="margin-bottom:1rem">
+            <div class="field" style="margin-bottom:0">
+              <label for="fed-rate">Federal marginal rate <small>your top bracket</small></label>
+              <div class="input">
+                <select id="fed-rate" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                  <option value="10">10%</option>
+                  <option value="12">12%</option>
+                  <option value="22">22%</option>
+                  <option value="24" selected>24%</option>
+                  <option value="32">32%</option>
+                  <option value="35">35%</option>
+                  <option value="37">37%</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="state-rate">State rate <small>0 if none</small></label>
+              <div class="input"><span class="pre">%</span><input id="state-rate" type="number" min="0" max="15" step="0.1" value="0"></div>
+            </div>
+          </div>
+
+          <div class="yt-row">
+            <div class="yt-rowhead">
+              <span class="yt-dot">1</span>
+              <div><b>401(k) top-up</b><small>extra pre-tax deferral you can still make through payroll</small></div>
+            </div>
+            <div class="yt-controls">
+              <div class="input"><span class="pre">$</span><input id="amt-401" class="amount" type="number" min="0" step="100" value="1500" aria-label="401(k) top-up amount"></div>
+            </div>
+          </div>
+
+          <div class="yt-row">
+            <div class="yt-rowhead">
+              <span class="yt-dot">2</span>
+              <div><b>Payroll HSA contribution</b><small>skips income tax and 7.65% FICA</small></div>
+            </div>
+            <div class="yt-controls">
+              <div class="input"><span class="pre">$</span><input id="amt-hsa" class="amount" type="number" min="0" step="100" value="2000" aria-label="HSA contribution amount"></div>
+              <select id="hsa-cover" aria-label="HSA coverage">
+                <option value="8750" selected>family</option>
+                <option value="4400">self-only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="yt-row">
+            <div class="yt-rowhead">
+              <span class="yt-dot">3</span>
+              <div><b>Losses to harvest</b><small>net capital loss deductible against income, up to $3,000</small></div>
+            </div>
+            <div class="yt-controls">
+              <div class="input"><span class="pre">$</span><input id="amt-loss" class="amount" type="number" min="0" step="100" value="3000" aria-label="Capital losses harvested"></div>
+            </div>
+          </div>
+
+          <div class="yt-row">
+            <div class="yt-rowhead">
+              <span class="yt-dot">4</span>
+              <div><b>Charitable gifts to bunch</b><small>cash you would give anyway, moved into this year</small></div>
+            </div>
+            <div class="yt-controls">
+              <div class="input"><span class="pre">$</span><input id="amt-gift" class="amount" type="number" min="0" step="50" value="1200" aria-label="Charitable gifts"></div>
+            </div>
+          </div>
+
+          <div class="yt-row">
+            <div class="yt-rowhead">
+              <span class="yt-dot">5</span>
+              <div><b>FSA balance still unspent</b><small>use it or lose it — this line is cash, not a deduction</small></div>
+            </div>
+            <div class="yt-controls">
+              <div class="input"><span class="pre">$</span><input id="amt-fsa" class="amount" type="number" min="0" step="10" value="399" aria-label="Unspent FSA balance"></div>
+            </div>
+          </div>
+
+          <p style="font-size:.75rem;color:var(--muted);margin-top:.8rem;line-height:1.5">Amounts are capped at the 2026 limit where a limit applies: 401(k) $24,500 (plus $8,000 catch-up at 50+), HSA $8,750 family / $4,400 self-only (plus $1,000 at 55+), losses $3,000 against ordinary income. Gifts are only deductible if you itemize.</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Kept before Dec 31</span>
+            <span class="val mono" id="yt-total">$2,400</span>
+          </div>
+          <div>
+            <div class="yt-out-row"><span>401(k) top-up<em id="yt-401-pct">24% of $1,500</em></span><span class="amt" id="yt-401">$360</span></div>
+            <div class="yt-out-row"><span>Payroll HSA<em id="yt-hsa-pct">31.65% — income tax + FICA</em></span><span class="amt" id="yt-hsa">$633</span></div>
+            <div class="yt-out-row"><span>Loss harvesting<em id="yt-loss-pct">24% of $3,000</em></span><span class="amt" id="yt-loss">$720</span></div>
+            <div class="yt-out-row"><span>Charitable bunching<em id="yt-gift-pct">24% of $1,200 · itemizers only</em></span><span class="amt" id="yt-gift">$288</span></div>
+            <div class="yt-out-row"><span>FSA not forfeited<em>100% of the balance — your money</em></span><span class="amt" id="yt-fsa">$399</span></div>
+          </div>
+          <div class="kv">
+            <div><span>Tax you stop paying</span><span class="mono" id="yt-tax">$2,001</span></div>
+            <div><span>Cash you stop losing</span><span class="mono" id="yt-cash">$399</span></div>
+            <div><span>Effective rate on the taxed portion</span><span class="mono" id="yt-eff">24.0%</span></div>
+          </div>
+          <p class="callout" id="callout">A 24% bracket keeps <b class="mono">$2,400</b> of the $2,400 above — $2,001 of it is tax that never gets withheld, $399 is FSA money you would otherwise hand back.</p>
+          <p class="yt-total-note">Same money invested for 20 years at 7%: <b class="mono" id="yt-future">$9,290</b>. That is the real cost of skipping the checklist, not just the tax.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the five moves</p>
+      <h2>Why each one costs you, the fix, and the number to check</h2>
+      <p>Read this against your own pay stub, HSA balance and brokerage statement. The calculator estimates the tax; these cards tell you where to look.</p>
+    </div>
+
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · Top up the 401(k) before the last paycheck</h3><span class="move-chip">deadline dec 31</span></div>
+        <dl>
+          <dt>Why it costs</dt>
+          <dd>Every dollar you did not defer this year is taxed at your top rate today. In a 24% bracket that is <b>24¢ handed over per dollar</b> you could have kept working for you — and you cannot go back and fix it in January.</dd>
+          <dt>The fix</dt>
+          <dd>Log into the plan recordkeeper today, set the deferral to a dollar amount that finishes the year at the limit, and confirm the change lands <b>before the final payroll run</b>. Payroll cutoffs are often 3–5 business days early.</dd>
+          <dt>The number</dt>
+          <dd>Year-to-date deferrals on your latest pay stub versus <b>$24,500</b> (2026 limit; <b>$32,500</b> at 50+, <b>$35,750</b> at 60–63). The gap is the most you can still add.</dd>
+          <dt>Watch out</dt>
+          <dd>The match is calculated per paycheck at many employers, so a huge December deferral can cost you match if you front-load and hit the cap early. Ask payroll how the match is trued up.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · Move the HSA contribution onto payroll</h3><span class="move-chip">deadline dec 31</span></div>
+        <dl>
+          <dt>Why it costs</dt>
+          <dd>An HSA funded from your bank account saves income tax. The same money routed through payroll also skips Social Security and Medicare — <b>7.65%</b> — which is why $2,000 is worth $633 in a 24% bracket instead of $480.</dd>
+          <dt>The fix</dt>
+          <dd>Change the payroll HSA election, not just a bank transfer. If your employer deposits a lump sum, ask HR whether a one-time payroll deduction is possible before year end.</dd>
+          <dt>The number</dt>
+          <dd>Contributions year-to-date (yours plus your employer's) versus <b>$8,750</b> family or <b>$4,400</b> self-only for 2026, plus <b>$1,000</b> if you are 55 or older.</dd>
+          <dt>Watch out</dt>
+          <dd>HSA money can only be used for qualified medical costs, and you need an eligible high-deductible plan. Direct contributions can still be made until the April 2027 filing deadline — but you permanently lose the FICA piece.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · Harvest the losses you are already sitting on</h3><span class="move-chip">deadline dec 31</span></div>
+        <dl>
+          <dt>Why it costs</dt>
+          <dd>A paper loss does nothing for you until it is realized. Realized losses offset realized gains first, and up to <b>$3,000</b> of what is left can be deducted against ordinary income — about <b>$720</b> in a 24% bracket. The rest carries forward.</dd>
+          <dt>The fix</dt>
+          <dd>Sell the position that is below cost, then move the proceeds into something you actually want to hold. Do not buy the same or a substantially identical fund for 30 days.</dd>
+          <dt>The number</dt>
+          <dd>Unrealized losses in taxable accounts, and realized gains you have already booked this year. Compare the two before selling — losses only help net of gains.</dd>
+          <dt>Watch out</dt>
+          <dd>The wash-sale rule counts purchases in your IRA and your spouse's accounts too. Selling for a loss and rebuying inside a retirement account kills the deduction.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · Bunch two years of giving into one</h3><span class="move-chip">deadline dec 31</span></div>
+        <dl>
+          <dt>Why it costs</dt>
+          <dd>With the 2026 standard deduction at <b>$32,200</b> joint or <b>$16,100</b> single, small annual gifts usually disappear under the line and save nothing. Giving the same total in one year clears the line and saves real tax.</dd>
+          <dt>The fix</dt>
+          <dd>Give this year's gift plus next year's early, or open a donor-advised fund and fund two or three years at once, then grant from it later. A card gift counts when it is charged; a check counts when it is mailed.</dd>
+          <dt>The number</dt>
+          <dd>Your total itemized deductions this year (mortgage interest, state taxes up to the cap, gifts) versus the standard deduction for your filing status. If you are below the line, bunching is what gets you over it.</dd>
+          <dt>Watch out</dt>
+          <dd>Cash gifts to public charities are deductible up to 60% of AGI. Gifts of appreciated stock are often better — the gain escapes tax entirely — but the transfer must be completed before the broker's cutoff on Dec 31.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>5 · Spend the FSA before it evaporates</h3><span class="move-chip">deadline dec 31</span></div>
+        <dl>
+          <dt>Why it costs</dt>
+          <dd>Health and dependent-care FSAs are use-it-or-lose-it in most plans. The money is already out of your paycheck, so an unspent balance is a <b>100% loss</b>, not a deduction you missed.</dd>
+          <dt>The fix</dt>
+          <dd>Book the dentist, the optometrist, contacts, glasses, eligible OTC items, or eligible dependent care before the deadline. Some plans allow a 2½-month grace period or a small carryover — check the plan document, not the rumor.</dd>
+          <dt>The number</dt>
+          <dd>Your remaining balance and your plan's deadline rules. If the plan has a grace period, the real cutoff may be mid-March, but claims paperwork still has a hard cut.</dd>
+          <dt>Watch out</dt>
+          <dd>Keep the receipts. An FSA is an accountable plan — no substantiation, no reimbursement, and cards get auto-suspended until the documentation arrives.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">not december 31</p>
+      <h2>Three dates people miss</h2>
+    </div>
+    <div class="deadline-list">
+      <div><b>Dec 31 — the solo 401(k) plan has to exist.</b> If you are self-employed and want to defer 2026 profit, the plan document must be signed by December 31. The contribution itself can wait until you file.</div>
+      <div><b>Jan 15, 2027 — Q4 estimated tax.</b> If you are paid on 1099 or had a big capital gain, the fourth quarter payment is due in mid-January. Missing it triggers an underpayment penalty even if you pay everything in April.</div>
+      <div><b>Apr 15, 2027 — the last chance for IRA and direct HSA money.</b> Roth or traditional IRA contributions for 2026 (<b>$7,500</b>, plus <b>$1,100</b> at 50+) and direct HSA deposits can be made until the filing deadline. The 401(k) cannot.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">the paid version</p>
+        <h2>The 6-page playbook, if you want the moves on paper</h2>
+        <p>Everything above, written as a December sprint you can print: the five moves with the exact fix and the number to check, a move tracker, and a 60-second AI tax check with a copy-paste prompt.</p>
+        <ul>
+          <li>The 401(k) top-up — $360 on $1,500</li>
+          <li>The payroll HSA — $633 on $2,000</li>
+          <li>Harvest the losses — $720 on $3,000</li>
+          <li>Bunch your giving — $288 on $1,200</li>
+          <li>The FSA deadline — the $399 you never get back</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">PDF, 6 pages. Same 2026 limits used on this page (IRS Notice 2025-67, Rev. Proc. 2025-19 and 2025-32).</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">$6.99</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh.gumroad.com/l/year-end-tax-moves-playbook" target="_blank" rel="noopener">Get the playbook</a>
+        <small>Instant download on Gumroad · refunds per Gumroad's policy</small>
+        <small><a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener" style="text-decoration:underline">Watch the 60-second breakdown ↗</a></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="picks">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the other side of the ledger</p>
+      <h2>Tax is one line. The power bill is every month.</h2>
+      <p>Year-end moves are worth about $2,400 once. Cutting the bill side is worth that again every year. Two cheap, verified gadgets we use for it — no subscription, and none of them are tax-deductible.</p>
+    </div>
+    <div class="rec-grid" style="grid-template-columns:repeat(2,1fr)">
+      <article class="rec">
+        <span class="tagline">power bill audit</span>
+        <h3>Tuya WiFi Energy Monitor Plug</h3>
+        <p>Track phantom wattage and find the appliance running all night. Select the <b>US plug</b> option at checkout — 4.9★ · 3,000+ sold.</p>
+        <span class="price">~$25.49 · AliExpress (affiliate)</span>
+        <a href="https://s.click.aliexpress.com/e/_c38niCS9" target="_blank" rel="sponsored noopener">Check price on AliExpress ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">lights that switch themselves</span>
+        <h3>USB-C Motion Sensor LED Light</h3>
+        <p>Closet, hallway and garage lighting that never stays on all night. Rechargeable over USB-C; 4.7★ · 50,000+ sold.</p>
+        <span class="price">~$2.33–8.04 · AliExpress (affiliate)</span>
+        <a href="https://s.click.aliexpress.com/e/_c4XkMCfX" target="_blank" rel="sponsored noopener">Check price on AliExpress ↗</a>
+      </article>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;max-width:78ch">
+      <b>Affiliate disclosure:</b> the AliExpress links above are affiliate links. If you buy through them, SmartSpark Tools may earn a commission at no extra cost to you; the price you pay is unchanged. Prices, ratings and availability are the seller's and vary by region and by new-user offers. These are consumer gadgets, not tax advice and not deductible business expenses unless you genuinely use them for a business — in which case talk to your accountant.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What is the deadline for the 401(k) top-up?</summary>
+        <p>December 31, and in practice a few days earlier: the money has to come out of a paycheck, so the deferral election must reach payroll before the last run of the year. There is no January version of this move — unlike an IRA, a 401(k) deferral cannot be made for a year that has closed.</p>
+      </details>
+      <details>
+        <summary>Can I still contribute to an HSA for 2026 after December 31?</summary>
+        <p>Yes, if you contribute directly, you have until the April 2027 filing deadline. What you lose is the payroll route, which also skips the 7.65% Social Security and Medicare tax. That is why the same $2,000 is worth about $633 in a 24% bracket through payroll and only $480 from your bank account.</p>
+      </details>
+      <details>
+        <summary>How does tax-loss harvesting actually save money?</summary>
+        <p>Realized losses offset realized gains first. Up to $3,000 of leftover net loss is deductible against ordinary income each year, and the remainder carries forward. At 24%, $3,000 is about $720. The catch is the wash-sale rule: buying the same or a substantially identical security within 30 days before or after the sale — including in an IRA — cancels the loss.</p>
+      </details>
+      <details>
+        <summary>Does charitable giving always lower my tax?</summary>
+        <p>Only if you itemize. With the 2026 standard deduction at $32,200 joint and $16,100 single, a gift changes nothing until your total itemized deductions pass that line. Bunching two or three years of giving into one, often through a donor-advised fund, is what makes the deduction real for most people.</p>
+      </details>
+      <details>
+        <summary>What happens to money left in an FSA at year end?</summary>
+        <p>In most plans you forfeit it. Some plans allow a 2½-month grace period or a small carryover, so read the plan document before December 31. Spending the balance on eligible care is not a trick — it is money already deducted from your paychecks.</p>
+      </details>
+      <details>
+        <summary>Is this tax advice?</summary>
+        <p>No. It is an educational estimate using a flat marginal rate and the 2026 federal limits. It ignores phaseouts, AMT, state-specific rules and your plan documents. Verify every figure with your plan administrator or a tax professional before you move money.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/smartspark-tools/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators and a December tax checklist for people who would rather see the number than read a 40-page personal finance book.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/smartspark-tools/#leaks">Subscription leaks</a>
+        <a href="/smartspark-tools/#compound">Compound interest</a>
+        <a href="/smartspark-tools/#budget">50/30/20</a>
+        <a href="/smartspark-tools/year-end-tax/">Year-end tax</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. Figures use 2026 federal limits (IRS Notice 2025-67, Rev. Proc. 2025-19, Rev. Proc. 2025-32) and a flat marginal rate. Vendor prices and terms belong to the vendors; some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 5 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var btn = $('theme-toggle');
+  btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var FICA = 0.0765;
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(x) { return (Math.round(x * 1000) / 10).toString() + '%'; }
+
+  function calc() {
+    var f = parseFloat($('fed-rate').value) / 100;
+    var s = (parseFloat($('state-rate').value) || 0) / 100;
+    var rate = f + s;
+
+    var k401 = Math.min(num('amt-401'), 24500);
+    var hsaCap = parseFloat($('hsa-cover').value);
+    var hsa = Math.min(num('amt-hsa'), hsaCap);
+    var loss = Math.min(num('amt-loss'), 3000);
+    var gift = num('amt-gift');
+    var fsa = num('amt-fsa');
+
+    var v401 = k401 * rate;
+    var vHsa = hsa * (rate + FICA);
+    var vLoss = loss * rate;
+    var vGift = gift * rate;
+    var tax = v401 + vHsa + vLoss + vGift;
+    var total = tax + fsa;
+
+    $('yt-401').textContent = money(v401);
+    $('yt-hsa').textContent = money(vHsa);
+    $('yt-loss').textContent = money(vLoss);
+    $('yt-gift').textContent = money(vGift);
+    $('yt-fsa').textContent = money(fsa);
+    $('yt-total').textContent = money(total);
+    $('yt-tax').textContent = money(tax);
+    $('yt-cash').textContent = money(fsa);
+    $('yt-eff').textContent = pct(total > 0 ? tax / (k401 + hsa + loss + gift) : 0);
+
+    $('yt-401-pct').textContent = pct(rate) + ' of ' + money(k401) + (k401 < num('amt-401') ? ' (capped)' : '');
+    $('yt-hsa-pct').textContent = pct(rate + FICA) + ' — income tax + FICA';
+    $('yt-loss-pct').textContent = pct(rate) + ' of ' + money(loss) + (loss < num('amt-loss') ? ' (only $3,000 counts)' : '');
+    $('yt-gift-pct').textContent = pct(rate) + ' of ' + money(gift) + ' · itemizers only';
+
+    ['yt-401', 'yt-hsa', 'yt-loss', 'yt-gift', 'yt-fsa'].forEach(function (id) {
+      $(id).classList.toggle('zero', $(id).textContent === '$0');
+    });
+
+    var c = $('callout');
+    if (total <= 0) {
+      c.innerHTML = 'Put an amount in on the left. Every move you skip is money that stays with the tax office or the forfeited FSA balance.';
+    } else {
+      c.innerHTML = 'You keep <b class="mono">' + money(total) + '</b> by December 31 — <b class="mono">' + money(tax) +
+        '</b> is tax that never leaves your paycheck, <b class="mono">' + money(fsa) + '</b> is money you stop forfeiting.';
+    }
+
+    // future value of the total, monthly compounding, 20 years at 7%
+    var m = 0.07 / 12, n = 240, fv = total * Math.pow(1 + m, n);
+    $('yt-future').textContent = money(fv);
+  }
+
+  ['fed-rate', 'state-rate', 'amt-401', 'amt-hsa', 'hsa-cover', 'amt-loss', 'amt-gift', 'amt-fsa'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
