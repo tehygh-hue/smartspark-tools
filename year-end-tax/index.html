@@ -352,7 +352,7 @@
           <div class="kv">
             <div><span>Tax you stop paying</span><span class="mono" id="yt-tax">$2,001</span></div>
             <div><span>Cash you stop losing</span><span class="mono" id="yt-cash">$399</span></div>
-            <div><span>Effective rate on the taxed portion</span><span class="mono" id="yt-eff">24.0%</span></div>
+            <div><span>Moved before Dec 31</span><span class="mono" id="yt-moved">$7,700</span></div>
           </div>
           <p class="callout" id="callout">A 24% bracket keeps <b class="mono">$2,400</b> of the $2,400 above — $2,001 of it is tax that never gets withheld, $399 is FSA money you would otherwise hand back.</p>
           <p class="yt-total-note">Same money invested for 20 years at 7%: <b class="mono" id="yt-future">$9,290</b>. That is the real cost of skipping the checklist, not just the tax.</p>
@@ -590,7 +590,7 @@
   var FICA = 0.0765;
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-  function pct(x) { return (Math.round(x * 1000) / 10).toString() + '%'; }
+  function pct(x) { return (Math.round(x * 10000) / 100).toString() + '%'; }
 
   function calc() {
     var f = parseFloat($('fed-rate').value) / 100;
@@ -619,7 +619,7 @@
     $('yt-total').textContent = money(total);
     $('yt-tax').textContent = money(tax);
     $('yt-cash').textContent = money(fsa);
-    $('yt-eff').textContent = pct(total > 0 ? tax / (k401 + hsa + loss + gift) : 0);
+    $('yt-moved').textContent = money(k401 + hsa + loss + gift);
 
     $('yt-401-pct').textContent = pct(rate) + ' of ' + money(k401) + (k401 < num('amt-401') ? ' (capped)' : '');
     $('yt-hsa-pct').textContent = pct(rate + FICA) + ' — income tax + FICA';
