@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSA Use-It-or-Lose-It Calculator 2026: What Is Left Before December 31</title>
+<meta name="description" content="A health FSA is prepaid spending, not savings — and the balance expires December 31. Free calculator: unspent balance, the $680 carryover cap, the grace-period date, the forfeit, what it cost you in take-home pay, and the daily spend that clears it.">
+<link rel="canonical" href="https://tehygh-hue.github.io/smartspark-tools/fsa-deadline-calc/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4142537581424114" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="FSA Use-It-or-Lose-It Calculator 2026: What Is Left Before December 31">
+<meta property="og:description" content="The 2026 health FSA limit is $3,400 and only $680 of it can follow you into 2027. See what your own balance forfeits, what that costs in take-home pay, and how much to spend per day to clear it.">
+<meta property="og:url" content="https://tehygh-hue.github.io/smartspark-tools/fsa-deadline-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261205a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FSA Use-It-or-Lose-It Deadline Calculator 2026",
+  "url": "https://tehygh-hue.github.io/smartspark-tools/fsa-deadline-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Takes a 2026 health FSA election and what has been claimed so far, applies the plan's carryover or grace-period rule, and shows the balance left, the forfeiture at the deadline, the days remaining, the daily spend needed to clear it, and the take-home cost of losing it."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://tehygh-hue.github.io/smartspark-tools/" },
+    { "@type": "ListItem", "position": 2, "name": "FSA deadline calculator", "item": "https://tehygh-hue.github.io/smartspark-tools/fsa-deadline-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens to the money left in my FSA on December 31?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the plan's rule, and there are only three possibilities. No rule: the balance is forfeited and stays with the plan, which may use it to offset administration costs or spread it across participants. Carryover: up to $680 of unused 2026 money moves into 2027. Grace period: expenses incurred through March 15, 2027 can be paid from the 2026 balance. A plan can offer the carryover or the grace period, never both, and it can offer neither." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reduce my FSA election in December to stop over-contributing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. A health FSA election is irrevocable for the plan year except for a change in status — marriage, divorce, birth or adoption, a spouse losing coverage, a change from full-time to part-time, a move that changes plan availability — and the new election must be consistent with the event. Running out of time in December is not a qualifying event, so the only lever left is spending the balance before the deadline." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the whole annual election available at the start of the year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Under the uniform coverage rule a health FSA must make the full annual election available from the first day of the plan year, even though the money is deducted across 12 months. That is why a January surgery can be paid from an account that has two payrolls in it — and why a December balance is often larger than people expect." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a grace period and a run-out period?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The grace period extends when you can incur expenses: it moves the spending deadline from December 31 to March 15. The run-out period extends when you can submit claims for expenses you already incurred, and it is usually 90 days after the plan year ends. A plan with no grace period still normally lets you file a 2026 receipt in January or February, so a missing receipt is not the same as a missed expense." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are over-the-counter medicines FSA eligible again?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since the CARES Act took effect in 2020, over-the-counter drugs and medicines no longer need a prescription, and menstrual care products became eligible. Sunscreen with SPF 15 or higher, first aid supplies, bandages, thermometers, blood pressure monitors, contact lens solution, reading glasses and hearing aids are eligible too. Vitamins and supplements used for general health, toothpaste, gym memberships and cosmetic procedures generally are not." }
+    },
+    {
+      "@type": "Question",
+      "name": "If I spend the balance on things I do not need, have I beaten the deadline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You have recovered part of it, not all of it. The tax break happened at payroll: the money went in before income tax and FICA, so $1,000 of FSA money cost about $653 of take-home pay in the 22% bracket with a 5% state tax. Spending it on something you would have bought anyway recovers the full value; spending it on something you would never buy recovers the cash cost but hands you an item you did not want. Forfeiting it recovers nothing, which is why the last-minute list should still be things you will actually use." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tax advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is arithmetic on the figures you type, using the 2026 limits and the plan rule you select. Your plan's summary description controls the carryover, grace period, run-out and eligibility rules, and your own bracket, state tax and FICA situation decide the take-home figure. Confirm anything you are about to rely on with your plan administrator or a tax professional." }
+    }
+  ]
+}
+</script>
+<style>
+  /* FSA page — reuses the shared tokens and components */
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-fsa { padding-top: 1.2rem; }
+  .hero-fsa h1 { font-size: clamp(2.05rem, 4.5vw, 3.3rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  /* calculator */
+  .fs-grid { display: grid; grid-template-columns: 1.08fr .92fr; }
+  .fs-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .fs-row:first-of-type { border-top: 0; padding-top: 0; }
+  .fs-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .fs-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .fs-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .fs-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .fs-controls { display: flex; gap: .4rem; align-items: center; }
+  .fs-controls .input { flex: 1; }
+  .fs-split { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .fs-out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .fs-out-row span:first-child { color: var(--ink-soft); }
+  .fs-out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--red); flex: none; }
+  .fs-out-row .amt.good { color: var(--green); }
+  .fs-out-row .amt.zero { color: var(--muted); font-weight: 500; }
+  .fs-out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .fs-total-note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+  /* explainer cards */
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 96px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  /* rate table */
+  .rate-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .3rem; }
+  .rate-table th, .rate-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rate-table th:first-child, .rate-table td:first-child { text-align: left; }
+  .rate-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  /* eligible / not eligible two-column list */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: .4rem; }
+  .list-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.25rem; }
+  .list-card h3 { font-size: .95rem; margin-bottom: .5rem; }
+  .list-card ul { margin: 0; padding-left: 1.1rem; font-size: .87rem; color: var(--ink-soft); }
+  .list-card li { margin-bottom: .3rem; }
+  .list-card.yes { border-top: 2px solid var(--green); }
+  .list-card.no { border-top: 2px solid var(--red); }
+
+  /* deadline list */
+  .deadline-list { display: grid; gap: .1rem; border-left: 2px solid var(--line-strong); padding-left: 1.2rem; margin-top: .6rem; }
+  .deadline-list div { position: relative; padding: .6rem 0; font-size: .9rem; color: var(--ink-soft); }
+  .deadline-list div::before { content: ""; position: absolute; left: -1.53rem; top: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .deadline-list b { color: var(--ink); }
+
+  /* playbook band */
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; display: block; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+
+  @media (max-width: 960px) {
+    .fs-grid, .playbook { grid-template-columns: 1fr; }
+    .fs-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .fs-split { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: 1fr; }
+    .rate-table { font-size: .78rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/smartspark-tools/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/smartspark-tools/#leaks">Subscription leaks</a>
+      <a href="/smartspark-tools/year-end-tax/">Year-end tax</a>
+      <a href="/smartspark-tools/holiday-money-traps/">Holiday traps</a>
+      <a href="/smartspark-tools/bonus-tax-calc/">Bonus tax</a>
+      <a href="/smartspark-tools/side-hustle-tax/">Side hustle tax</a>
+      <a href="/smartspark-tools/fsa-deadline-calc/" aria-current="page">FSA deadline</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<nav class="wrap bcrumb" aria-label="Breadcrumb">
+  <a href="/smartspark-tools/">SmartSpark Tools</a> / FSA deadline calculator
+</nav>
+
+<section class="hero hero-fsa">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">health FSA · December deadline</p>
+      <h1>That FSA balance is not savings. It is prepaid care with an <em>expiry date</em>, and the money already left your paycheck.</h1>
+      <p class="hero-lead">The 2026 health FSA limit is $3,400, the carryover cap is $680, and the spending deadline is December 31 — or March 15, 2027 if the plan has a grace period. Enter what you elected and what you have claimed, and see exactly what is about to evaporate.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Check my balance
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#why">Why December decides it</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 2026 IRS figures</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 11 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>2026 FSA limit</span><b class="mono">$3,400</b></div>
+        <div><span>Carryover cap</span><b class="mono">$680</b></div>
+        <div><span>Spend-by date</span><b class="mono">Dec 31, 2026</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="$3,400 election with $1,950 claimed, carryover plan">
+      <p class="eyebrow" style="margin-bottom:.7rem">$3,400 elected · $1,950 claimed · $680 carryover</p>
+      <div class="row"><span>Still in the account</span><b>$1,450</b></div>
+      <div class="row"><span>Appointments already booked</span><b>−$600</b></div>
+      <div class="row"><span>Moves into 2027 (cap $680)</span><b>$680</b></div>
+      <div class="row"><span>Forfeited on Dec 31</span><b>−$170</b></div>
+      <div class="big"><span>Take-home pay that bought nothing</span><strong class="mono">$111</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">At a 22% federal bracket with 5% state and 7.65% FICA, $170 of pre-tax money cost $111 of spendable pay. A plan with no carryover forfeits $850 instead — $555 of take-home.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What is left, how many days, and what it costs to lose it</h2>
+      <p>Six inputs. The calculator applies the 2026 limits ($3,400 election, $680 carryover), the plan rule you pick, and your own tax rate — then shows the forfeiture in face value and in take-home pay, and the amount to spend per remaining day to clear the balance.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>FSA deadline and forfeiture calculator</h3>
+          <p>Election, claimed and planned spending in; forfeiture, days left and daily burn rate out. Federal marginal rate plus FICA only — local taxes and wage-based phaseouts are not modeled.</p>
+        </div>
+      </div>
+      <div class="tool-body fs-grid">
+        <div class="tool-inputs fs-inputs" style="border-right:1px solid var(--line)">
+          <div class="fs-split" style="margin-bottom:1rem">
+            <div class="field" style="margin-bottom:0">
+              <label for="rule">Plan rule at year end <small>check the summary plan description</small></label>
+              <div class="input">
+                <select id="rule" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                  <option value="carry" selected>Carryover up to $680</option>
+                  <option value="grace">Grace period to Mar 15, 2027</option>
+                  <option value="lose">Use it or lose it — nothing carries</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="fed">Federal marginal rate</label>
+              <div class="input">
+                <select id="fed" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                  <option value="10">10%</option>
+                  <option value="12">12%</option>
+                  <option value="22" selected>22%</option>
+                  <option value="24">24%</option>
+                  <option value="32">32%</option>
+                  <option value="35">35%</option>
+                  <option value="37">37%</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs-row">
+            <div class="fs-rowhead">
+              <span class="fs-dot">1</span>
+              <div><b>Annual election for 2026</b><small>your own plan year, from the open-enrollment confirmation — $3,400 is the 2026 maximum</small></div>
+            </div>
+            <div class="fs-controls">
+              <div class="input"><span class="pre">$</span><input id="election" class="amount" type="number" min="0" step="50" value="3400" aria-label="Annual FSA election for 2026"></div>
+            </div>
+          </div>
+
+          <div class="fs-row">
+            <div class="fs-rowhead">
+              <span class="fs-dot">2</span>
+              <div><b>Spent or claimed so far</b><small>debit-card swipes plus reimbursed claims, from the plan app's balance screen</small></div>
+            </div>
+            <div class="fs-controls">
+              <div class="input"><span class="pre">$</span><input id="claimed" class="amount" type="number" min="0" step="50" value="1950" aria-label="Amount spent or claimed so far"></div>
+            </div>
+          </div>
+
+          <div class="fs-row">
+            <div class="fs-rowhead">
+              <span class="fs-dot">3</span>
+              <div><b>Eligible care you already know is coming</b><small>the cleaning, the contacts, the January refill you can move up — money you would spend anyway</small></div>
+            </div>
+            <div class="fs-controls">
+              <div class="input"><span class="pre">$</span><input id="planned" class="amount" type="number" min="0" step="50" value="600" aria-label="Eligible spending already planned before the deadline"></div>
+            </div>
+          </div>
+
+          <div class="fs-row">
+            <div class="fs-rowhead">
+              <span class="fs-dot">4</span>
+              <div><b>State income tax rate</b><small>0 if your state has no income tax; the rate on this slice of income</small></div>
+            </div>
+            <div class="fs-controls">
+              <div class="input"><span class="pre">%</span><input id="state-rate" type="number" min="0" max="15" step="0.1" value="5" aria-label="State income tax rate"></div>
+            </div>
+          </div>
+
+          <p style="font-size:.75rem;color:var(--muted);margin-top:.8rem;line-height:1.5">2026 figures used: health FSA contribution limit <b>$3,400</b>, maximum carryover <b>$680</b> into 2027, grace period 2&nbsp;months and 15&nbsp;days (to <b>March 15, 2027</b>), dependent care FSA exclusion <b>$7,500</b> per household (<b>$3,750</b> married filing separately), commuter transit and parking <b>$340</b> a month. FICA on wages is 7.65%. A plan may offer the carryover or the grace period, never both (IRS Rev. Proc. 2025-32, amended by P.L. 119-21).</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Lost at the deadline</span>
+            <span class="val mono" id="fs-forfeit">$170</span>
+          </div>
+          <div>
+            <div class="fs-out-row"><span>Balance in the account<em id="fs-balance-note">$3,400 elected − $1,950 claimed</em></span><span class="amt" id="fs-balance">$1,450</span></div>
+            <div class="fs-out-row"><span>Care you already planned<em>appointments, refills, contacts</em></span><span class="amt good" id="fs-planned">−$600</span></div>
+            <div class="fs-out-row"><span id="fs-roll-label">Moves into 2027</span><em id="fs-roll-note">carryover cap $680</em><span class="amt good" id="fs-roll">$680</span></div>
+            <div class="fs-out-row"><span>Eligible through the deadline<em id="fs-deadline-note">20 days to Dec 31, 2026</em></span><span class="amt" id="fs-forfeit2">−$170</span></div>
+          </div>
+          <div class="kv">
+            <div><span>Days left to spend it</span><span class="mono" id="fs-days">20</span></div>
+            <div><span>Spend per day to clear it</span><span class="mono" id="fs-perday">$8.50</span></div>
+            <div><span>FSA discount vs paying cash</span><span class="mono" id="fs-discount">34.7%</span></div>
+            <div class="accent"><span>Take-home cost of the forfeit</span><span class="mono" id="fs-takehome">$111</span></div>
+          </div>
+
+          <div class="callout" id="fs-callout">
+            <b>$170 is forfeited on December 31, 2026.</b> That is $111 of take-home pay that bought nothing — $8.50 a day of eligible spending would have cleared it, and $600 of planned care plus the $680 carryover already absorbs most of the balance.
+          </div>
+          <p class="fs-total-note" id="fs-foot">The forfeit stays with the plan; it is not refunded to you and it is not deductible. The $680 that does carry is spent before the new election, which is why the carryover is worth more than it looks.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">five things a December balance hides</p>
+      <h2>Why the forfeiture is worse than it looks, and smaller than the pharmacy receipt suggests</h2>
+      <p>One is a tax break already spent. One is a lock with no December key. Two are deadline rules people confuse. And the last is the only decision you actually make this month.</p>
+    </div>
+
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · You already paid for it — the forfeit is a refund you never get</h3><span class="move-chip">pre-tax, pre-FICA</span></div>
+        <dl>
+          <dt>Where the money went</dt>
+          <dd>The contribution came out of payroll before federal income tax, state income tax and the <b>7.65%</b> FICA line. At a 22% bracket with a 5% state tax, <b>$1,000</b> in the account cost <b>$653</b> of take-home pay.</dd>
+          <dt>Why that matters now</dt>
+          <dd>The discount is already banked. Unspent money is not "free money about to vanish" — it is <b>your own $653</b> sitting in an account that closes, and forfeiting it returns nothing.</dd>
+          <dt>Where forfeitures go</dt>
+          <dd>To the plan, not to you. An employer may use forfeited amounts to offset administration costs or spread them across participants. There is no year-end refund, and the loss is <b>not deductible</b> on your return.</dd>
+          <dt>What to do</dt>
+          <dd>Treat the balance as a prepaid credit with an expiry date. The measure of a good December purchase is not "was it on sale" but "would I have bought it anyway at full price".</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · The election is locked — December is not a qualifying event</h3><span class="move-chip">irrevocable</span></div>
+        <dl>
+          <dt>The rule</dt>
+          <dd>A health FSA election is <b>irrevocable</b> for the plan year. It changes only with a change in status — marriage, divorce, birth or adoption, a spouse losing coverage, full-time to part-time, a move that changes plan availability — and the new election must match the event.</dd>
+          <dt>What is not an event</dt>
+          <dd>Realizing in December you elected too much. Running short of money. Wanting the cash instead. None of these reopen the election, so the only lever left is spending.</dd>
+          <dt>The one exception</dt>
+          <dd>Some plans allow a small <b>mid-year election change</b> or a grace-period extension passed after the fact — rare, and only if the plan document says so. Ask the administrator in writing rather than assuming.</dd>
+          <dt>What to do</dt>
+          <dd>Note the number you could not spend and elect that much less in the 2027 open enrollment happening right now. Two years of the same over-election is the expensive pattern, not one.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · Carryover or grace period — the plan has one, never both</h3><span class="move-chip">$680 vs March 15</span></div>
+        <dl>
+          <dt>Carryover</dt>
+          <dd>Up to <b>$680</b> of unused 2026 money moves into 2027 and is spent on next year's care. Any balance above that is forfeited at midnight on December 31. The cap is a per-plan figure for plans that adopt it.</dd>
+          <dt>Grace period</dt>
+          <dd>Instead of rolling money forward, the plan extends when you can <b>incur</b> expenses: through <b>March 15, 2027</b> for a calendar-year plan. There is no cap because nothing is carried — the balance simply stays spendable for 2½ more months.</dd>
+          <dt>No rule at all</dt>
+          <dd>Many plans adopt neither, and then December 31 is absolute. If you cannot find the rule, it is not a carryover plan until the summary plan description says it is.</dd>
+          <dt>What to do</dt>
+          <dd>Look for "carryover", "grace period" or "run-out" in the SPD or the plan app's FAQ. That one line changes the answer by hundreds of dollars — the calculator above switches between all three.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · Run-out is not a grace period</h3><span class="move-chip">filing vs incurring</span></div>
+        <dl>
+          <dt>The difference</dt>
+          <dd>The <b>grace period</b> moves the date by which you must <b>incur</b> an expense. The <b>run-out period</b> moves the date by which you may <b>submit</b> a claim for an expense already incurred — usually about <b>90 days</b> after the plan year ends.</dd>
+          <dt>Why people lose money to it</dt>
+          <dd>A December 28 dentist visit is fully eligible, but the claim filed on February 1 needs the run-out window. Missing that window forfeits money you legitimately spent, which is a much worse feeling than forfeiting money you never used.</dd>
+          <dt>The receipts problem</dt>
+          <dd>Debit-card swipes can be audited for up to a year. An itemized receipt or explanation of benefits takes ten seconds to save in December and cannot be recreated in June.</dd>
+          <dt>What to do</dt>
+          <dd>File December claims in the first week of January, not the last week of March, and keep the EOB until the plan confirms the claim is paid.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>5 · The December haul is a value decision, not a discount</h3><span class="move-chip">spend well, not fast</span></div>
+        <dl>
+          <dt>What the discount is</dt>
+          <dd>Spending $1,000 through the FSA costs <b>$653</b> of take-home pay at 22% + 5% + FICA. That discount exists whether you spend the money in March or on December 31 — so a December purchase is not "34% off", it is converting a prepaid credit into goods.</dd>
+          <dt>How to rank a last-minute purchase</dt>
+          <dd>Something you were going to buy at full price anyway is a <b>100% recovery</b>. Something you would only buy because the balance expires is a partial recovery — you get the item, and the cash cost was real. Both beat forfeiting; only the first is a win.</dd>
+          <dt>Where the balance usually hides</dt>
+          <dd>An unfiled claim, a copay paid on a personal card, a dependent's care you paid in cash, prescription sunglasses, a planned dental crown moved into December, or a January refill you can fill three weeks early.</dd>
+          <dt>What to do</dt>
+          <dd>Exhaust the real care first, then the durable eligible items below, and leave the shelf of "FSA store" gadgets alone. Buying $400 of things you will not use is not a tax strategy; it is a $261 spend with extra steps.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">do the math once</p>
+      <h2>What $100 of care actually costs, by bracket</h2>
+      <p>Pre-tax through the FSA, the same $100 of care leaves more in your pocket the higher the bracket — because both the income tax and the 7.65% FICA are avoided. The 5% state column shows a mid-tax state.</p>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="rate-table">
+        <thead>
+          <tr><th>Federal bracket</th><th>Discount (fed + FICA)</th><th>Discount (+5% state)</th><th>Cash cost of $100 of care</th><th>Cash cost, +5% state</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12%</td><td>19.7%</td><td>24.7%</td><td>$80.35</td><td>$75.35</td></tr>
+          <tr><td>22%</td><td>29.7%</td><td>34.7%</td><td>$70.35</td><td>$65.35</td></tr>
+          <tr><td>24%</td><td>31.7%</td><td>36.7%</td><td>$68.35</td><td>$63.35</td></tr>
+          <tr><td>32%</td><td>39.7%</td><td>44.7%</td><td>$60.35</td><td>$55.35</td></tr>
+          <tr><td>35%</td><td>42.7%</td><td>47.7%</td><td>$57.35</td><td>$52.35</td></tr>
+          <tr><td>37%</td><td>44.7%</td><td>49.7%</td><td>$55.35</td><td>$50.35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.9rem;max-width:78ch">The comparison is against paying cash for the same care with after-tax money — not against the standard medical deduction, which only counts spending above <b>7.5%</b> of AGI and only if you itemize. That is why the FSA wins for anyone with predictable care: it is a discount on every dollar, not a deduction on the last few.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the eligible shelf</p>
+      <h2>What the balance can legitimately buy in December</h2>
+      <p>Since the CARES Act took effect in 2020, over-the-counter medicines and menstrual products are eligible without a prescription. The rest of the list has been eligible all along — it is just boring enough that people forget it in December.</p>
+    </div>
+    <div class="two-col">
+      <div class="list-card yes">
+        <h3>Usually eligible</h3>
+        <ul>
+          <li>Copays, coinsurance and deductibles for dental, vision, medical and prescriptions</li>
+          <li>Contact lenses, solution, prescription sunglasses and reading glasses</li>
+          <li>Dental cleanings, fillings, crowns, orthodontia and the retainer you keep putting off</li>
+          <li>Over-the-counter medicines, pain relievers, allergy and cold medicine, no prescription needed</li>
+          <li>Sunscreen with SPF 15 or higher, first aid supplies, bandages, thermometers, blood pressure monitors</li>
+          <li>Menstrual care products, pregnancy tests, breast pumps and lactation supplies</li>
+          <li>Hearing aids and batteries, and smoking-cessation products</li>
+          <li>Dependent care, if it is a DCFSA: daycare, after-school care, a nanny or day camp for a child under 13</li>
+        </ul>
+      </div>
+      <div class="list-card no">
+        <h3>Usually not eligible</h3>
+        <ul>
+          <li>Vitamins, supplements and herbal products used for general health</li>
+          <li>Toothpaste, toothbrushes and most general hygiene items</li>
+          <li>Gym memberships, fitness classes and athletic shoes, unless a specific plan rule or a medical necessity letter covers them</li>
+          <li>Cosmetic procedures, teeth whitening and elective surgery that is not medically necessary</li>
+          <li>Premiums for other health coverage, and long-term care insurance</li>
+          <li>Anything bought for someone who is not your tax dependent, unless the plan specifically allows it</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;max-width:78ch">Your plan's own list controls, and a few items sit on the line — a tinted moisturizer with SPF may be cosmetic, an air purifier may need a letter of medical necessity, and a weight-loss program usually needs a diagnosis. A debit card that works at a store does not prove the item is eligible; the claim has to survive an audit.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calendar</p>
+      <h2>Five dates that decide an FSA year</h2>
+    </div>
+    <div class="deadline-list">
+      <div><b>Now — open enrollment for 2027.</b> Most employers close elections in November or early December. The number you cannot spend this year is the number to subtract from next year's election, not a reason to elect the same amount again.</div>
+      <div><b>Dec 31, 2026 — the last day to incur expenses</b> on a calendar-year plan without a grace period. The transaction date is what counts: a debit-card swipe on December 31 is in, a January 4 appointment is not.</div>
+      <div><b>Dec 31, 2026 — the final payroll of the year.</b> That is the last contribution deducted from your pay. Check the stub against the election: a mid-year raise can leave you short of the full amount, and an over-deduction cannot be reversed.</div>
+      <div><b>Mar 15, 2027 — the grace-period deadline</b>, if the plan adopted one. Expenses incurred through this date can be paid from the 2026 balance, which makes January and February the second chance to use it.</div>
+      <div><b>Typically Mar 31, 2027 — the run-out deadline</b> for submitting 2026 claims, about 90 days after the plan year ends. The exact date is in the plan document; missing it forfeits care you already paid for.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">the paid version</p>
+        <h2>Your day job's December moves, on paper</h2>
+        <p>The five December moves that keep more of 2026's pay, with the exact fix and the number to check: the 401(k) top-up, the payroll HSA, loss harvesting, bunching gifts and the FSA deadline — including why the FSA is the only one of the five that cannot be fixed after December 31.</p>
+        <ul>
+          <li>401(k) top-up — $360 kept on $1,500 in a 24% bracket</li>
+          <li>Payroll HSA — $633 on $2,000, income tax plus FICA (W-2 only)</li>
+          <li>Loss harvesting — $720 on $3,000</li>
+          <li>Bunching gifts — $288 on $1,200, itemizers only</li>
+          <li>The FSA deadline — the $399 you never get back</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">PDF, 6 pages, including a move tracker. Same 2026 limits used on this page (IRS Notice 2025-67, Rev. Proc. 2025-19, Rev. Proc. 2025-32).</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">$6.99</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh.gumroad.com/l/year-end-tax-moves-playbook" target="_blank" rel="noopener">Get the playbook</a>
+        <small>Instant download on Gumroad · refunds per Gumroad's policy</small>
+        <small><a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener" style="text-decoration:underline">Watch the 60-second breakdown ↗</a></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" id="picks">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if the balance is still there on Dec 20</p>
+      <h2>Three eligible things people actually keep using</h2>
+      <p>Ranked by how likely you are to need them in 2027 anyway. Every one of these is a durable item, not a December gadget: the point is that the money recovers at full value instead of evaporating.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the one you will use in 2027</span>
+        <h3>Blood pressure monitor</h3>
+        <p>An upper-arm cuff with a memory log is the standard home monitor, FSA eligible without a prescription, and useful for anyone with a family history — the kind of purchase that survives past the plan year.</p>
+        <span class="price">~$25–$60 · Amazon (affiliate)</span>
+        <a href="https://www.amazon.com/s?k=fsa+eligible+blood+pressure+monitor&tag=smartspark20-20" target="_blank" rel="sponsored noopener">See options on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the boring annual one</span>
+        <h3>First aid and wound care refill</h3>
+        <p>Bandages, gauze, antiseptic, a thermometer, an instant cold pack — all eligible, all consumed, and all something a house runs out of. This is the cleanest way to spend a small balance with no waste.</p>
+        <span class="price">~$15–$40 · Amazon (affiliate)</span>
+        <a href="https://www.amazon.com/s?k=fsa+eligible+first+aid+kit&tag=smartspark20-20" target="_blank" rel="sponsored noopener">See options on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the one people forget is eligible</span>
+        <h3>Sunscreen SPF 50</h3>
+        <p>Any sunscreen with SPF 15 or higher is an eligible expense, which makes it the easiest way to clear a leftover $40. Buy the size you will actually finish by summer rather than a five-pack.</p>
+        <span class="price">~$10–$25 · Amazon (affiliate)</span>
+        <a href="https://www.amazon.com/s?k=fsa+eligible+sunscreen+spf+50&tag=smartspark20-20" target="_blank" rel="sponsored noopener">See options on Amazon ↗</a>
+      </article>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;max-width:78ch">
+      <b>Affiliate disclosure:</b> the Amazon links above are affiliate links (Store ID smartspark20-20). If you buy through them, SmartSpark Tools may earn a commission at no extra cost to you; the price you pay is unchanged. Prices and availability are the seller's. Eligibility is decided by your plan, not by the seller's "FSA eligible" label — keep the receipt in case the claim is audited.
+    </p>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:1rem">Also on the site: <a href="/smartspark-tools/year-end-tax/" style="text-decoration:underline">the year-end tax move calculator</a> for the December 31 decisions, <a href="/smartspark-tools/bonus-tax-calc/" style="text-decoration:underline">the bonus tax calculator</a> if a December bonus is landing, <a href="/smartspark-tools/side-hustle-tax/" style="text-decoration:underline">the side hustle tax calculator</a> for 1099 income, and <a href="/smartspark-tools/holiday-money-traps/" style="text-decoration:underline">the holiday spending traps</a> for the other half of December.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What happens to the money left in my FSA on December 31?</summary>
+        <p>It follows the plan's rule, and there are only three. No rule: the balance is forfeited and stays with the plan, which may use it for administration costs or spread it across participants. Carryover: up to $680 of 2026 money moves into 2027. Grace period: expenses incurred through March 15, 2027 can be paid from the 2026 balance. A plan may offer the carryover or the grace period, never both, and many offer neither.</p>
+      </details>
+      <details>
+        <summary>Can I lower my election in December to stop over-contributing?</summary>
+        <p>No. A health FSA election is irrevocable for the plan year except for a change in status — marriage, divorce, birth or adoption, a spouse losing coverage, a move from full-time to part-time, a change in plan availability — and the new election has to be consistent with the event. Deciding in December that you elected too much is not one of them.</p>
+      </details>
+      <details>
+        <summary>Why is the whole $3,400 available in January?</summary>
+        <p>Because of the uniform coverage rule: a health FSA must make the full annual election available from the first day of the plan year, even though the money is deducted over 12 months. It protects people who need care early in the year — and it is why a large December balance can exist even when you have contributed most of the election.</p>
+      </details>
+      <details>
+        <summary>Are over-the-counter medicines eligible again?</summary>
+        <p>Yes. Since the CARES Act took effect in 2020, OTC drugs and medicines no longer need a prescription, and menstrual care products became eligible. Sunscreen with SPF 15 or higher, first aid supplies, thermometers, blood pressure monitors, contact lens solution and hearing aids are eligible too. Vitamins and supplements for general health, toothpaste, gym memberships and cosmetic procedures generally are not.</p>
+      </details>
+      <details>
+        <summary>What if I quit or change jobs in December?</summary>
+        <p>Your participation generally ends on your last day of employment, and what happens to the remaining balance depends on the plan: some allow claims for expenses incurred while covered, some extend COBRA continuation that lets you keep spending the election at your own cost, and some forfeit it. Ask the plan administrator the week you give notice, not in January.</p>
+      </details>
+      <details>
+        <summary>Does a dependent care FSA work the same way?</summary>
+        <p>The deadline mechanics are similar, but the money is only for care of a qualifying child under 13 or a dependent who cannot care for themselves, and the 2026 exclusion is $7,500 per household ($3,750 married filing separately). Care has to be provided during the plan year for the expense to count, and a DCFSA has no carryover — only a grace period, if the plan adopted one.</p>
+      </details>
+      <details>
+        <summary>Is this tax advice?</summary>
+        <p>No. It is arithmetic from the inputs you type, using the 2026 limits and the plan rule you select. Your plan's summary description controls the carryover, grace period, run-out and eligibility rules, and your own bracket, state tax and FICA situation decide the take-home figure. Confirm anything you plan to rely on with your plan administrator or a tax professional.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/smartspark-tools/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators and a December tax checklist for people who would rather see the number than read a 40-page personal finance book.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/smartspark-tools/#leaks">Subscription leaks</a>
+        <a href="/smartspark-tools/#compound">Compound interest</a>
+        <a href="/smartspark-tools/#budget">50/30/20</a>
+        <a href="/smartspark-tools/year-end-tax/">Year-end tax</a>
+        <a href="/smartspark-tools/fed-rate-hike/">Fed rate hike</a>
+        <a href="/smartspark-tools/holiday-money-traps/">Holiday traps</a>
+        <a href="/smartspark-tools/bonus-tax-calc/">Bonus tax</a>
+        <a href="/smartspark-tools/side-hustle-tax/">Side hustle tax</a>
+        <a href="/smartspark-tools/fsa-deadline-calc/">FSA deadline</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. Figures use 2026 federal limits (IRS Rev. Proc. 2025-32, amended by P.L. 119-21). Your plan's summary plan description controls carryover, grace period and eligibility. Vendor prices and terms belong to the vendors; some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 11 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var btn = $('theme-toggle');
+  btn.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var CARRYOVER_CAP = 680;   // 2026 unused amount that may move into 2027
+  var FICA = 0.0765;         // employee Social Security 6.2% + Medicare 1.45%
+  var DEADLINE = { lose: '2026-12-31', carry: '2026-12-31', grace: '2027-03-15' };
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function cents(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pct(x) { return (Math.round(x * 1000) / 10).toFixed(1) + '%'; }
+
+  function daysUntil(iso) {
+    var now = new Date();
+    var p = iso.split('-');
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var target = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    return Math.round((target - today) / 86400000);
+  }
+
+  function calc() {
+    var rule = $('rule').value;
+    var fedRate = (parseFloat($('fed').value) || 0) / 100;
+    var stateRate = (parseFloat($('state-rate').value) || 0) / 100;
+    var election = num('election');
+    var claimed = Math.min(num('claimed'), election);
+    var planned = num('planned');
+
+    var balance = Math.max(0, election - claimed);
+    var afterPlanned = Math.max(0, balance - planned);
+    var rolled = rule === 'carry' ? Math.min(afterPlanned, CARRYOVER_CAP) : 0;
+    var forfeit = Math.max(0, afterPlanned - rolled);
+    var days = daysUntil(DEADLINE[rule]);
+    var perDay = days > 0 ? forfeit / days : forfeit;
+    var discount = fedRate + stateRate + FICA;
+    var takeHome = forfeit * (1 - discount);
+    var deadlineText = rule === 'grace' ? 'Mar 15, 2027' : 'Dec 31, 2026';
+
+    $('fs-forfeit').textContent = money(forfeit);
+    $('fs-forfeit2').textContent = forfeit > 0 ? '−' + money(forfeit) : '$0';
+    $('fs-balance').textContent = money(balance);
+    $('fs-planned').textContent = planned > 0 ? '−' + money(planned) : '$0';
+    $('fs-roll').textContent = money(rolled);
+    $('fs-roll-label').textContent = rule === 'carry' ? 'Moves into 2027' : 'Carries into 2027';
+    $('fs-roll-note').textContent = rule === 'carry'
+      ? 'carryover cap ' + money(CARRYOVER_CAP)
+      : (rule === 'grace' ? 'a grace-period plan carries nothing' : 'this plan carries nothing');
+    $('fs-balance-note').textContent = money(election) + ' elected − ' + money(claimed) + ' claimed';
+    $('fs-deadline-note').textContent = days > 0
+      ? days + (days === 1 ? ' day' : ' days') + ' to ' + deadlineText
+      : 'the deadline has passed';
+    $('fs-days').textContent = days > 0 ? String(days) : '0';
+    $('fs-perday').textContent = days > 0 ? cents(perDay) : '—';
+    $('fs-discount').textContent = pct(discount);
+    $('fs-takehome').textContent = money(takeHome);
+
+    ['fs-balance', 'fs-planned', 'fs-forfeit2'].forEach(function (id) {
+      $(id).classList.toggle('zero', $(id).textContent === '$0');
+    });
+    $('fs-planned').classList.toggle('good', planned > 0);
+    $('fs-roll').classList.toggle('good', rolled > 0);
+
+    var c = $('fs-callout');
+    if (election <= 0) {
+      c.innerHTML = 'Put your election in on the left. The 2026 health FSA limit is <b class="mono">$3,400</b>, and whatever the plan does not spend or carry by the deadline is gone.';
+    } else if (balance <= 0) {
+      c.innerHTML = '<b>Nothing is at risk — the election is fully spent.</b> That is the clean outcome: no forfeiture, no forced December shopping, and the tax break was captured at payroll all year.';
+    } else if (forfeit <= 0 && rule === 'carry') {
+      c.innerHTML = '<b>Nothing forfeits.</b> ' + money(planned) + ' of planned care plus the ' + money(rolled) +
+        ' carryover absorbs the whole ' + money(balance) + ' balance — but only if the planned care actually happens before ' + deadlineText + '.';
+    } else if (forfeit <= 0) {
+      c.innerHTML = '<b>Nothing forfeits.</b> The planned care covers the entire remaining balance before ' + deadlineText + '.';
+    } else if (days <= 0) {
+      c.innerHTML = '<b>' + money(forfeit) + ' was forfeited.</b> The spending deadline has passed; the only money still recoverable is a 2026 claim filed inside the plan\'s run-out period. That is worth a call to the administrator.';
+    } else {
+      c.innerHTML = '<b>' + money(forfeit) + ' is forfeited on ' + deadlineText + '.</b> That is ' + money(takeHome) +
+        ' of take-home pay that bought nothing — ' + cents(perDay) + ' a day of eligible spending would have cleared it' +
+        (rule === 'grace' ? ', and the grace period is the only reason there are ' + days + ' days left instead of 20.' : '.');
+    }
+
+    $('fs-foot').innerHTML = rule === 'lose'
+      ? 'This plan carries nothing forward, so every unspent dollar is forfeited at midnight. The forfeit stays with the plan, is not refunded to you and is not deductible.'
+      : (rule === 'carry'
+          ? 'The forfeit stays with the plan; it is not refunded to you and it is not deductible. The ' + money(rolled) +
+            ' that does carry is spent before the new election, which is why the carryover is worth more than it looks.'
+          : 'The grace period moves the deadline for incurring an expense; it does not carry money forward and it does not extend the run-out period for filing a 2026 claim, which is usually about 90 days after December 31. The exact dates are in the plan document.');
+  }
+
+  ['rule', 'fed', 'election', 'claimed', 'planned', 'state-rate'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
