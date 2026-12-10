@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tehygh-hue.github.io/smartspark-tools/sitemap.xml
+Sitemap: https://smartspark-tools.dynv6.net/sitemap.xml
