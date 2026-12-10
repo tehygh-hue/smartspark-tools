@@ -753,8 +753,10 @@
     $('fs-foot').innerHTML = rule === 'lose'
       ? 'This plan carries nothing forward, so every unspent dollar is forfeited at midnight. The forfeit stays with the plan, is not refunded to you and is not deductible.'
       : (rule === 'carry'
-          ? 'The forfeit stays with the plan; it is not refunded to you and it is not deductible. The ' + money(rolled) +
-            ' that does carry is spent before the new election, which is why the carryover is worth more than it looks.'
+          ? (rolled > 0
+              ? 'The forfeit stays with the plan; it is not refunded to you and it is not deductible. The ' + money(rolled) +
+                ' that does carry is spent before the new election, which is why the carryover is worth more than it looks.'
+              : 'Nothing moves into 2027 here, so anything unspent is forfeited: it stays with the plan, is not refunded to you and is not deductible.')
           : 'The grace period moves the deadline for incurring an expense; it does not carry money forward and it does not extend the run-out period for filing a 2026 claim, which is usually about 90 days after December 31. The exact dates are in the plan document.');
   }
 
