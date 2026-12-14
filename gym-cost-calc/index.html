@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Membership Cost per Visit Calculator (2027): Fees, Notice and the January Curve</title>
+<meta name="description" content="$39.99 a month is $480 a year — until the enrollment fee, the annual maintenance fee and the cancellation notice make it $588. Free calculator: true annual cost, cost per visit, break-even visits against a day pass, cost to cancel, and what your January attendance really bought.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/gym-cost-calc/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="Gym Membership Cost per Visit — What the Contract Really Costs">
+<meta property="og:description" content="True annual cost with the enrollment fee and the annual maintenance fee, cost per visit at the attendance you actually keep, break-even against a day pass, and the cost of cancelling in January.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/gym-cost-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261214a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gym Membership Cost per Visit Calculator",
+  "url": "https://smartspark-tools.dynv6.net/gym-cost-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Takes a gym plan's price, enrollment fee, annual maintenance fee, cancellation notice and the visits you actually make, and returns the true annual cost, effective monthly cost, cost per visit, break-even visits against a day pass, and the cost of cancelling now."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Gym cost per visit", "item": "https://smartspark-tools.dynv6.net/gym-cost-calc/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a gym membership really cost per year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add the monthly price times twelve to the enrollment fee and the annual maintenance fee, and add one month for a notice period you may have to serve. A $39.99 monthly plan with a $49 enrollment fee and a $59 annual fee is $587.88 for the year, which is $48.99 a month rather than $39.99." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many visits make a gym membership worth it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Compare the true annual cost with the day pass or drop-in class price. If the year costs $588 and a day pass is $20, you need about 30 visits to break even — roughly two and a half visits a month. Below that, paying per visit is cheaper; well above it, the membership is the better deal and the more you go the cheaper each session gets." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my gym cost more than the price on the sign?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because of three charges the sign often leaves out: an enrollment or initiation fee charged once, an annual maintenance or facility fee charged once a year and usually billed in a specific month, and a cancellation notice period of 30 days or a final billing month. There can also be a price-increase clause that takes effect after the first term, and paid-in-full plans are usually non-refundable." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it better to pay monthly or in full for the year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In full, only when the discount is real and you are confident you will still be going in month eleven. Paid-in-full plans typically save 5–15 percent and are usually non-refundable, so the downside of quitting in April is the whole remaining balance, not one month's notice. Monthly costs a little more and keeps the exit cheap — which, for a January signup, is the option that matches the risk." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost to cancel a gym membership?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually one more month, because most contracts require 30 days' written notice, and some require notice in person or by certified mail rather than by email. Annual fees already paid are normally not refunded, and a paid-in-full membership is normally not refundable at all. Read the cancellation clause before you sign, not in March — the clause, not the price, is what decides how expensive quitting is." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are gym attendance statistics reliable?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Treat published attendance and dropout figures as marketing or survey numbers of unknown method, and use your own instead. The calculator asks for the visits you made in the first two months and the visits you expect for the rest of the year, so the answer comes from your behaviour rather than an industry average." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Gym cost page — reuses the shared tokens and components */
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-gym { padding-top: 1.2rem; }
+  .hero-gym h1 { font-size: clamp(2.05rem, 4.5vw, 3.3rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  .gym-grid { display: grid; grid-template-columns: 1.05fr .95fr; }
+  .gym-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .gym-row:first-of-type { border-top: 0; padding-top: 0; }
+  .gym-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .gym-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .gym-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .gym-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .gym-controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .gym-controls .input { flex: 1; min-width: 110px; }
+  .gym-split { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .gym-out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .gym-out-row span:first-child { color: var(--ink-soft); }
+  .gym-out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); flex: none; }
+  .gym-out-row .amt.cost { color: var(--red); }
+  .gym-out-row .amt.good { color: var(--green); }
+  .gym-out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .gym-note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  .rate-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .3rem; }
+  .rate-table th, .rate-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rate-table th:first-child, .rate-table td:first-child { text-align: left; }
+  .rate-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; display: block; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+
+  @media (max-width: 960px) {
+    .gym-grid, .playbook { grid-template-columns: 1fr; }
+    .gym-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .gym-split { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Subscription leaks</a>
+      <a href="/#budget">50/30/20</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/" aria-current="page">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Gym cost per visit</nav></div>
+
+<section class="hero hero-gym">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">january contract · the annual one</p>
+      <h1>$39.99 a month is <em>$588 a year</em>, and at two visits a month it is $24.50 a visit.</h1>
+      <p class="hero-lead">The sign quotes a monthly price. The contract charges an enrollment fee, an annual maintenance fee and a notice period. And the gym is the only subscription where the price per use depends entirely on a behaviour you are promising to change in January. Put your own numbers in.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my membership
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#curve">The January curve</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Your contract, your visits</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 14 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Sign price</span><b class="mono">$39.99/mo</b></div>
+        <div><span>True cost, year one</span><b class="mono">$587.88</b></div>
+        <div><span>At 2 visits a month</span><b class="mono">$24.49/visit</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="$39.99 monthly plan with a $49 enrollment fee and a $59 annual fee">
+      <p class="eyebrow" style="margin-bottom:.7rem">year one · $39.99/mo · $49 + $59 in fees</p>
+      <div class="row"><span>Twelve monthly payments</span><b>$479.88</b></div>
+      <div class="row"><span>Enrollment fee (once)</span><b>+$49.00</b></div>
+      <div class="row"><span>Annual maintenance fee</span><b>+$59.00</b></div>
+      <div class="row"><span>Effective per month</span><b>$48.99</b></div>
+      <div class="big"><span>Cost per visit at 8 a month</span><strong class="mono">$6.12</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">At the two visits a month most January contracts actually keep, the same year is $24.49 a visit — more than a $20 day pass, with a cancellation notice attached.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>The true annual cost, and what each visit costs</h2>
+      <p>Read the contract, not the sign: price, billing cycle, enrollment fee, annual fee, notice period. Then the two honest attendance numbers — the first two months, and the rest of the year.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Gym membership cost per visit</h3>
+          <p>All figures are year one. A price increase after the first term, a freeze fee, personal training and parking are not modeled — add them to the monthly price if they are contractual.</p>
+        </div>
+      </div>
+      <div class="tool-body gym-grid">
+        <div class="tool-inputs gym-inputs" style="border-right:1px solid var(--line)">
+          <div class="gym-split" style="margin-bottom:.9rem">
+            <div class="field" style="margin-bottom:0">
+              <label for="billing">Billing</label>
+              <div class="input">
+                <select id="billing" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                  <option value="monthly" selected>Monthly payments</option>
+                  <option value="annual">Paid in full for the year</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="price">Price <small id="price-note">per month</small></label>
+              <div class="input"><span class="pre">$</span><input id="price" type="number" min="0" step="0.01" value="39.99" aria-label="Membership price"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">1</span>
+              <div><b>Enrollment / initiation fee</b><small>one-time, often "waived" in a promo and charged if the promo lapses</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">$</span><input id="enroll" type="number" min="0" step="5" value="49" aria-label="Enrollment fee"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">2</span>
+              <div><b>Annual maintenance / facility fee</b><small>charged once a year, usually in a month nobody remembers until it posts</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">$</span><input id="annualfee" type="number" min="0" step="5" value="59" aria-label="Annual maintenance fee"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">3</span>
+              <div><b>Cancellation notice</b><small>months of billing you owe after you decide to quit</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">mo</span><input id="notice" type="number" min="0" max="6" step="1" value="1" aria-label="Cancellation notice period in months"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">4</span>
+              <div><b>Visits per month, first two months</b><small>the resolution months — be honest, you know the first week</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">×</span><input id="vpeak" type="number" min="0" max="60" step="1" value="8" aria-label="Visits per month in the first two months"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">5</span>
+              <div><b>Visits per month, rest of the year</b><small>what the last gym membership actually got, if there was one</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">×</span><input id="vrest" type="number" min="0" max="60" step="1" value="2" aria-label="Visits per month for the rest of the year"></div>
+            </div>
+          </div>
+
+          <div class="gym-row">
+            <div class="gym-rowhead">
+              <span class="gym-dot">6</span>
+              <div><b>Day pass / drop-in class price</b><small>what you would pay for one visit without a contract</small></div>
+            </div>
+            <div class="gym-controls">
+              <div class="input"><span class="pre">$</span><input id="daypass" type="number" min="1" step="1" value="20" aria-label="Day pass price"></div>
+            </div>
+          </div>
+
+          <p class="gym-note" style="margin-top:.8rem">If the contract raises the price after month 12, or charges a freeze fee, put the higher price in and treat the answer as the year after next. The point of the calculator is the order of magnitude, not the cent.</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cost per visit, year one</span>
+            <span class="val mono" id="g-pervisit">$16.33</span>
+          </div>
+          <div>
+            <div class="gym-out-row"><span>True annual cost<em id="g-cost-note">12 months + $49 + $59</em></span><span class="amt cost" id="g-year">$587.88</span></div>
+            <div class="gym-out-row"><span>Effective per month<em>what it actually works out to</em></span><span class="amt" id="g-month">$48.99</span></div>
+            <div class="gym-out-row"><span>Visits in the year<em id="g-visits-note">8 × 2 + 2 × 10</em></span><span class="amt" id="g-visits">36</span></div>
+            <div class="gym-out-row"><span>Break-even visits per month<em id="g-be-note">against a $20 day pass</em></span><span class="amt" id="g-breakeven">2.4</span></div>
+            <div class="gym-out-row"><span>Cost to cancel today<em>notice plus fees already paid</em></span><span class="amt cost" id="g-exit">$39.99</span></div>
+            <div class="gym-out-row"><span>Same visits paid as day passes<em id="g-pass-note">36 × $20</em></span><span class="amt" id="g-pass">$720</span></div>
+          </div>
+          <div class="kv">
+            <div><span>Per week at this pace</span><span class="mono" id="g-week">$11.31</span></div>
+            <div><span>If you went 8× all year</span><span class="mono" id="g-best">$6.12</span></div>
+            <div class="accent"><span>Versus the day pass</span><span class="mono" id="g-verdict">worse</span></div>
+          </div>
+          <div class="callout" id="g-callout">
+            Thirty-six visits for <b>$587.88</b> is $16.33 a visit. The day pass would have cost $720 — so the membership is still cheaper, which is not the same as being used.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="curve" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the january curve</p>
+      <h2>Why there are two attendance inputs</h2>
+      <p>A single "visits per month" number flatters every January signup. The contract lasts twelve months and the resolution lasts about six weeks, so the calculator asks for both and weights them: two months at the peak, ten at the reality.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead>
+          <tr><th>Visits per month, all year</th><th>Visits in the year</th><th>Cost per visit</th><th>Cost per week</th><th>Day passes at $20</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1×</td><td>12</td><td>$48.99</td><td>$11.31</td><td>$240</td></tr>
+          <tr><td>2×</td><td>24</td><td>$24.49</td><td>$11.31</td><td>$480</td></tr>
+          <tr><td>4×</td><td>48</td><td>$12.25</td><td>$11.31</td><td>$960</td></tr>
+          <tr><td>8×</td><td>96</td><td>$6.12</td><td>$11.31</td><td>$1,920</td></tr>
+          <tr><td>12×</td><td>144</td><td>$4.08</td><td>$11.31</td><td>$2,880</td></tr>
+          <tr><td>16×</td><td>192</td><td>$3.06</td><td>$11.31</td><td>$3,840</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Same $587.88 contract every row; the price is fixed and only the visits change — which is the whole point. The cost per week stays $11.31 because the contract does not care whether you go. Published gym attendance and dropout figures are survey numbers of uncertain method, so the useful input is your own habit, not an industry average.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the contract</p>
+      <h2>Four lines the sign does not show</h2>
+      <p>Read them before the tour, because each one is a fee you cannot argue with later.</p>
+    </div>
+
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · The enrollment fee and the annual fee are the real price</h3><span class="move-chip">+$108 year one</span></div>
+        <dl>
+          <dt>Enrollment</dt>
+          <dd>A one-time initiation charge, typically <b>$0–$100</b>, and frequently "waived" in a promotion that expires — or is quietly reinstated if you cancel and rejoin later. Ask for the waiver in writing on the agreement.</dd>
+          <dt>Annual fee</dt>
+          <dd>Charged <b>once a year</b> and billed in a specific month, usually a month or two after joining, so it lands after you have stopped comparing prices. On a $59 annual fee the monthly equivalent is $4.92 — enough to make a $39.99 plan a $48.99 plan.</dd>
+          <dt>What to do</dt>
+          <dd>Divide the year-one total by twelve, not the monthly price by nothing. Then compare that number with the day pass. The calculator transfers the total to the top of the page above.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · Cancellation is a procedure, not a decision</h3><span class="move-chip">notice period</span></div>
+        <dl>
+          <dt>The notice</dt>
+          <dd>Most contracts require <b>30 days' written notice</b>, which means one more billing cycle after you decide. A few require notice <b>in person</b> or by certified mail, and an email to the front desk is not the clause.</dd>
+          <dt>Paid in full</dt>
+          <dd>A prepaid year is normally <b>non-refundable</b>. The discount you received is paid for with the right to quit — which is why the monthly plan, a few dollars more expensive, is the one that matches a January signup.</dd>
+          <dt>Freezes</dt>
+          <dd>Medical and travel freezes stop billing for a set period; many charge a <b>freeze fee</b> and count the frozen months toward the commitment. If you are moving in June, that clause decides whether the membership follows or ends.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · Cheaper substitutes cost the same as one month</h3><span class="move-chip">$0–$40</span></div>
+        <dl>
+          <dt>Pay per visit</dt>
+          <dd>A day pass or a drop-in class at <b>$10–25</b> is the honest comparison. At two visits a month it is $240–600 a year with no contract — roughly the membership, and cancellable every week.</dd>
+          <dt>Community and municipal</dt>
+          <dd>Parks-and-rec gyms, community centers and YMCA-style sliding scales often run <b>$10–30 a month</b> with no enrollment fee and no annual fee. The equipment is older; the arithmetic is better.</dd>
+          <dt>Home, if the barrier is travel</dt>
+          <dd>The most common reason a membership goes unused is the trip. Bands, a mat and a pair of adjustable dumbbells cover a surprising amount of a commercial gym for the price of <b>four to six months</b> of membership — the table below is the break-even.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · The number that should decide it is calendar-based, not price-based</h3><span class="move-chip">before you sign</span></div>
+        <dl>
+          <dt>The test</dt>
+          <dd>Name the <b>three days of the week and the hour</b> you will go, and check the gym is open and not packed then. A membership that requires a decision each time is a membership that decays.</dd>
+          <dt>The trend</dt>
+          <dd>If you have had a gym membership before, use your <b>own</b> last-year average as the "rest of the year" input. That is the only attendance statistic about you that exists.</dd>
+          <dt>The exit</dt>
+          <dd>Sign the monthly version unless the annual discount is large and the exit clause is acceptable. The cost of quitting is part of the price of joining, and it belongs in the comparison before you sign, not after.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the alternative</p>
+      <h2>What the first six months of membership buys instead</h2>
+      <p>Gear pays once. If the gym's real obstacle is the twenty minutes of travel, this is the comparison that matters — and the break-even is measured in months of membership, not years.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead>
+          <tr><th>Item</th><th>Typical price</th><th>What it replaces</th><th>Break-even at $48.99/mo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Resistance band set</td><td>~$20</td><td>cable machines, most pulling work</td><td>under 2 weeks</td></tr>
+          <tr><td>Adjustable dumbbell pair</td><td>~$150–250</td><td>the free-weight floor, all pressing</td><td>3–5 months</td></tr>
+          <tr><td>Yoga mat</td><td>~$25</td><td>studio classes, floor work</td><td>under 3 weeks</td></tr>
+          <tr><td>Pull-up bar</td><td>~$30</td><td>the lat pulldown you never queue for</td><td>under 1 month</td></tr>
+          <tr><td>All four</td><td>~$225–325</td><td>a workable home setup</td><td>5–7 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Prices are typical retail ranges, not quotes. A home setup does not replace a pool, a sauna, a squat rack you cannot put in an apartment, or the reason a lot of people actually go — leaving the house.</p>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if the travel is the problem</p>
+      <h2>Four things that fit in a closet</h2>
+      <p>None of it is required for the calculator. Each item is priced against a month of the membership on the right, so the comparison is immediate.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the whole pulling day</span>
+        <h3>Resistance band set</h3>
+        <p>Five bands cover rows, presses, squats and face pulls in a doorway. About half of one month of the membership above, and it never charges an annual fee.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=resistance+band+set+with+handles&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the free-weight floor</span>
+        <h3>Adjustable dumbbell pair</h3>
+        <p>Replaces a rack of fixed dumbbells with two handles and a dial. The single largest home-gym purchase, and still cheaper than five months of a $48.99 contract.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=adjustable+dumbbell+set&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">floor work</span>
+        <h3>Yoga mat</h3>
+        <p>For the warm-up, the stretching and the class you would otherwise drive to. A mat that stays visible in the room is the cheapest attendance device there is.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=exercise+yoga+mat+6mm&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the other January bills</span>
+        <h3>Where the rest of the money leaks</h3>
+        <p>A membership is one line of the January budget. The playbook orders the recurring charges, fees and quiet price increases by what they cost per year.</p>
+        <span class="price">Money Traps Playbook · $6.99</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See the playbook on Gumroad ↗</a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:1rem;max-width:70ch">Prices and terms are the vendors' and change without notice. The Amazon links marked above are affiliate links: a purchase may earn a commission at no extra cost to you. The Gumroad title is ours.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The other two numbers January quietly changes</h2>
+        <p>The membership is the annual contract. The electricity bill is the monthly one, and the tax deadline is the one with a date on it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/space-heater-cost/">The space heater cost calculator</a> — what a 1,500-watt heater adds to the winter bill</li>
+          <li><a href="/#leaks">The subscription leak</a> — the monthly charges that renew without a January decision</li>
+          <li><a href="/#budget">The 50/30/20 split</a> — whether a $48.99 line fits the wants bucket</li>
+          <li><a href="/fsa-deadline-calc/">The FSA deadline</a> — the other account with a year-end expiry</li>
+        </ul>
+        <p style="margin-top:.8rem"><a href="https://fitmacro-calc.dynv6.net" target="_blank" rel="noopener">Macros and calories calculator ↗</a> — if the goal behind the membership is the part worth measuring, that is the tool.</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges, fees and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad ↗</a>
+        <small>Instant download · PDF · sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Three things this calculator does not know</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Price increases</h3>
+        <p>Contracts often allow one increase after the first term with 30 days' notice. If yours has one, the second year costs more than the first, and the enrollment fee is the only part that does not repeat.</p>
+      </div>
+      <div class="guide">
+        <h3>What "value" means here</h3>
+        <p>This is cost per visit, not value per visit. A $24.49 visit to a pool you actually swim in twice a week can be the best money in the budget; the arithmetic cannot tell you that, only what you are paying per time you show up.</p>
+      </div>
+      <div class="guide">
+        <h3>Fees outside the contract</h3>
+        <p>Personal training, parking, towel service, a locker, childcare and the "premium" area with the good racks are usually separate. If any of them is the reason you joined, add it to the monthly price before comparing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What does a gym membership really cost per year?</summary>
+        <p>Price × 12, plus the enrollment fee, plus the annual maintenance fee, plus any notice month you may have to serve. On the defaults here: $479.88 + $49 + $59 = $587.88, or $48.99 a month — 22% more than the price on the sign.</p>
+      </details>
+      <details>
+        <summary>How many visits make it worth it?</summary>
+        <p>Divide the year's cost by the day pass price: $588 ÷ $20 is about 30 visits, roughly two and a half a month. Above that the membership wins on money; far above it, the membership wins by a lot, because the price does not move.</p>
+      </details>
+      <details>
+        <summary>Should I pay for the year upfront for the discount?</summary>
+        <p>Only if the discount is real, you can afford to lose it, and you will still be going in month eleven. Annual plans are usually non-refundable, so quitting in April costs the whole remaining balance instead of one month's notice.</p>
+      </details>
+      <details>
+        <summary>How do I cancel without paying for extra months?</summary>
+        <p>Find the cancellation clause in the agreement and follow it exactly: the notice period, the method (writing, in person, certified mail) and the address. Send it before the billing date, keep a copy, and confirm in writing that the account is closed — a cancelled card is not a cancellation.</p>
+      </details>
+      <details>
+        <summary>Is a cheaper gym actually worse?</summary>
+        <p>Usually not for the equipment, which is commodity steel. The differences that matter are crowding at your hour, distance, and how easy it is to show up. A $10 community center you visit eight times a month beats a $40 club you visit once.</p>
+      </details>
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is arithmetic on the numbers you type, in year one, with no tax or investment component. Your contract decides the fees and the notice period; your calendar decides the visits.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators and a December tax checklist for people who would rather see the number than read a 40-page personal finance book.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#leaks">Subscription leaks</a>
+        <a href="/#compound">Compound interest</a>
+        <a href="/#budget">50/30/20</a>
+        <a href="/year-end-tax/">Year-end tax</a>
+        <a href="/fed-rate-hike/">Fed rate hike</a>
+        <a href="/holiday-money-traps/">Holiday traps</a>
+        <a href="/bonus-tax-calc/">Bonus tax</a>
+        <a href="/side-hustle-tax/">Side hustle tax</a>
+        <a href="/fsa-deadline-calc/">FSA deadline</a>
+        <a href="/space-heater-cost/">Heater cost</a>
+        <a href="/gym-cost-calc/">Gym cost</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. Fees, notice periods and terms belong to the gym and its contract; prices belong to the vendors. Some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 14 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function cents(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function dec(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+
+  $('billing').addEventListener('change', function () {
+    $('price-note').textContent = this.value === 'annual' ? 'for the full year' : 'per month';
+    calc();
+  });
+
+  function calc() {
+    var annual = $('billing').value === 'annual';
+    var price = num('price');
+    var enroll = num('enroll');
+    var annualfee = num('annualfee');
+    var notice = num('notice');
+    var vpeak = num('vpeak');
+    var vrest = num('vrest');
+    var daypass = num('daypass') || 20;
+
+    var dues = annual ? price : price * 12;
+    var monthlyPrice = annual ? price / 12 : price;
+    var year = dues + enroll + annualfee;
+    var visits = vpeak * 2 + vrest * 10;
+    var perVisit = visits > 0 ? year / visits : 0;
+    var breakEven = daypass > 0 ? year / daypass / 12 : 0;
+    var exit = notice * monthlyPrice;
+    var passCost = visits * daypass;
+    var weekly = year / 52;
+    var best = year / (vpeak * 12) ;
+
+    $('g-year').textContent = cents(year);
+    $('g-cost-note').textContent = annual ? '1 payment + $' + dec(enroll) + ' + $' + dec(annualfee) : '12 months + $' + dec(enroll) + ' + $' + dec(annualfee);
+    $('g-month').textContent = cents(year / 12);
+    $('g-visits').textContent = String(visits);
+    $('g-visits-note').textContent = vpeak + ' × 2 + ' + vrest + ' × 10';
+    $('g-pervisit').textContent = visits > 0 ? cents(perVisit) : '—';
+    $('g-breakeven').textContent = dec(breakEven);
+    $('g-be-note').textContent = 'against a $' + dec(daypass) + ' day pass';
+    $('g-exit').textContent = cents(exit);
+    $('g-pass').textContent = cents(passCost);
+    $('g-pass-note').textContent = visits + ' × $' + dec(daypass);
+    $('g-week').textContent = cents(weekly);
+    $('g-best').textContent = cents(best);
+
+    var verdict, cls;
+    if (visits <= 0) { verdict = 'no visits'; cls = 'cost'; }
+    else if (perVisit > daypass) { verdict = 'worse per visit'; cls = 'cost'; }
+    else if (perVisit > daypass * 0.75) { verdict = 'about equal'; cls = ''; }
+    else { verdict = 'cheaper per visit'; cls = 'good'; }
+    $('g-verdict').textContent = verdict;
+    $('g-verdict').style.color = cls === 'good' ? 'var(--green)' : (cls === 'cost' ? 'var(--red)' : 'var(--ink)');
+
+    var c = $('g-callout');
+    if (visits <= 0) {
+      c.innerHTML = 'Put the visits in on the left. A contract with no visits is a <b>' + cents(year) + '</b> donation with a cancellation procedure attached.';
+    } else if (perVisit > daypass) {
+      c.innerHTML = '<b>' + visits + ' visits for ' + cents(year) + ' is ' + cents(perVisit) + ' a visit</b> — more than the ' + cents(daypass) +
+        ' day pass. Paying per visit would have cost ' + cents(passCost) + ', or ' + cents(passCost - year) + ' less than the contract.';
+    } else if (perVisit > daypass * 0.75) {
+      c.innerHTML = '<b>Roughly break-even:</b> ' + cents(perVisit) + ' a visit against a ' + cents(daypass) + ' day pass. At this attendance the contract buys convenience, not savings.';
+    } else {
+      c.innerHTML = '<b>' + visits + ' visits for ' + cents(year) + ' is ' + cents(perVisit) + ' a visit</b> — well under the ' + cents(daypass) +
+        ' day pass, which would have cost ' + cents(passCost) + '. This is the case where the membership is the cheaper way to train.';
+    }
+    $('g-callout').innerHTML = c.innerHTML;
+  }
+
+  ['price', 'enroll', 'annualfee', 'notice', 'vpeak', 'vrest', 'daypass'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

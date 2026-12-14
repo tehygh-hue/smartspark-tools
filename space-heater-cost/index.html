@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a Space Heater Costs per Hour (2026–27 Winter): kWh, Monthly Bill, Zone vs Whole House</title>
+<meta name="description" content="A 1,500-watt heater burns 1.5 kWh every hour — about 25¢ at 17¢/kWh, $61 a month at 8 hours a day. Free calculator: cost per hour, day, month and season, the thermostat setback that pays for the heater, and what each heater type really draws.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/space-heater-cost/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="What a Space Heater Costs per Hour — and Whether It Beats the Furnace">
+<meta property="og:description" content="Plug in your rate, the wattage on the label and the hours you run it: cost per hour, per month and per winter. Then see whether the thermostat setback pays for the heater or not.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/space-heater-cost/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261214a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Space Heater Cost Calculator (per hour, month, season)",
+  "url": "https://smartspark-tools.dynv6.net/space-heater-cost/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Converts a heater's wattage, the hours it runs and the electricity rate into kWh and dollars per hour, day, month and winter, and compares the added cost against what a thermostat setback saves on the whole-house bill."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Space heater cost", "item": "https://smartspark-tools.dynv6.net/space-heater-cost/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a space heater cost per hour?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Take the watts on the label, divide by 1,000 to get kilowatts, and multiply by your price per kWh. A 1,500-watt heater at full power is 1.5 kWh an hour, so at 17 cents per kWh it costs about 25.5 cents an hour. At 30 cents per kWh it is 45 cents an hour. Most heaters have a low setting around 750 watts, which halves that." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are almost all portable space heaters 1,500 watts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because of the wall circuit, not the heater. A standard US outlet is 120 volts on a 15-amp circuit, which is 1,800 watts, and the electrical code limits a continuous load to 80 percent of that — 1,440 watts. A 1,500-watt heater is right at the practical ceiling, which is why a 2,000-watt portable heater with a normal plug either trips the breaker or is not sold for ordinary outlets. Two heaters on one circuit will do the same thing." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to heat one room with a space heater than to heat the whole house?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It can be, but only when the furnace is off or set back while the room is in use, and only if the heater is not running all day. Resistive heat turns one unit of electricity into one unit of heat, while a heat pump moves two to three units of heat per unit of electricity, so heating a whole house with a heat pump is usually cheaper per unit of heat than heating one room with a resistance heater. The saving comes from the smaller area and the shorter time, not from the heater being efficient." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does lowering the thermostat actually save?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The commonly used planning figure is about 1 percent of the heating bill per degree Fahrenheit for an eight-hour setback — roughly 10 percent for a 10-degree setback held overnight — with the saving shrinking as the setback gets longer or the outdoor temperature gets milder. Treat it as an estimate for planning, not a guarantee, and check it against your own bill across two comparable months." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a 400-watt infrared panel heat a room like a 1,500-watt heater?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. An infrared panel radiates heat toward objects and people in front of it rather than warming the air, so it feels warm within a couple of feet and does very little for the room's air temperature. A 400-watt panel costs about a quarter as much per hour as a 1,500-watt heater, and it delivers about a quarter as much heat — it is a spot warmer, not a room heater." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to run a space heater all night or on an extension cord?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Space heaters are the leading product in home heating fires: the National Fire Protection Association attributes roughly two in five home heating fires and most heating fire deaths to them, mostly from things kept too close. Keep three feet of clear space, plug directly into a wall outlet, never into a power strip or a thin extension cord, keep them out of bathrooms unless rated for it, and turn them off before sleeping unless the unit is designed for unattended use." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Space heater cost page — reuses the shared tokens and components */
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-sh { padding-top: 1.2rem; }
+  .hero-sh h1 { font-size: clamp(2.05rem, 4.5vw, 3.3rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  .sh-grid { display: grid; grid-template-columns: 1.05fr .95fr; }
+  .sh-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .sh-row:first-of-type { border-top: 0; padding-top: 0; }
+  .sh-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .sh-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .sh-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .sh-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .sh-controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .sh-controls .input { flex: 1; min-width: 120px; }
+  .sh-out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .sh-out-row span:first-child { color: var(--ink-soft); }
+  .sh-out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); flex: none; }
+  .sh-out-row .amt.cost { color: var(--red); }
+  .sh-out-row .amt.good { color: var(--green); }
+  .sh-out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .sh-note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  .rate-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .3rem; }
+  .rate-table th, .rate-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rate-table th:first-child, .rate-table td:first-child { text-align: left; }
+  .rate-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; display: block; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+
+  @media (max-width: 960px) {
+    .sh-grid, .playbook { grid-template-columns: 1fr; }
+    .sh-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Subscription leaks</a>
+      <a href="/#compound">Compound interest</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/space-heater-cost/" aria-current="page">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Space heater cost</nav></div>
+
+<section class="hero hero-sh">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">winter 2026–27 · heating bills</p>
+      <h1>A 1,500-watt heater is <em>1.5 kWh an hour</em> — before anyone asks whether it works.</h1>
+      <p class="hero-lead">At 17¢ per kWh that is 25.5¢ an hour, $2.04 for an evening, $61 for a month at eight hours a day, and about $244 across a four-month winter. Here is the arithmetic for your own heater, and whether the thermostat setback it lets you take pays for it.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my heater
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#zone">Zone heat vs the furnace</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Your rate, your label</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 14 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>1,500 W · 1 hour</span><b class="mono">1.5 kWh</b></div>
+        <div><span>All day at 17¢</span><b class="mono">$6.12</b></div>
+        <div><span>8 h/day, 30 days</span><b class="mono">$61.20</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="A 1,500-watt heater on high, at 17 cents per kWh">
+      <p class="eyebrow" style="margin-bottom:.7rem">1,500 W · high · 17¢/kWh</p>
+      <div class="row"><span>Per hour</span><b>$0.26</b></div>
+      <div class="row"><span>An 8-hour evening</span><b>$2.04</b></div>
+      <div class="row"><span>Every evening for 30 days</span><b>$61.20</b></div>
+      <div class="row"><span>A four-month winter</span><b>$244.80</b></div>
+      <div class="big"><span>The same heat, 8 h/day</span><strong class="mono">$61/mo</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">A heat pump moving 2.5 units of heat per unit of electricity would use 0.6 kWh for the same delivery — about $24.50 a month. A resistance heater converts one for one; the smaller area is what you are buying, not efficiency.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What your heater costs, in kWh and dollars</h2>
+      <p>Four inputs: the wattage on the label, the hours it actually runs, your price per kWh from the bill, and how many days a month you use it. The outputs are the numbers the bill will show.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Space heater running cost</h3>
+          <p>Watts, hours and rate in; cost per hour, day, month and season out. Delivery charges, taxes and time-of-use pricing are not modeled — use the all-in price per kWh from your own bill.</p>
+        </div>
+      </div>
+      <div class="tool-body sh-grid">
+        <div class="tool-inputs sh-inputs" style="border-right:1px solid var(--line)">
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">1</span>
+              <div><b>Heater type</b><small>picks a typical wattage — then edit the number below if your label says otherwise</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input">
+                <select id="preset" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0">
+                  <option value="1500" selected>Ceramic / fan heater, high (1,500 W)</option>
+                  <option value="750">The same heater on low (750 W)</option>
+                  <option value="1500">Oil-filled radiator (1,500 W)</option>
+                  <option value="1000">Baseboard / wall panel (1,000 W)</option>
+                  <option value="400">Infrared panel (400 W)</option>
+                  <option value="200">Heated throw / blanket (200 W)</option>
+                  <option value="500">Tower heater, medium (500 W)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">2</span>
+              <div><b>Wattage on the label</b><small>the number by the model name, or watts on the cord tag</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">W</span><input id="watts" type="number" min="50" max="5000" step="50" value="1500" aria-label="Heater wattage"></div>
+            </div>
+          </div>
+
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">3</span>
+              <div><b>Hours it runs per day</b><small>count only the hours the element is on, not the hours it is plugged in</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">h</span><input id="hours" type="number" min="0" max="24" step="0.5" value="8" aria-label="Hours per day"></div>
+            </div>
+          </div>
+
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">4</span>
+              <div><b>Your price per kWh</b><small>the "total cost to compare" or supply + delivery lines, divided by kWh used</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">¢</span><input id="rate" type="number" min="1" max="120" step="0.1" value="17" aria-label="Price per kWh in cents"></div>
+              <div class="input" style="max-width:120px"><span class="pre">days</span><input id="days" type="number" min="1" max="31" step="1" value="30" aria-label="Days used per month"></div>
+            </div>
+          </div>
+
+          <p class="sh-note" style="margin-top:.8rem">U.S. residential electricity has been running around 17–18¢ per kWh nationally, with parts of the Northeast and California well above 25¢ and the Northwest and South below 13¢. The default here is 17¢; replace it with your own number, because on a heater the rate is the whole answer.</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cost per hour</span>
+            <span class="val mono" id="sh-hour">$0.26</span>
+          </div>
+          <div>
+            <div class="sh-out-row"><span>Energy per hour<em>watts ÷ 1,000</em></span><span class="amt" id="sh-kwh">1.5 kWh</span></div>
+            <div class="sh-out-row"><span>An evening of use<em id="sh-day-note">8 hours</em></span><span class="amt cost" id="sh-day">$2.04</span></div>
+            <div class="sh-out-row"><span>One month at this pace<em id="sh-month-note">8 h × 30 days</em></span><span class="amt cost" id="sh-month">$61.20</span></div>
+            <div class="sh-out-row"><span>A four-month winter<em>120 days, same pace</em></span><span class="amt cost" id="sh-season">$244.80</span></div>
+            <div class="sh-out-row"><span>kWh this month<em>that is what the meter counts</em></span><span class="amt" id="sh-kwh-month">360</span></div>
+          </div>
+          <div class="kv">
+            <div><span>If you cut it to half the hours</span><span class="mono" id="sh-halved">$30.60</span></div>
+            <div><span>At a 30¢/kWh utility</span><span class="mono" id="sh-highrate">$108.00</span></div>
+            <div class="accent"><span>Cheaper than heating the house?</span><span class="mono" id="sh-verdict">see below</span></div>
+          </div>
+          <div class="callout" id="sh-callout">
+            Eight hours a day at 25.5¢ an hour is <b>$61.20 a month</b> — about the price of the heater itself, every month, until spring.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="zone" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">zone heat vs the furnace</p>
+      <h2>Does the setback pay for the heater, or is it a second bill?</h2>
+      <p>Heating one room with a resistance heater is not efficient — it is <em>narrow</em>. It only saves money when the furnace is genuinely off or set back while that room is in use. Here is the trade with your own numbers.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Setback saving vs. heater cost</h3>
+          <p>The setback side uses the standard planning rule of about 1% of the heating bill per °F per 8 hours; it is an estimate, not a guarantee. The heater side uses the wattage, hours and rate above.</p>
+        </div>
+      </div>
+      <div class="tool-body sh-grid">
+        <div class="tool-inputs sh-inputs" style="border-right:1px solid var(--line)">
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">1</span>
+              <div><b>Your monthly heating bill</b><small>the heating part of the bill — gas, oil or electric — in a normal winter month</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">$</span><input id="bill" type="number" min="0" step="10" value="180" aria-label="Monthly heating bill"></div>
+            </div>
+          </div>
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">2</span>
+              <div><b>Degrees you set back</b><small>the honest number: how far the thermostat drops while the room is in use</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">°F</span><input id="degrees" type="number" min="0" max="15" step="1" value="7" aria-label="Degrees of setback"></div>
+            </div>
+          </div>
+          <div class="sh-row">
+            <div class="sh-rowhead">
+              <span class="sh-dot">3</span>
+              <div><b>Hours per day at that setback</b><small>the rule is calibrated to 8 hours; longer setbacks save less per hour, not more</small></div>
+            </div>
+            <div class="sh-controls">
+              <div class="input"><span class="pre">h</span><input id="setback-hours" type="number" min="1" max="24" step="1" value="8" aria-label="Hours per day at setback"></div>
+            </div>
+          </div>
+          <p class="sh-note" style="margin-top:.8rem">Longer or deeper setbacks do not keep saving at the same rate: the house loses more heat during the setback and the recovery burn costs some of it back. The calculator caps the estimate at 15% of the bill for that reason. Heat pumps are a special case — deep setbacks can push them into resistance backup, which is what the heater in the first calculator already is.</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Net change per month</span>
+            <span class="val mono" id="z-net">−$48.60</span>
+          </div>
+          <div>
+            <div class="sh-out-row"><span>Saved by the setback<em id="z-pct-note">about 7.0% of the bill</em></span><span class="amt good" id="z-save">$12.60</span></div>
+            <div class="sh-out-row"><span>The heater's added cost<em id="z-heater-note">from the calculator above</em></span><span class="amt cost" id="z-heater">$61.20</span></div>
+            <div class="sh-out-row"><span>Left over<em>positive means the heater wins</em></span><span class="amt" id="z-delta">−$48.60</span></div>
+            <div class="sh-out-row"><span>Heater hours the setback pays for<em>per day, at this wattage</em></span><span class="amt" id="z-breakeven">1.6 h</span></div>
+          </div>
+          <div class="callout" id="z-callout">
+            At seven degrees for eight hours, the setback saves about <b>$12.60</b> — and eight hours of a 1,500-watt heater costs <b>$61.20</b>. Zone heating on this bill is a second bill, not a saving.
+          </div>
+          <p class="sh-note" id="z-foot">What changes the answer: a bigger oil or propane bill, a colder climate, a room you only heat for two hours in the evening, or a heat pump that is expensive to run. What does not change it: the heater being "energy efficient" — every resistance heater is close to 100% efficient, so 1,500 watts is 1,500 watts.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the arithmetic</p>
+      <h2>Four things that decide the number</h2>
+      <p>None of them is the heater's brand. They are the watts, the hours, the rate, and how much of the house you are actually heating.</p>
+    </div>
+
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · Watts ÷ 1,000 × hours × rate — that is the whole formula</h3><span class="move-chip">kWh</span></div>
+        <dl>
+          <dt>The unit</dt>
+          <dd>You pay for <b>kilowatt-hours</b>, not for watts. A 1,500-watt heater running one hour uses 1.5 kWh. Running it for 40 minutes uses 1 kWh. Nothing about the heater changes that.</dd>
+          <dt>The floor and ceiling</dt>
+          <dd>A heated throw at <b>200 W</b> costs about 3.4¢ an hour at 17¢ — under a dollar for eight hours. A 1,500-watt heater costs <b>25.5¢</b> an hour for the same evening. Same comfort goal, seven times the electricity.</dd>
+          <dt>What people get wrong</dt>
+          <dd>Adding up hours a heater is <em>plugged in</em> instead of hours the element is <b>on</b>. A thermostat-controlled heater on a warm evening might cycle 30% of the time, which cuts the bill by two-thirds — and makes your estimate look wrong in the other direction.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · Nearly every plug-in heater is 1,500 W for a reason</h3><span class="move-chip">the circuit</span></div>
+        <dl>
+          <dt>The outlet</dt>
+          <dd>A standard U.S. circuit is <b>120 V × 15 A = 1,800 W</b>, and continuous loads are limited to <b>80%</b> of that: <b>1,440 W</b>. A 1,500-watt heater already sits at the practical ceiling of an ordinary outlet.</dd>
+          <dt>Why "2,000 W" models trip breakers</dt>
+          <dd>They are real, and they trip a shared 15-amp circuit the first cold night — or they need a 20-amp circuit. If your heater keeps tripping, the answer is not a bigger heater.</dd>
+          <dt>Why two heaters blow a fuse</dt>
+          <dd>Two 1,500-watt units on one circuit is 3,000 W on a 1,800-watt budget. Plug the second one into a circuit on another breaker, and never into a power strip — strips are rated well below what two heaters draw.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · Resistance heat is 100% efficient and still the most expensive heat</h3><span class="move-chip">COP 1.0</span></div>
+        <dl>
+          <dt>The efficiency claim</dt>
+          <dd>Every electric resistance heater converts essentially all its electricity into heat, so "100% efficient" is true and meaningless: it is also the <b>least</b> heat you can get per kWh.</dd>
+          <dt>The comparison</dt>
+          <dd>A heat pump moves <b>2–3 units of heat per unit of electricity</b> at mild winter temperatures. For the same delivered heat, it uses a third to a half of the electricity — which is why a heat pump at 17¢ behaves like resistance heat at 6–8¢.</dd>
+          <dt>What a room heater is actually for</dt>
+          <dd>Discomfort with the <b>house</b> temperature: a home office at 65°F, a bathroom in the morning, a room the furnace does not reach. It is a comfort purchase with a monthly subscription, and the calculator above is the subscription.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · The cheapest fixes cost less than one month of the heater</h3><span class="move-chip">before the watts</span></div>
+        <dl>
+          <dt>Air first</dt>
+          <dd>Door sweeps, window film and outlet gaskets cost <b>$10–40</b> and cut the heat you are paying to lose. A draft you can feel at the bottom of a door is a hole in the bill.</dd>
+          <dt>Tighten the schedule</dt>
+          <dd>Running 8 hours instead of 12 saves a third — <b>$20.40 a month</b> on the default numbers. Running it only in the room you are in can halve it again.</dd>
+          <dt>Then watch it</dt>
+          <dd>A plug-in energy monitor on the heater's outlet turns all of this from arithmetic into a measurement: kWh used per day, at your rate. The one below is the cheapest way to get the real number.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">reference</p>
+      <h2>Cost per hour by heater type</h2>
+      <p>The same evening of use, at two electricity prices. Multiply the 17¢ column by your rate ÷ 17 to get your own number.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <thead>
+          <tr><th>Heater</th><th>Watts</th><th>kWh/hour</th><th>At 17¢</th><th>At 30¢</th><th>8 h/day, 30 days at 17¢</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ceramic / fan heater, high</td><td>1,500</td><td>1.50</td><td>$0.26</td><td>$0.45</td><td>$61.20</td></tr>
+          <tr><td>Ceramic / fan heater, low</td><td>750</td><td>0.75</td><td>$0.13</td><td>$0.23</td><td>$30.60</td></tr>
+          <tr><td>Oil-filled radiator</td><td>1,500</td><td>1.50</td><td>$0.26</td><td>$0.45</td><td>$61.20</td></tr>
+          <tr><td>Baseboard / wall panel</td><td>1,000</td><td>1.00</td><td>$0.17</td><td>$0.30</td><td>$40.80</td></tr>
+          <tr><td>Infrared panel</td><td>400</td><td>0.40</td><td>$0.07</td><td>$0.12</td><td>$16.32</td></tr>
+          <tr><td>Heated throw / blanket</td><td>200</td><td>0.20</td><td>$0.03</td><td>$0.06</td><td>$8.16</td></tr>
+          <tr><td>Central heat pump, per kWh of <em>heat</em> delivered</td><td>—</td><td>0.33–0.50</td><td>$0.06–0.09</td><td>$0.10–0.15</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Figures are arithmetic, not meter readings: wattage × hours × rate. Real heaters cycle on and off, infrared panels heat surfaces rather than air, and a heat pump's ratio falls as the outdoor temperature drops. The central heat pump row is the electricity needed per kWh of delivered heat at a coefficient of performance of 2–3.</p>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if you want to measure it instead of estimate it</p>
+      <h2>Two cheap things that change the number</h2>
+      <p>Nothing here is needed for the calculator. One turns the guess into a measurement; the other stops paying to heat the street.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">measure the heater</span>
+        <h3>Tuya WiFi Energy Monitor Plug (US)</h3>
+        <p>Sits between the outlet and the heater and logs kWh by the day, so the estimate above becomes your actual number. Select the US plug option on checkout; 4.9★ · 3,000+ sold.</p>
+        <span class="price">~$25.49 · AliExpress (affiliate)</span>
+        <a href="https://s.click.aliexpress.com/e/_c38niCS9" target="_blank" rel="sponsored noopener">Check price on AliExpress ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">stop the draft</span>
+        <h3>Under-door draft stopper</h3>
+        <p>The cheapest insulation there is: a sweep or a foam roll on the two doors you use most costs less than two days of heater electricity and keeps the room warmer between cycles.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=under+door+draft+stopper&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">lower watts, same comfort</span>
+        <h3>Electric heated throw</h3>
+        <p>A 200-watt throw costs about 3.4¢ an hour against 25.5¢ for the room heater. For sitting still in one chair, it is the cheapest heat in the house by a factor of seven.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=electric+heated+throw+blanket&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the bills around it</span>
+        <h3>Where the rest of the money leaks</h3>
+        <p>The heater is one line. Subscriptions, unused memberships and the fees on a carried balance are the others — the playbook walks them in order of what they cost per year.</p>
+        <span class="price">Money Traps Playbook · $6.99</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See the playbook on Gumroad ↗</a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:1rem;max-width:70ch">Prices and terms are the vendors' and change without notice. The AliExpress and Amazon links marked above are affiliate links: a purchase may earn a commission at no extra cost to you. The Gumroad title is ours.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The winter bill is a yearly bill wearing a coat</h2>
+        <p>Four months of a 1,500-watt heater at eight hours a day is about $245 — more than a year of a streaming stack. The same arithmetic, on the rest of the budget:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/#leaks">The subscription leak</a> — what renews every month without being noticed</li>
+          <li><a href="/gym-cost-calc/">The gym cost calculator</a> — the other January contract with a monthly subscription</li>
+          <li><a href="/year-end-tax/">Year-end tax moves</a> — the pre-tax money still available before December 31</li>
+          <li><a href="/holiday-money-traps/">Holiday money traps</a> — December's own overspending</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges, fees and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad ↗</a>
+        <small>Instant download · PDF · sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Duty cycle</h3>
+        <p>The calculator assumes the element runs the whole time. A thermostat-controlled heater cycles; if yours runs a third of the hours you keep it on, cut the monthly figure by two-thirds. A plug-in monitor measures the truth.</p>
+      </div>
+      <div class="guide">
+        <h3>Your real rate</h3>
+        <p>Supply and delivery together, divided by kWh used, is the number that matters — not the "supply rate" on the first page of the bill. In time-of-use plans, evening hours are the expensive ones, which is exactly when a heater runs.</p>
+      </div>
+      <div class="guide">
+        <h3>What is not counted</h3>
+        <p>The furnace still runs, just less; the room loses heat to the rest of the house; pipes in unheated rooms do not care that the office is warm. Zone heat reduces the area, not the physics of the building.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much does a space heater cost per hour?</summary>
+        <p>Watts ÷ 1,000 × your price per kWh. A 1,500-watt heater at full power is 1.5 kWh an hour — about 25.5¢ at 17¢ per kWh, 45¢ at 30¢. Most heaters have a low setting near 750 watts, which halves it.</p>
+      </details>
+      <details>
+        <summary>Is it cheaper to run a space heater than the furnace?</summary>
+        <p>Only for a small area for a short time, and only if the furnace is off or set back meanwhile. Resistance heat delivers one unit of heat per unit of electricity; a heat pump delivers two to three. The saving comes from heating less space for fewer hours, not from the heater being efficient.</p>
+      </details>
+      <details>
+        <summary>Why does my heater trip the breaker?</summary>
+        <p>It is drawing near the circuit's limit and sharing it with something else. A 15-amp 120-volt circuit is 1,800 watts, capped at 1,440 for continuous loads — a 1,500-watt heater plus a 200-watt TV on the same circuit is over. Move one of them to another circuit, and plug heaters directly into the wall, not into a strip or extension cord.</p>
+      </details>
+      <details>
+        <summary>Do oil-filled radiators use less electricity?</summary>
+        <p>No. They hold heat longer after shutoff, so they feel different and cycle differently, but a 1,500-watt radiator draws 1,500 watts while its element is on — the same 1.5 kWh an hour as a fan heater. The advantage is silence and a slower cooldown, not lower consumption.</p>
+      </details>
+      <details>
+        <summary>Does leaving the heater on all day cost more than heating it up again?</summary>
+        <p>Almost always more. Keeping a room warm all day pays for every hour of loss through walls, windows and doors. Heating only the hours you are in the room is the cheaper pattern, with the caveat that a heat pump recovering from a deep setback may need resistance backup.</p>
+      </details>
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is arithmetic on the numbers you type — wattage, hours, price per kWh — plus the widely used setback estimate. Your utility's tariff, your building and your own meter decide the real figure. Measure it if it matters.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators and a December tax checklist for people who would rather see the number than read a 40-page personal finance book.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#leaks">Subscription leaks</a>
+        <a href="/#compound">Compound interest</a>
+        <a href="/#budget">50/30/20</a>
+        <a href="/year-end-tax/">Year-end tax</a>
+        <a href="/fed-rate-hike/">Fed rate hike</a>
+        <a href="/holiday-money-traps/">Holiday traps</a>
+        <a href="/bonus-tax-calc/">Bonus tax</a>
+        <a href="/side-hustle-tax/">Side hustle tax</a>
+        <a href="/fsa-deadline-calc/">FSA deadline</a>
+        <a href="/space-heater-cost/">Heater cost</a>
+        <a href="/gym-cost-calc/">Gym cost</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. Wattage and hours are yours; utility tariffs and vendor prices belong to the utilities and vendors. Some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 14 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function cents(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function kwh(n) { return (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
+
+  $('preset').addEventListener('change', function () {
+    $('watts').value = this.value;
+    calc();
+  });
+
+  function calc() {
+    var watts = num('watts');
+    var hours = num('hours');
+    var rate = num('rate') / 100;
+    var days = num('days') || 30;
+
+    var perHourKwh = watts / 1000;
+    var costHour = perHourKwh * rate;
+    var costDay = costHour * hours;
+    var costMonth = costDay * days;
+
+    $('sh-hour').textContent = costHour > 0 ? '$' + (Math.round(costHour * 1000) / 1000).toFixed(3) : '$0.00';
+    $('sh-kwh').textContent = kwh(perHourKwh) + ' kWh';
+    $('sh-day').textContent = cents(costDay);
+    $('sh-day-note').textContent = hours ? hours + (hours === 1 ? ' hour' : ' hours') : 'no hours yet';
+    $('sh-month').textContent = cents(costMonth);
+    $('sh-month-note').textContent = hours + ' h × ' + days + ' days';
+    $('sh-season').textContent = cents(costDay * 120);
+    $('sh-kwh-month').textContent = kwh(perHourKwh * hours * days);
+    $('sh-halved').textContent = cents(costMonth / 2);
+    $('sh-highrate').textContent = cents(perHourKwh * hours * days * 0.30);
+
+    var c = $('sh-callout');
+    if (watts <= 0) {
+      c.innerHTML = 'Put the wattage from the label in on the left. Everything else follows from that number, the hours and the rate.';
+    } else if (costMonth < 10) {
+      c.innerHTML = '<b>' + cents(costMonth) + ' a month.</b> At ' + watts + ' W this is a spot warmer, not a room heater — the electricity is cheap because the heat delivered is small.';
+    } else {
+      c.innerHTML = '<b>' + cents(costMonth) + ' a month</b> at ' + hours + ' hours a day — ' + kwh(perHourKwh * hours * days) +
+        ' kWh, or ' + cents(costDay * 120) + ' across a four-month winter. The heater itself usually costs less than that.';
+    }
+    calcZone(costHour);
+  }
+
+  function calcZone(costHour) {
+    var bill = num('bill');
+    var deg = num('degrees');
+    var sbHours = num('setback-hours') || 8;
+    var heaterHours = num('hours');
+    var days = num('days') || 30;
+
+    var pct = Math.min(0.15, 0.01 * deg * (sbHours / 8));
+    var save = bill * pct;
+    var heater = costHour * heaterHours * days;
+    var delta = save - heater;
+    var breakEven = costHour > 0 ? save / (costHour * days) : 0;
+
+    $('z-save').textContent = cents(save);
+    $('z-pct-note').textContent = 'about ' + (Math.round(pct * 1000) / 10).toFixed(1) + '% of the bill';
+    $('z-heater').textContent = cents(heater);
+    $('z-heater-note').textContent = heaterHours + ' h/day at ' + cents(costHour) + '/h';
+    $('z-delta').textContent = (delta >= 0 ? '+' : '−') + cents(Math.abs(delta));
+    $('z-delta').className = 'amt ' + (delta >= 0 ? 'good' : 'cost');
+    $('z-breakeven').textContent = (Math.round(breakEven * 100) / 100).toFixed(1) + ' h';
+    $('z-net').textContent = (delta >= 0 ? '+' : '−') + cents(Math.abs(delta));
+    $('z-net').style.color = delta >= 0 ? 'var(--green)' : 'var(--red)';
+
+    var c = $('z-callout');
+    if (bill <= 0) {
+      c.innerHTML = 'Put your monthly heating bill in on the left. Without it there is nothing to set back.';
+    } else if (delta >= 0) {
+      c.innerHTML = '<b>The setback pays for the heater, with ' + cents(delta) + ' left over.</b> That is the case where zone heating is genuinely a saving: a big heating bill, a real setback, and a heater run only in the hours you need.';
+    } else if (breakEven >= heaterHours) {
+      c.innerHTML = '<b>Break-even, roughly.</b> The setback saves ' + cents(save) + ' and the heater costs ' + cents(heater) + '; the numbers are close enough that the honest answer depends on how often the heater cycles.';
+    } else {
+      c.innerHTML = '<b>Zone heating is a second bill here.</b> The setback saves ' + cents(save) +
+        ' and the heater costs ' + cents(heater) + ' — the setback would pay for only ' + (Math.round(breakEven * 100) / 100).toFixed(1) +
+        ' hours of this heater a day. Cutting the hours or the wattage is what closes the gap, not the setback alone.';
+    }
+    $('sh-verdict').textContent = delta >= 0 ? 'yes, by ' + cents(delta) : 'not at ' + heaterHours + ' h/day';
+  }
+
+  ['watts', 'hours', 'rate', 'days', 'bill', 'degrees', 'setback-hours'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
