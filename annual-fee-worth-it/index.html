@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the Annual Fee Worth It? Renewal Calculator for 2026–27</title>
+<meta name="description" content="Premium card fees now run from $395 to $895 a year. Free calculator: value the credits you actually use, add lounge visits and the rewards above a cashback card, and see whether the fee pays for itself — or which option at renewal costs least.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/annual-fee-worth-it/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="The annual fee only pays for itself if you use it — here is the arithmetic">
+<meta property="og:description" content="A $895 fee is $74.58 a month before you buy anything. Put the credits you truly use, your lounge visits and your spending in, and get one number: what the card is worth to you.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/annual-fee-worth-it/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Annual Fee Worth It Calculator",
+  "url": "https://smartspark-tools.dynv6.net/annual-fee-worth-it/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Values the annual fee of a rewards credit card against the statement credits the holder actually uses, airport lounge visits, other benefits, authorized-user fees and the extra rewards earned over a flat cashback card, and finds the spending level at which the fee card breaks even."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Annual fee worth it", "item": "https://smartspark-tools.dynv6.net/annual-fee-worth-it/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When is the annual fee charged?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Once per cardholder year, on the statement that follows the anniversary of when the account was opened — not on January 1. That is why two people holding the same card can pay the fee months apart. Issuers normally disclose the fee and the renewal date in the card's terms, and the charge appears as a line on the statement; if you are deciding whether to keep the card, the months before that line appears are the ones that matter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does cancelling a card hurt my credit score?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Closing a card does not remove the payment history attached to it, and a closed account in good standing keeps reporting for years. What can change is your credit utilization, because the available limit disappears while any balance remains, and your average account age, because the account eventually stops counting toward it. The size of the effect depends on how much of your total limit that card represents. Paying the balance before closing and keeping other cards open limits the damage." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a retention offer and how do I ask for one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A retention offer is a statement credit, bonus points or a reduced fee that an issuer gives to a cardholder who says they are considering closing the account. The way to ask is a phone call to the number on the back of the card, before the fee posts: state that the fee has risen, that you are comparing the card with a cheaper one, and ask whether there is an offer that would make keeping it worthwhile. It is not guaranteed, it is recorded on the account, and it is worth a five-minute call at most once a year." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are statement credits worth their face value?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only if you would have spent the money anyway. Most credits are split into monthly or quarterly amounts that must be activated, apply to a short list of merchants, and expire at the end of the period, so the real value is what you would have paid for that service out of your own pocket. A $25 monthly streaming credit is worth $300 to a household that already pays for those services and close to nothing to one that does not. Count the credits you used in the past twelve months, not the credits listed on the marketing page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a fee card ever better than a no-fee cashback card?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sometimes, and the test is arithmetic rather than prestige. Compare the extra rewards the fee card earns on your actual spending with the fee. At a 3% rate against a 2% card on $20,000 of annual spending, the extra is $200 — which does not cover a $395 fee, and certainly not an $895 one. The fee card wins when the credits and lounge access you genuinely use add more than the fee, or when your spending is concentrated in a category where its multiplier is much higher." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get the fee refunded after it posts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sometimes — some issuers refund part or all of an annual fee if the account is closed within a short window after the charge, and some do not. It is not a right and it is not consistent, so ask the issuer before closing rather than assuming it. The safer sequence is to decide before the fee posts: downgrade, ask for a retention offer, or close with the balance at zero." }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-af { padding-top: 1.2rem; }
+  .hero-af h1 { font-size: clamp(2.05rem, 4.5vw, 3.3rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  .af-grid { display: grid; grid-template-columns: 1.05fr .95fr; }
+  .af-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .af-row:first-of-type { border-top: 0; padding-top: 0; }
+  .af-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .af-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .af-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .af-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .af-controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .af-controls .input { flex: 1; min-width: 110px; }
+  .out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .out-row span:first-child { color: var(--ink-soft); }
+  .out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); flex: none; }
+  .out-row .amt.cost { color: var(--red); }
+  .out-row .amt.good { color: var(--green); }
+  .out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 118px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  .rate-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .3rem; }
+  .rate-table th, .rate-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rate-table th:first-child, .rate-table td:first-child { text-align: left; }
+  .rate-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .sources { font-size: .84rem; color: var(--muted); }
+  .sources li { margin-bottom: .35rem; }
+
+  @media (max-width: 960px) {
+    .af-grid { grid-template-columns: 1fr; }
+    .af-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/deductible-reset/">Deductible reset</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+      <a href="/annual-fee-worth-it/" aria-current="page">Annual fee</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Annual fee worth it</nav></div>
+
+<section class="hero hero-af">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">renewal season · 2026–27</p>
+      <h1>An <em>$895 fee</em> is $74.58 a month before you buy anything.</h1>
+      <p class="hero-lead">The fee on a premium card is not a membership you might use — it is a fixed cost you pay in advance, once a cardholder year, and the credits that are supposed to justify it arrive in small pieces that must be activated and used before they expire. Here is the arithmetic that decides it: what you truly capture, against what the card charges and what a no-fee cashback card would have paid you instead.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Value my card
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#renewal">Four options at renewal</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No card details, no sign-up</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Amex Platinum</span><b class="mono">$895</b></div>
+        <div><span>Chase Sapphire Reserve</span><b class="mono">$795</b></div>
+        <div><span>Capital One Venture X</span><b class="mono">$395</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="What a 895 dollar fee buys at a realistic usage level">
+      <p class="eyebrow" style="margin-bottom:.7rem">$895 fee · a realistic year</p>
+      <div class="row"><span>Credits actually used (say $25/mo × 12)</span><b>$300</b></div>
+      <div class="row"><span>Six lounge visits, $30 of value each</span><b>$180</b></div>
+      <div class="row"><span>Extra rewards over a 2% card on $40k</span><b>$200</b></div>
+      <div class="row"><span>Fee</span><b>−$895</b></div>
+      <div class="big"><span>Net value of the card</span><strong class="mono">−$215</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Which is the whole argument in one line: a fee this size needs the credits used in full, the lounge visited often, and spending pointed at the multiplier — or it needs a smaller card.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What the card is worth to you, in one number</h2>
+      <p>Two rules make this honest. Count only credits you redeemed in the past year, not the ones on the marketing page. And count the rewards as the difference between this card's rate and a plain 2% cashback card, because that is what you would have earned without it.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Renew or let it go</h3>
+          <p>The fee is entered as an annual amount as it appears on the statement. Lounge value is what a visit is worth to you — a bought meal and a seat, not the list price of a day pass you would never have purchased.</p>
+        </div>
+      </div>
+      <div class="tool-body af-grid">
+        <div class="tool-inputs af-inputs" style="border-right:1px solid var(--line)">
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">1</span>
+              <div><b>Annual fee</b><small>the line on the statement, including any fee for authorized users if you added them</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">$</span><input id="fee" type="number" min="0" max="5000" step="5" value="895" aria-label="Annual fee"></div>
+              <div class="input" style="max-width:150px"><span class="pre">AU fee</span><input id="au-fee" type="number" min="0" max="1000" step="5" value="0" aria-label="Authorized user fee"></div>
+            </div>
+          </div>
+
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">2</span>
+              <div><b>Statement credits you actually used</b><small>add up the twelve months of credits you redeemed — not the annual maximum</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">$</span><input id="credits" type="number" min="0" max="5000" step="25" value="300" aria-label="Credits used per year"></div>
+              <div class="input" style="max-width:150px"><span class="pre">max</span><input id="credits-max" type="number" min="0" max="5000" step="25" value="600" aria-label="Credits available per year"></div>
+            </div>
+          </div>
+
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">3</span>
+              <div><b>Airport lounge visits a year</b><small>and what one visit is worth to you in food and comfort you would otherwise buy</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">visits</span><input id="visits" type="number" min="0" max="200" step="1" value="6" aria-label="Lounge visits per year"></div>
+              <div class="input" style="max-width:130px"><span class="pre">$ each</span><input id="visit-value" type="number" min="0" max="200" step="5" value="30" aria-label="Value per lounge visit"></div>
+            </div>
+          </div>
+
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">4</span>
+              <div><b>Other benefits you used</b><small>trip insurance you claimed on, a hotel status that got you breakfast, a purchase protection claim — the benefits with a price you can point to</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">$</span><input id="other" type="number" min="0" max="5000" step="25" value="0" aria-label="Other benefits used"></div>
+            </div>
+          </div>
+
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">5</span>
+              <div><b>Spending and the rewards above a 2% card</b><small>your annual spend put through this card, and the rate you actually earn on it</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">$ spend</span><input id="spend" type="number" min="0" max="500000" step="1000" value="40000" aria-label="Annual spending on the card"></div>
+              <div class="input" style="max-width:120px"><span class="pre">earn %</span><input id="earn" type="number" min="0" max="10" step="0.1" value="2.5" aria-label="Effective earn rate percent"></div>
+              <div class="input" style="max-width:120px"><span class="pre">base %</span><input id="base" type="number" min="0" max="10" step="0.1" value="2" aria-label="Cashback rate of the alternative card"></div>
+            </div>
+            <p class="note" style="margin-top:.5rem">Earn rate is cents of value per dollar, at the value you actually redeem at — transfer partners at a good rate are worth more than statement credit at 1¢. Points that sit unused are worth nothing yet.</p>
+          </div>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Net value this year</span>
+            <span class="val mono" id="af-net">−$215</span>
+          </div>
+          <div>
+            <div class="out-row"><span>Fee paid<em id="af-fee-note">including authorized users</em></span><span class="amt cost" id="af-fee">−$895</span></div>
+            <div class="out-row"><span>Credits redeemed<em id="af-cred-note">of the maximum available</em></span><span class="amt good" id="af-credits">+$300</span></div>
+            <div class="out-row"><span>Lounge visits<em id="af-visit-note">visits × value</em></span><span class="amt good" id="af-lounge">+$180</span></div>
+            <div class="out-row"><span>Other benefits used</span><span class="amt good" id="af-other">+$0</span></div>
+            <div class="out-row"><span>Rewards above the 2% alternative<em id="af-earn-note">rate difference × spend</em></span><span class="amt" id="af-extra">+$200</span></div>
+          </div>
+          <div class="kv">
+            <div><span>Credits you would need to break even</span><span class="mono" id="af-breakeven">$415</span></div>
+            <div><span>Value per $1 of fee</span><span class="mono" id="af-ratio">$0.76</span></div>
+            <div class="accent"><span>Credit utilization</span><span class="mono" id="af-use">50%</span></div>
+          </div>
+          <div class="callout" id="af-callout">
+            The card returns <b>$680</b> against an <b>$895</b> fee — a gap of $215, or about $18 a month for the privilege of holding it. Either the credits need to be used in full or the fee does not fit.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Or simply: fee against the rewards it adds</h3>
+          <p>The stripped-down version, for when the credits are noise. Two rates, one spending level, one break-even number.</p>
+        </div>
+      </div>
+      <div class="tool-body af-grid">
+        <div class="tool-inputs af-inputs" style="border-right:1px solid var(--line)">
+          <div class="af-row">
+            <div class="af-rowhead">
+              <span class="af-dot">A</span>
+              <div><b>The two rates and the spending</b><small>fee card rate, the no-fee card rate, and the money you would put through either</small></div>
+            </div>
+            <div class="af-controls">
+              <div class="input"><span class="pre">fee %</span><input id="r-fee-rate" type="number" min="0" max="10" step="0.1" value="2.5" aria-label="Fee card earn rate"></div>
+              <div class="input"><span class="pre">free %</span><input id="r-free-rate" type="number" min="0" max="10" step="0.1" value="2" aria-label="No-fee card earn rate"></div>
+              <div class="input"><span class="pre">$</span><input id="r-spend" type="number" min="0" max="500000" step="1000" value="40000" aria-label="Annual spending"></div>
+            </div>
+            <p class="note" style="margin-top:.5rem">This ignores every credit and benefit, which is the point: if the fee cannot be justified by the rate alone, then the credits have to do all the work — and they only count if you redeem them.</p>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Fee card advantage</span>
+            <span class="val mono" id="r-net">−$695</span>
+          </div>
+          <div>
+            <div class="out-row"><span>Rewards on the fee card<em id="r-fee-rew-note">rate × spend</em></span><span class="amt" id="r-fee-rew">$1,000</span></div>
+            <div class="out-row"><span>Rewards on the no-fee card</span><span class="amt" id="r-free-rew">$800</span></div>
+            <div class="out-row"><span>Extra rewards</span><span class="amt good" id="r-extra">$200</span></div>
+            <div class="out-row"><span>Fee</span><span class="amt cost" id="r-fee">−$895</span></div>
+            <div class="out-row"><span>Spending needed to cover the fee<em>at this rate gap</em></span><span class="amt" id="r-breakeven">$179,000</span></div>
+          </div>
+          <div class="callout" id="r-callout">
+            At a half-point gap, covering an $895 fee takes <b>$179,000</b> of spending. That is the number to carry into the renewal decision: no card is worth a fee it cannot earn back on your own spending, whatever the lounge looks like.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the market</p>
+      <h2>What the fees are now, and why they moved</h2>
+      <p>Both flagship travel cards raised their fees in 2025 and paired the increase with a longer list of credits — which is the pattern across the category, not a coincidence.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <caption class="fine" style="text-align:left;padding-bottom:.4rem">Published annual fees, as reported in late 2026. Verify on the issuer's own page before acting — fees and credits change without notice.</caption>
+        <thead>
+          <tr><th>Card</th><th>Annual fee</th><th>What changed in the 2025 refresh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>American Express Platinum</td><td>$895</td><td>Up from $695; new and enlarged credits (hotel, dining, entertainment, apparel), same earn rate</td></tr>
+          <tr><td>Chase Sapphire Reserve</td><td>$795</td><td>Up from $550; higher travel multipliers, new semiannual credits, higher authorized-user fee</td></tr>
+          <tr><td>Capital One Venture X</td><td>$395</td><td>Held below the two flagship cards while keeping lounge access and travel credits</td></tr>
+          <tr><td>Citi Strata Elite</td><td>$695</td><td>New premium product at launch</td></tr>
+          <tr><td>Delta SkyMiles Reserve</td><td>$650</td><td>Co-brand premium tier</td></tr>
+          <tr><td>United Club Card</td><td>$695</td><td>Co-brand premium tier</td></tr>
+          <tr><td>Hilton Honors Aspire</td><td>$550</td><td>Hotel co-brand premium tier</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine" style="margin-top:.8rem">The two increases alone added $200 and $245 a year to the cost of holding the flagship cards, and for existing Amex Platinum cardholders the first renewal at the new price was January 2026. Chase moved new applicants in June 2025 and existing cardholders in October 2025. Sources: <a href="https://www.kiplinger.com/personal-finance/credit-cards/premium-rewards-cards-more-perks-higher-fees" target="_blank" rel="noopener">Kiplinger, premium rewards cards</a>; <a href="https://fortune.com/2026/03/30/credit-card-annual-fees-soaring-why-people-keep-paying-them-perks-robinhood-american-express-chase/" target="_blank" rel="noopener">Fortune, 30 March 2026</a>; <a href="https://www.insideflyer.com/posts/premium-travel-card-fees-keep-climbing-toward-four-figures/" target="_blank" rel="noopener">InsideFlyer, 10 December 2026</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the fee actually works</p>
+      <h2>Four things people get wrong about an annual fee</h2>
+    </div>
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · It is charged on your anniversary, not on January 1</h3><span class="move-chip">timing</span></div>
+        <dl>
+          <dt>When it lands</dt>
+          <dd>The statement after the anniversary of the account opening. That is why the same card charges two people eleven months apart, and why "my fee went up" is a January problem for one person and a July problem for another.</dd>
+          <dt>What to watch</dt>
+          <dd>The statement that shows the fee is the last cheap moment to act. After it posts you are arguing for a refund; before it posts you are choosing.</dd>
+          <dt>What the fee is not</dt>
+          <dd>A payment toward your balance, a deposit you get back, or something that counts toward minimum spend — though the fee usually does count toward a sign-up bonus requirement on the issuer's terms.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · Statement credits are a coupon book, not money</h3><span class="move-chip">the real catch</span></div>
+        <dl>
+          <dt>The structure</dt>
+          <dd>Credits arrive monthly or quarterly, often need activation, apply to a short merchant list, and expire if unused. A $25 a month credit is $300 a year only for someone who pays for that service anyway, in every month, on time.</dd>
+          <dt>What it is worth</dt>
+          <dd>The amount you would have spent out of your own pocket without the credit. For most people that is well under the headline total — and the headline total is what the marketing page shows.</dd>
+          <dt>The test that takes two minutes</dt>
+          <dd>Open the last twelve statements and add up the credits that actually posted as redeemed. That number, not the maximum, goes in the calculator.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · The rewards have to be measured against a boring card</h3><span class="move-chip">opportunity cost</span></div>
+        <dl>
+          <dt>The comparison</dt>
+          <dd>Without the fee card you would hold something that pays 2% on everything with no fee. The fee card's value is the difference, not its total rewards — counting the whole 3% as a benefit double-counts what you would have earned anyway.</dd>
+          <dt>The arithmetic</dt>
+          <dd>Extra rate × spending − fee. At a half-point gap and 40,000 of spending that is $200 against $895. The gap needs to be much wider, or the spending much larger, before a fee of that size earns its place.</dd>
+          <dt>The exception</dt>
+          <dd>A category multiplier you can actually exploit — groceries, dining, travel booked through the issuer's portal — can widen the gap quickly. It only counts for spending you were already going to do.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · Cancelling is not the only option, and usually not the first</h3><span class="move-chip">the menu</span></div>
+        <dl>
+          <dt>What closing does to your credit</dt>
+          <dd>Not the disaster people describe. Payment history stays on the report, but the available limit disappears from your utilization ratio and the account stops counting toward average account age once it drops off. If that card is a large share of your total limit, closing it can move your score.</dd>
+          <dt>What to try first</dt>
+          <dd>A product change to a no-fee card in the same family keeps the account and its history, and it is a phone call, not an application. Availability is the issuer's call, and asking costs nothing.</dd>
+          <dt>The retention call</dt>
+          <dd>Saying you are thinking of closing is how retention offers appear: a statement credit, bonus points, or occasionally a reduced fee. Ask once, before the fee posts, and take the answer as the answer.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="renewal" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the decision</p>
+      <h2>Four options at renewal, in the order worth trying</h2>
+      <p>None of them requires paying the fee first. The order matters because the cheap options do not damage anything.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>1 · Keep it, on purpose</h3>
+        <p>The calculator says the card returns more than it costs, with credits you actually redeemed last year. Write down which credits and when, because the year you stop tracking them is the year the fee stops paying.</p>
+      </div>
+      <div class="guide">
+        <h3>2 · Product change to a no-fee card</h3>
+        <p>Keeps the account, the history and the limit. You lose the premium benefits and sometimes the points currency; you stop paying the fee. Ask the issuer which no-fee products in the same family you qualify for.</p>
+      </div>
+      <div class="guide">
+        <h3>3 · Ask for a retention offer</h3>
+        <p>One call, before the fee posts, with a real alternative in mind. A credit worth several hundred dollars is common enough to be worth five minutes; it is also recorded on the account and rarely repeated twice in a row.</p>
+      </div>
+    </div>
+    <div class="moves" style="margin-top:1rem">
+      <article class="move">
+        <div class="move-top"><h3>4 · Close it — with the balance at zero, and the replacement already open</h3><span class="move-chip">last</span></div>
+        <dl>
+          <dt>Before you call</dt>
+          <dd>Redeem the points (they usually disappear with the account), download the statements you need for taxes or warranties, confirm every recurring charge that bills to the card, and open the replacement first so the utilization ratio never spikes.</dd>
+          <dt>What to say</dt>
+          <dd>That you want the account closed and a confirmation letter. Ask whether any part of the fee is refundable; some issuers refund it inside a short window, some do not, and the answer decides whether closing now or waiting a month costs you $895.</dd>
+          <dt>After</dt>
+          <dd>Check the next statement for a residual charge, and check your credit report in two months to confirm the account shows as closed by consumer request rather than as a delinquency.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the annual-fee season</p>
+      <h2>Why this lands in December and January</h2>
+      <p>Fee increases take effect on renewal dates, and renewal dates cluster around the new year for cards opened in a January sign-up rush. The same eight weeks also bring the other once-a-year charges.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>What else renews now</h3>
+        <p>Subscriptions that bill annually, insurance deductibles that reset with the plan year, gym contracts with annual maintenance fees, and domain and software renewals. The <a href="/holiday-money-traps/">holiday traps page</a> takes the whole list; this page is the card-sized piece of it.</p>
+      </div>
+      <div class="guide">
+        <h3>The one-page habit</h3>
+        <p>Keep a note with each annual cost, its renewal month, and what it bought you last year. The decision takes two minutes when the numbers are already written down, and it is the only way to notice a fee that doubled quietly.</p>
+      </div>
+      <div class="guide">
+        <h3>What a fee is not worth</h3>
+        <p>Status you describe to other people, a metal card, or credits you intend to use next year. A fee is worth what it returned to you in the year it was charged — the same test as any other subscription, applied to the most expensive one most households own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if you want the kit</p>
+      <h2>Keeping the evidence that the fee paid</h2>
+      <p>Nothing here is needed for the calculator. These are the two cheap tools that make an annual-fee review take two minutes instead of an evening, plus the playbook for the rest of the annual charges.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the renewal calendar</span>
+        <h3>2027 weekly planner</h3>
+        <p>One page per week with room for the month's fixed costs. Writing the renewal month next to the card is what turns a surprise fee into a decision.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=2027+weekly+planner&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">count the credits</span>
+        <h3>Budget planner notebook</h3>
+        <p>Twelve months of statement credits is a column, not a memory. A monthly page with a line for each credit is how you find out whether you redeemed $300 or $40.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the other annual resets</span>
+        <h3>Money Traps Playbook</h3>
+        <p>Annual fees, deductibles, subscription renewals and the recurring charges that arrive in the same few weeks — ordered by what they cost per year.</p>
+        <span class="price">Money Traps Playbook · $6.99</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See the playbook on Gumroad ↗</a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:.9rem">Some links above are affiliate links: if you buy through them, this site may earn a commission at no extra cost to you. This page does not recommend any particular card and earns nothing from an issuer; the fees and benefits cited are as reported in the sources below and change without notice.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>When is the annual fee charged?</summary>
+        <p>Once per cardholder year, on the statement after the anniversary of opening — not on January 1. The months before that line appears are the cheap time to decide: product change, retention offer, or close with the balance at zero.</p>
+      </details>
+      <details>
+        <summary>Does cancelling a card hurt my credit score?</summary>
+        <p>The payment history stays and a closed account in good standing keeps reporting for years. What changes is your utilization — the limit disappears while any balance remains — and eventually your average account age. If the card is a large share of your total limit, close it with a zero balance and after the replacement is open.</p>
+      </details>
+      <details>
+        <summary>What is a retention offer, and how do I ask?</summary>
+        <p>A credit, bonus or reduced fee an issuer gives a cardholder who says they are considering closing. Call the number on the back of the card before the fee posts, say the fee has risen and you are comparing a cheaper card, and ask whether there is an offer. It is not guaranteed and not usually repeated year after year.</p>
+      </details>
+      <details>
+        <summary>Are statement credits worth their face value?</summary>
+        <p>Only what you would have spent anyway. Most are monthly or quarterly, need activation, apply to a short merchant list and expire. Count the credits that actually posted as redeemed in the last twelve months; that is the honest input for the calculator.</p>
+      </details>
+      <details>
+        <summary>Is a fee card ever better than a no-fee cashback card?</summary>
+        <p>When the credits and lounge access you genuinely use exceed the fee, or when your spending is concentrated in a category with a much higher multiplier. On rate alone, a half-point gap over $40,000 of spending is $200 — not enough to cover a $395 fee, let alone an $895 one.</p>
+      </details>
+      <details>
+        <summary>Can I get the fee refunded after it posts?</summary>
+        <p>Sometimes, and it varies by issuer: some refund part or all of a fee if you close within a short window, some do not. Ask before you close rather than assuming. Deciding before the fee posts avoids the question altogether.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">sources</p>
+      <h2>Where the numbers come from</h2>
+    </div>
+    <ul class="sources">
+      <li>Kiplinger, <a href="https://www.kiplinger.com/personal-finance/credit-cards/premium-rewards-cards-more-perks-higher-fees" target="_blank" rel="noopener">Premium Rewards Cards: More Perks, Higher Fees</a> — fee levels and credit structures for the flagship cards.</li>
+      <li>Fortune, <a href="https://fortune.com/2026/03/30/credit-card-annual-fees-soaring-why-people-keep-paying-them-perks-robinhood-american-express-chase/" target="_blank" rel="noopener">Credit card annual fees are soaring past $800</a>, 30 March 2026 — fee history and the credit strategy behind it.</li>
+      <li>InsideFlyer, <a href="https://www.insideflyer.com/posts/premium-travel-card-fees-keep-climbing-toward-four-figures/" target="_blank" rel="noopener">Premium travel card fees keep climbing toward four figures</a>, 10 December 2026 — current fee list across issuers.</li>
+      <li>Card terms and the current benefits page on each issuer's own site — the only place the live fee, credit list and activation rules for your account are stated.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators for the costs that arrive once a year and are easy to underestimate — fees, taxes, heating, contracts and deductibles.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#leaks">Subscription leaks</a>
+        <a href="/#compound">Compound interest</a>
+        <a href="/#budget">50/30/20</a>
+        <a href="/year-end-tax/">Year-end tax</a>
+        <a href="/fed-rate-hike/">Fed rate hike</a>
+        <a href="/holiday-money-traps/">Holiday traps</a>
+        <a href="/bonus-tax-calc/">Bonus tax</a>
+        <a href="/side-hustle-tax/">Side hustle tax</a>
+        <a href="/fsa-deadline-calc/">FSA deadline</a>
+        <a href="/space-heater-cost/">Heater cost</a>
+        <a href="/gym-cost-calc/">Gym cost</a>
+        <a href="/deductible-reset/">Deductible reset</a>
+        <a href="/annual-fee-worth-it/">Annual fee</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial advice. Card fees, credits and terms belong to the issuers and change without notice; verify on the issuer's page before acting. Some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 15 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+  function signed(n) { return (n < 0 ? '−' : '+') + money(n); }
+  function signedPlain(n) { return (n < 0 ? '−' : '+') + '$' + Math.abs(Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  function calc() {
+    var fee = num('fee') + num('au-fee');
+    var credits = num('credits');
+    var creditsMax = num('credits-max');
+    var visits = num('visits');
+    var visitValue = num('visit-value');
+    var other = num('other');
+    var spend = num('spend');
+    var earn = num('earn') / 100;
+    var base = num('base') / 100;
+
+    var lounge = visits * visitValue;
+    var extra = spend * Math.max(0, earn - base);
+    var value = credits + lounge + other + extra;
+    var net = value - fee;
+
+    $('af-fee').textContent = fee > 0 ? '−' + money(fee) : '$0';
+    $('af-fee-note').textContent = num('au-fee') > 0 ? 'base fee plus authorized user' : 'the statement line';
+    $('af-credits').textContent = '+' + money(credits);
+    $('af-cred-note').textContent = creditsMax > 0 ? Math.round((credits / creditsMax) * 100) + '% of the ' + money(creditsMax) + ' available' : money(credits) + ' redeemed';
+    $('af-lounge').textContent = '+' + money(lounge);
+    $('af-visit-note').textContent = visits + ' × ' + money(visitValue);
+    $('af-other').textContent = '+' + money(other);
+    $('af-extra').textContent = '+' + money(extra);
+    $('af-earn-note').textContent = (Math.round((earn - base) * 1000) / 10).toFixed(1) + ' pts × ' + money(spend);
+    $('af-net').textContent = signed(net);
+    $('af-net').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
+
+    var gap = fee - (lounge + other + extra);
+    $('af-breakeven').textContent = gap > 0 ? money(gap) : '$0 — already covered';
+    $('af-ratio').textContent = fee > 0 ? '$' + (Math.round((value / fee) * 100) / 100).toFixed(2) : '—';
+    $('af-use').textContent = creditsMax > 0 ? Math.round((credits / creditsMax) * 100) + '%' : '—';
+
+    var c = $('af-callout');
+    if (fee <= 0) {
+      c.innerHTML = 'With no fee on the account there is nothing to justify — the credits and rewards are simply a benefit.';
+    } else if (net >= 0) {
+      c.innerHTML = 'The card returns <b>' + money(value) + '</b> against a <b>' + money(fee) + '</b> fee — about <b>' + money(net) +
+        '</b> ahead, or ' + money(net / 12) + ' a month. That verdict depends on the credits being redeemed in full again next year.';
+    } else {
+      var short = Math.abs(net);
+      c.innerHTML = 'The card returns <b>' + money(value) + '</b> against a <b>' + money(fee) + '</b> fee — a gap of <b>' +
+        money(short) + '</b>, about ' + money(short / 12) + ' a month. Either the credits get used in full or the fee does not fit.';
+    }
+    calcRate();
+  }
+
+  function calcRate() {
+    var fee = num('fee') + num('au-fee');
+    var fr = num('r-fee-rate') / 100;
+    var nr = num('r-free-rate') / 100;
+    var spend = num('r-spend');
+
+    var feeRew = spend * fr;
+    var freeRew = spend * nr;
+    var extra = feeRew - freeRew;
+    var net = extra - fee;
+
+    $('r-fee-rew').textContent = money(feeRew);
+    $('r-fee-rew-note').textContent = (Math.round(fr * 1000) / 10).toFixed(1) + '% × ' + money(spend);
+    $('r-free-rew').textContent = money(freeRew);
+    $('r-extra').textContent = (extra >= 0 ? '+' : '−') + money(extra);
+    $('r-extra').className = 'amt ' + (extra >= 0 ? 'good' : 'cost');
+    $('r-fee').textContent = fee > 0 ? '−' + money(fee) : '$0';
+    $('r-net').textContent = signed(net);
+    $('r-net').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
+
+    var ratio = fr - nr;
+    var be = ratio > 0 ? fee / ratio : null;
+    $('r-breakeven').textContent = be === null ? 'no rate gap' : money(be);
+
+    var c = $('r-callout');
+    if (ratio <= 0) {
+      c.innerHTML = 'The fee card earns no more than the no-fee card here, so there is no spending level at which it pays for itself. Any value has to come from credits and benefits alone.';
+    } else if (net >= 0) {
+      c.innerHTML = 'At a ' + (Math.round(ratio * 1000) / 10).toFixed(1) + '-point gap, <b>' + money(spend) +
+        '</b> of spending covers the fee with ' + money(net) + ' to spare. The break-even is <b>' + money(be) + '</b> of spending.';
+    } else {
+      c.innerHTML = 'At a ' + (Math.round(ratio * 1000) / 10).toFixed(1) + '-point gap, covering a <b>' + money(fee) +
+        '</b> fee takes <b>' + money(be) + '</b> of spending — you are at ' + money(spend) +
+        '. That gap is what the credits have to close, and only if you redeem them.';
+    }
+  }
+
+  ['fee', 'au-fee', 'credits', 'credits-max', 'visits', 'visit-value', 'other', 'spend', 'earn', 'base',
+   'r-fee-rate', 'r-free-rate', 'r-spend'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Deductible Reset on January 1: What January Care Really Costs (2027)</title>
+<meta name="description" content="A health plan deductible resets with the plan year, so the same $300 of care can cost $300 in January and $60 in December. Free calculator: what you pay until the deductible is met, coinsurance after it, and which of two plans costs less over a year.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/deductible-reset/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="The January reset: why the same doctor visit costs five times more in the new year">
+<meta property="og:description" content="Your deductible starts over on January 1 even though nothing about your health changed. Put your deductible, coinsurance and a few months of care in and see the bill — then compare two plans over a full year.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/deductible-reset/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Deductible Reset Calculator (January out-of-pocket and plan comparison)",
+  "url": "https://smartspark-tools.dynv6.net/deductible-reset/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Works out what a patient pays before and after a plan-year deductible is met, given the deductible, the amount already credited, the coinsurance rate, the out-of-pocket maximum and the allowed charges for care, and compares the full-year cost of two plans with different premiums and deductibles."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Deductible reset", "item": "https://smartspark-tools.dynv6.net/deductible-reset/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my deductible start over on January 1?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because a deductible is an annual accumulator tied to the plan year, not to you. If your plan runs on the calendar year, the claims counted against your deductible stop counting on December 31 and the accumulator returns to zero on January 1. Only the plan year matters: some employer plans and some marketplace plans run on a different twelve-month cycle, and in that case the reset lands on the first day of that cycle instead of January 1." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything covered before I meet the deductible?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, and it is worth knowing exactly what. Non-grandfathered ACA plans must cover recommended preventive services with no cost sharing, so an annual physical, screening tests and recommended vaccines do not touch the deductible. Many plans also cover a set number of primary care or specialist visits at a flat copay before the deductible, cover generic prescriptions on a separate drug deductible, or pay for some services at coinsurance without a deductible. The Summary of Benefits and Coverage your insurer must give you lists these exceptions, along with two worked examples for real care scenarios." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a higher deductible ever cost less overall?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often yes, if you are healthy and the premium saving is large. The trade is certain money against possible money: a lower premium is saved every month whether or not you see a doctor, while a lower deductible only helps in a year with real claims. The second calculator on this page adds the premiums, the deductible, the coinsurance and the out-of-pocket maximum together under your own expected spending, and shows the spending level at which the two plans cross over." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the deductible and the out-of-pocket maximum?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The deductible is the amount you pay before the plan starts sharing costs; the out-of-pocket maximum is the ceiling on what you pay for in-network covered care in the plan year, after which the plan pays 100 percent of covered services. The deductible counts toward the maximum, so the two numbers are not added together. Premiums never count toward either one, and neither do charges for services the plan does not cover." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move care into December to avoid paying the deductible twice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If your deductible is already met for this plan year, care you receive before the reset is covered under the cheaper terms, so moving a needed appointment or a refill earlier can genuinely save money. If it is not met, moving care into December does not help, because you pay full price either way and the January reset does not change that. Never bring forward care you do not need; the saving is real only for care you were going to receive anyway." }
+    },
+    {
+      "@type": "Question",
+      "name": "I am on a marketplace plan. What are the 2027 deadlines?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Federal marketplace open enrollment for 2027 coverage runs from November 1, 2026 to January 15, 2027. Enrolling by December 15, 2026 gives coverage that starts January 1, 2027; enrolling between December 16 and January 15 gives coverage that starts February 1, 2027. A few states run their own exchanges on different dates, so check your state exchange. Outside open enrollment you can enroll only with a qualifying life event and a special enrollment period." }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-dr { padding-top: 1.2rem; }
+  .hero-dr h1 { font-size: clamp(2.05rem, 4.5vw, 3.3rem); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+
+  .dr-grid { display: grid; grid-template-columns: 1.05fr .95fr; }
+  .dr-row { border-top: 1px dashed var(--line); padding: .8rem 0 .75rem; }
+  .dr-row:first-of-type { border-top: 0; padding-top: 0; }
+  .dr-rowhead { display: flex; align-items: center; gap: .6rem; margin-bottom: .45rem; }
+  .dr-dot {
+    width: 24px; height: 24px; flex: none; border-radius: 7px; display: grid; place-items: center;
+    background: var(--accent-wash); color: var(--accent-deep);
+    font-family: var(--display); font-weight: 700; font-size: .74rem;
+  }
+  .dr-rowhead b { font-size: .92rem; font-weight: 600; display: block; line-height: 1.25; }
+  .dr-rowhead small { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; }
+  .dr-controls { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .dr-controls .input { flex: 1; min-width: 120px; }
+  .out-row { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .38rem 0; border-bottom: 1px dashed var(--line); font-size: .87rem; }
+  .out-row span:first-child { color: var(--ink-soft); }
+  .out-row .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); flex: none; }
+  .out-row .amt.cost { color: var(--red); }
+  .out-row .amt.good { color: var(--green); }
+  .out-row em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.45; }
+
+  .moves { display: grid; gap: 1rem; }
+  .move {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm);
+  }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-top h3 { font-size: 1.12rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 118px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+
+  .rate-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .3rem; }
+  .rate-table th, .rate-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rate-table th:first-child, .rate-table td:first-child { text-align: left; }
+  .rate-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .table-scroll { overflow-x: auto; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .sources { font-size: .84rem; color: var(--muted); }
+  .sources li { margin-bottom: .35rem; }
+
+  @media (max-width: 960px) {
+    .dr-grid { grid-template-columns: 1fr; }
+    .dr-inputs { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+    .hero-facts { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .move dl { grid-template-columns: 1fr; gap: .1rem .8rem; }
+    .move dt { padding-top: .4rem; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/fsa-deadline-calc/">FSA deadline</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+      <a href="/deductible-reset/" aria-current="page">Deductible reset</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Deductible reset</nav></div>
+
+<section class="hero hero-dr">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">january 1 · plan year reset</p>
+      <h1>The same doctor visit costs <em>five times more</em> in January than it did in December.</h1>
+      <p class="hero-lead">Nothing about your health changed on January 1 — your deductible did. If your plan runs on the calendar year, the accumulator goes back to zero, the plan stops sharing costs, and you pay the full allowed amount again until the new deductible is met. Here is what that means for your first months of 2027, and how to tell which of two plans really costs less over a year.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my January
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#plans">Compare two plans</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Your numbers, not a quote</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Average single deductible</span><b class="mono">$1,886</b></div>
+        <div><span>Workers with a deductible</span><b class="mono">88%</b></div>
+        <div><span>2027 enrollment ends</span><b class="mono">Jan 15</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="A 300 dollar visit before and after the reset">
+      <p class="eyebrow" style="margin-bottom:.7rem">the same $300 of care</p>
+      <div class="row"><span>Dec 20, deductible met, 20% coinsurance</span><b>$60</b></div>
+      <div class="row"><span>Jan 5, new plan year, nothing met</span><b>$300</b></div>
+      <div class="row"><span>Difference for one visit</span><b>+$240</b></div>
+      <div class="row"><span>Typical single deductible (KFF 2025)</span><b>$1,886</b></div>
+      <div class="big"><span>Visits at $150 each before the plan pays again</span><strong class="mono">13</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Thirteen visits, or one hospital stay, before cost sharing returns to where it was in December. The premium did not go down for any of those months.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What you pay until the plan starts sharing again</h2>
+      <p>Use the numbers printed on your plan's Summary of Benefits and Coverage, not the ones on the brochure. The first dollars of care in a new plan year are paid at the full allowed amount; after the deductible, your coinsurance applies, until the out-of-pocket maximum caps the year.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>January out-of-pocket</h3>
+          <p>Allowed charges are the insurer-negotiated prices, not the list price on the bill, and they are what the deductible is counted against. Nothing here models copays, drug tiers or out-of-network care.</p>
+        </div>
+      </div>
+      <div class="tool-body dr-grid">
+        <div class="tool-inputs dr-inputs" style="border-right:1px solid var(--line)">
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">1</span>
+              <div><b>Annual deductible</b><small>the individual number on your plan, not the family one, unless this is family coverage</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$</span><input id="deductible" type="number" min="0" max="20000" step="50" value="1886" aria-label="Annual deductible"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">2</span>
+              <div><b>Already counted this plan year</b><small>zero if the year just started; on an off-cycle plan year, put what has been credited so far</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$</span><input id="credited" type="number" min="0" max="20000" step="10" value="0" aria-label="Amount already counted toward the deductible"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">3</span>
+              <div><b>Your coinsurance after the deductible</b><small>the percentage you pay, e.g. 20% — not the percentage the plan pays</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">%</span><input id="coins" type="number" min="0" max="100" step="5" value="20" aria-label="Coinsurance percentage you pay"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">4</span>
+              <div><b>Allowed charges you expect</b><small>the care you will actually use in the period below — appointments, labs, imaging, a procedure, a prescription course</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$</span><input id="charges" type="number" min="0" max="200000" step="100" value="2400" aria-label="Expected allowed charges"></div>
+              <div class="input" style="max-width:130px"><span class="pre">months</span><input id="months" type="number" min="1" max="12" step="1" value="3" aria-label="Number of months covered"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">5</span>
+              <div><b>Out-of-pocket maximum</b><small>the ceiling for in-network covered care; the deductible counts toward it, premiums do not</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$</span><input id="oopmax" type="number" min="0" max="30000" step="100" value="6000" aria-label="Out-of-pocket maximum"></div>
+            </div>
+          </div>
+
+          <p class="note" style="margin-top:.8rem">Reference points for 2026: the IRS sets the minimum deductible for an HSA-qualified high-deductible plan at $1,700 self-only and $3,400 family, with out-of-pocket maximums of $8,500 and $17,000. Employer plans average $1,886 for single coverage, but firms with 10 to 199 workers average $2,631 — the size of the deductible is mostly a question of how big your employer is.</p>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">You pay, before the plan shares</span>
+            <span class="val mono" id="dr-total">$1,988.80</span>
+          </div>
+          <div>
+            <div class="out-row"><span>Full price until the deductible is met<em id="dr-full-note">$1,886 of charges at 100%</em></span><span class="amt cost" id="dr-full">$1,886.00</span></div>
+            <div class="out-row"><span>Then coinsurance on the rest<em id="dr-coins-note">$514 × 20%</em></span><span class="amt cost" id="dr-coins">$102.80</span></div>
+            <div class="out-row"><span>Share of the allowed charges you pay<em>the plan pays the remainder</em></span><span class="amt" id="dr-pct">82.9%</span></div>
+            <div class="out-row"><span>Monthly set-aside for this period<em id="dr-month-note">spread over used months</em></span><span class="amt" id="dr-month">$662.93</span></div>
+            <div class="out-row"><span>Left before you hit the out-of-pocket cap<em>after that the plan pays 100%</em></span><span class="amt" id="dr-room">$4,011.20</span></div>
+          </div>
+          <div class="kv">
+            <div><span>Deductible still unmet at year end</span><span class="mono" id="dr-unmet">$0</span></div>
+            <div><span>Each $150 visit, before the deductible is met</span><span class="mono" id="dr-visit">$150</span></div>
+            <div class="accent"><span>Each $150 visit once it is met</span><span class="mono" id="dr-visit-after">$30</span></div>
+          </div>
+          <div class="callout" id="dr-callout">
+            Two thousand four hundred dollars of care costs <b>$1,988.80</b> in a fresh plan year — about 83% of it, because almost all of it lands in the deductible. The same care in December, with the deductible met, would have cost about <b>$480</b>.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="plans" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">choose the plan</p>
+      <h2>Low premium and a big deductible, or the reverse?</h2>
+      <p>Two plans, one year: premiums are paid no matter what, cost sharing is paid only if you use care. Add your expected spending and the two totals cross at a spending level you can see. Employer contributions to an HSA or HRA reduce your side of the cost and are counted here.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">◇</span>
+        <div>
+          <h3>Two plans, one year</h3>
+          <p>Premium figures are what comes out of your paycheck per month, not the full premium. Copays are ignored, so a plan with many small copays will look slightly worse here than it is.</p>
+        </div>
+      </div>
+      <div class="tool-body dr-grid">
+        <div class="tool-inputs dr-inputs" style="border-right:1px solid var(--line)">
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">A</span>
+              <div><b>Plan A — the lean one</b><small>low premium, high deductible, usually paired with an HSA</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$/mo</span><input id="a-prem" type="number" min="0" max="3000" step="5" value="95" aria-label="Plan A monthly premium"></div>
+              <div class="input"><span class="pre">ded</span><input id="a-ded" type="number" min="0" max="20000" step="50" value="3500" aria-label="Plan A deductible"></div>
+            </div>
+            <div class="dr-controls" style="margin-top:.4rem">
+              <div class="input"><span class="pre">co%</span><input id="a-coins" type="number" min="0" max="100" step="5" value="20" aria-label="Plan A coinsurance"></div>
+              <div class="input"><span class="pre">max</span><input id="a-oop" type="number" min="0" max="30000" step="100" value="7000" aria-label="Plan A out-of-pocket maximum"></div>
+              <div class="input"><span class="pre">HSA</span><input id="a-hsa" type="number" min="0" max="10000" step="50" value="500" aria-label="Plan A employer HSA contribution"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">B</span>
+              <div><b>Plan B — the comfortable one</b><small>higher premium, low deductible, more predictable months</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$/mo</span><input id="b-prem" type="number" min="0" max="3000" step="5" value="210" aria-label="Plan B monthly premium"></div>
+              <div class="input"><span class="pre">ded</span><input id="b-ded" type="number" min="0" max="20000" step="50" value="750" aria-label="Plan B deductible"></div>
+            </div>
+            <div class="dr-controls" style="margin-top:.4rem">
+              <div class="input"><span class="pre">co%</span><input id="b-coins" type="number" min="0" max="100" step="5" value="20" aria-label="Plan B coinsurance"></div>
+              <div class="input"><span class="pre">max</span><input id="b-oop" type="number" min="0" max="30000" step="100" value="4500" aria-label="Plan B out-of-pocket maximum"></div>
+              <div class="input"><span class="pre">HSA</span><input id="b-hsa" type="number" min="0" max="10000" step="50" value="0" aria-label="Plan B employer HSA contribution"></div>
+            </div>
+          </div>
+
+          <div class="dr-row">
+            <div class="dr-rowhead">
+              <span class="dr-dot">C</span>
+              <div><b>Allowed charges you expect all year</b><small>an average year of care for you, on your insurer's negotiated prices</small></div>
+            </div>
+            <div class="dr-controls">
+              <div class="input"><span class="pre">$</span><input id="year-spend" type="number" min="0" max="300000" step="250" value="3000" aria-label="Expected annual allowed charges"></div>
+            </div>
+            <p class="note" style="margin-top:.5rem">A healthy adult often lands under $1,500 of allowed charges; one hospital admission is usually above $20,000. Move the number and watch which plan wins — that is the honest way to choose, because the average is not your year.</p>
+          </div>
+        </div>
+
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cheaper plan at this spending</span>
+            <span class="val mono" id="pl-win">Plan A</span>
+          </div>
+          <div>
+            <div class="out-row"><span>Plan A — premiums<em id="pl-a-prem-note">$95 × 12</em></span><span class="amt" id="pl-a-prem">$1,140</span></div>
+            <div class="out-row"><span>Plan A — cost sharing<em id="pl-a-oop-note">after the employer HSA</em></span><span class="amt cost" id="pl-a-oop">$2,500</span></div>
+            <div class="out-row"><span>Plan A — total for the year</span><span class="amt" id="pl-a-total">$3,640</span></div>
+            <div class="out-row"><span>Plan B — premiums<em id="pl-b-prem-note">$210 × 12</em></span><span class="amt" id="pl-b-prem">$2,520</span></div>
+            <div class="out-row"><span>Plan B — cost sharing<em id="pl-b-oop-note">after the employer HSA</em></span><span class="amt cost" id="pl-b-oop">$1,200</span></div>
+            <div class="out-row"><span>Plan B — total for the year</span><span class="amt" id="pl-b-total">$3,720</span></div>
+            <div class="out-row"><span>Difference<em>the gap you are deciding about</em></span><span class="amt" id="pl-diff">$80</span></div>
+          </div>
+          <div class="kv">
+            <div><span>They cost the same at about</span><span class="mono" id="pl-crossover">$4,050 of care</span></div>
+            <div><span>Cost at $25,000 of care (a bad year)</span><span class="mono" id="pl-badyear">A $8,140 · B $7,020</span></div>
+          </div>
+          <div class="callout" id="pl-callout">
+            At $3,000 of care the lean plan saves about <b>$80</b>. Push the spending up and the comfortable plan takes over: the crossover is around <b>$4,050</b> of allowed charges, which is roughly one imaging study or one short hospital stay.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the reset works</p>
+      <h2>Four things that decide January's bill</h2>
+      <p>None of them is your health. They are the plan year, the allowed amount, the coinsurance and the ceiling.</p>
+    </div>
+
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>1 · The deductible is an accumulator with a date on it</h3><span class="move-chip">plan year</span></div>
+        <dl>
+          <dt>What resets</dt>
+          <dd>The running total of claims the plan has credited toward your deductible. On the first day of the new plan year it is zero, and every dollar of covered care is paid by you at the allowed amount again — the plan is not being difficult, it is applying the same contract it applied last January.</dd>
+          <dt>When it resets</dt>
+          <dd>On the plan year, which is the calendar year for most employer plans and most marketplace plans. Some employer plans run July to June, and some school and state plans start on other months — in those cases the reset is not January 1, and moving appointments around New Year does nothing.</dd>
+          <dt>What does not reset</dt>
+          <dd>Your premium, your network, your plan's formulary, and any amount carried in a health savings or reimbursement arrangement. An HSA balance is yours and rolls over; a general-purpose FSA balance does not, which is a separate deadline covered on the <a href="/fsa-deadline-calc/">FSA page</a>.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>2 · You pay the allowed amount, not the bill</h3><span class="move-chip">the number that matters</span></div>
+        <dl>
+          <dt>Allowed amount</dt>
+          <dd>The insurer-negotiated price for the service. A $420 billed visit might have a $180 allowed amount in-network; the deductible is filled with the $180, not the $420. This is why the same procedure "costs" wildly different amounts on different plans without any of them being a scam.</dd>
+          <dt>Before the deductible</dt>
+          <dd>You pay 100% of the allowed amount for services subject to the deductible. That is the January shock: the plan's negotiated discount still applies, and nothing else does.</dd>
+          <dt>After the deductible</dt>
+          <dd>Your coinsurance percentage applies — 20% is common — and the plan pays the rest, until the out-of-pocket maximum is reached. After that, covered in-network care is paid in full by the plan for the rest of the year.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>3 · Preventive care is the exception, and it is written down</h3><span class="move-chip">still free</span></div>
+        <dl>
+          <dt>The requirement</dt>
+          <dd>Non-grandfathered ACA plans must cover recommended preventive services — annual physicals, many screenings, recommended vaccines, contraception — with no cost sharing, before the deductible. A January physical does not have to cost you the deductible.</dd>
+          <dt>The document</dt>
+          <dd>Your insurer must give you a Summary of Benefits and Coverage, a standardized few pages with a coverage table and two worked examples of real care. It names the services excluded from the deductible and the copay tiers — the fastest way to find out what January will actually cost you.</dd>
+          <dt>The trap</dt>
+          <dd>A visit that starts as preventive and turns into a problem visit is billed as a problem visit. Ask the office how the visit will be coded before you are seen, and whether the lab work ordered is screening or diagnostic.</dd>
+        </dl>
+      </article>
+
+      <article class="move">
+        <div class="move-top"><h3>4 · Timing care around December 31 is worth real money — once</h3><span class="move-chip">if, and only if</span></div>
+        <dl>
+          <dt>When you have met the deductible</dt>
+          <dd>Care before the reset is covered at coinsurance. If you already know you need an appointment, a refill, a scan or a procedure, doing it in December instead of February can save the whole allowed amount of that service. This is the one case where the calendar is worth money.</dd>
+          <dt>When you have not met it</dt>
+          <dd>Nothing changes. You pay the full allowed amount in December and again in January, so moving care forward buys nothing except a worse holiday.</dd>
+          <dt>The line</dt>
+          <dd>Bring forward care that is already indicated. Do not order tests to "use up" a deductible — unnecessary care is not a saving, and a test with a false positive leads to more care.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">context</p>
+      <h2>Where the average deductible sits, and why yours is not the average</h2>
+      <p>Numbers from the 2025 KFF Employer Health Benefits Survey, the benchmark for what U.S. workers actually face. Use them to sanity-check your own plan, not to argue with it.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="rate-table">
+        <caption class="fine" style="text-align:left;padding-bottom:.4rem">Average general annual deductible, workers with single coverage in a plan with a deductible — KFF EHBS 2025</caption>
+        <thead>
+          <tr><th>Group</th><th>Average single deductible</th><th>In a plan with $2,000+</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>All covered workers with a deductible</td><td>$1,886</td><td>34%</td></tr>
+          <tr><td>Firms with 10–199 workers</td><td>$2,631</td><td>53%</td></tr>
+          <tr><td>Firms with 200+ workers</td><td>$1,670</td><td>28%</td></tr>
+          <tr><td>HMO</td><td>$1,649</td><td>—</td></tr>
+          <tr><td>PPO</td><td>$1,337</td><td>—</td></tr>
+          <tr><td>POS</td><td>$2,122</td><td>—</td></tr>
+          <tr><td>High-deductible plan with HSA</td><td>$2,609</td><td>—</td></tr>
+          <tr><td>Aggregate family deductible, PPO</td><td>$3,118</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine" style="margin-top:.8rem">Eighty-eight percent of covered workers had a general annual deductible in 2025, and the average has risen 43% in ten years. Family coverage averaged about $27,000 in total premium, of which the worker paid roughly $6,850 — which is why the deductible conversation and the premium conversation are the same conversation. Source: <a href="https://www.kff.org/health-costs/2025-employer-health-benefits-survey/" target="_blank" rel="noopener">KFF, 2025 Employer Health Benefits Survey</a>, published 22 October 2025.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the hsa lever</p>
+      <h2>A high deductible is cheaper to survive if you fund the account next to it</h2>
+      <p>If the plan qualifies, the deductible you are afraid of is paid with pre-tax money — which is a discount at your marginal rate, not a way to avoid the cost.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>The 2026 limits</h3>
+        <p>HSA-qualified plans need a deductible of at least <b>$1,700</b> self-only or <b>$3,400</b> family, and an out-of-pocket maximum no higher than <b>$8,500</b> or <b>$17,000</b>. You may contribute up to <b>$4,400</b> self-only or <b>$8,750</b> family in 2026, plus $1,000 if you are 55 or older. Source: <a href="https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2025-19</a>.</p>
+      </div>
+      <div class="guide">
+        <h3>Why it is different from an FSA</h3>
+        <p>An HSA is yours: it rolls over, it follows you when you change jobs, and it can be invested. A general-purpose FSA is use-it-or-lose-it inside the plan year, with a limited carryover or grace period set by the employer. Putting January's deductible through an HSA is a permanent account; putting it through an FSA is a deadline.</p>
+      </div>
+      <div class="guide">
+        <h3>The honest arithmetic</h3>
+        <p>Moving from a $750 deductible to a $3,500 one saves premium every month but exposes you to $2,750 of extra cost in a bad year. Contributing the premium difference to an HSA at a 22% marginal rate turns $1,380 of premium saving into about $1,770 of pre-tax room. It is a wash at average spending and a gain if you stay healthy — which is exactly why the plan comparison above needs your own number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">deadlines</p>
+      <h2>Two January dates that cost more than the deductible</h2>
+      <p>Both are about being uninsured, which is more expensive than any deductible.</p>
+    </div>
+    <div class="moves">
+      <article class="move">
+        <div class="move-top"><h3>Marketplace enrollment for 2027 closes January 15 — and December 15 is what starts coverage on January 1</h3><span class="move-chip">2027 coverage</span></div>
+        <dl>
+          <dt>November 1, 2026</dt>
+          <dd>Open enrollment opened for 2027 marketplace plans.</dd>
+          <dt>December 15, 2026</dt>
+          <dd>Last day to enroll or change plans for coverage that starts January 1, 2027.</dd>
+          <dt>January 15, 2027</dt>
+          <dd>Open enrollment ends. Enrolling between December 16 and January 15 gives coverage that starts February 1, 2027 — a January with no plan and no negotiated prices, and no way to buy one afterward without a qualifying life event.</dd>
+          <dt>State exchanges</dt>
+          <dd>States that run their own marketplace set their own dates, and some extend past January 15 while a few close earlier. Check the state exchange rather than the federal page. Sources: <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/" target="_blank" rel="noopener">HealthCare.gov dates and deadlines</a>; <a href="https://content.govdelivery.com/accounts/USCMS/bulletins/4311f4e" target="_blank" rel="noopener">CMS plan year 2027 fact sheet</a>, 30 October 2026.</dd>
+        </dl>
+      </article>
+      <article class="move">
+        <div class="move-top"><h3>The first premium payment starts the coverage, not the enrollment</h3><span class="move-chip">cash flow</span></div>
+        <dl>
+          <dt>The gap</dt>
+          <dd>Enrolling is not the same as being covered: coverage begins when the first premium is paid. A plan chosen on December 14 and paid on January 6 leaves a five-day hole in which nothing is covered and no claim can be filed.</dd>
+          <dt>What to do</dt>
+          <dd>Pay the first premium the same week you enroll, and keep the confirmation. If the insurer's payment page fails, pay by the method the confirmation email lists and keep the receipt — a January claim denied for non-payment is a paperwork problem you do not want to solve from an emergency room.</dd>
+          <dt>What it costs to be wrong</dt>
+          <dd>The deductible is a known number with a ceiling. An uninsured hospital visit is neither: it is billed at list price, with no negotiated discount, and it is the single most common reason a medical bill turns into collections.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">if you want the kit</p>
+      <h2>Turning the estimate into a measurement</h2>
+      <p>Nothing here is needed for the calculator. These are the two purchases that make the numbers above concrete, plus the playbook for the other annual costs that reset on the same date.</p>
+    </div>
+    <div class="rec-grid four">
+      <article class="rec">
+        <span class="tagline">FSA / HSA eligible</span>
+        <h3>Blood pressure monitor</h3>
+        <p>An at-home reading costs nothing per use and often replaces a follow-up visit. Eligible for HSA and FSA funds without a prescription under current IRS guidance; check the product's eligibility label.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=fsa+eligible+blood+pressure+monitor&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">FSA / HSA eligible</span>
+        <h3>First aid kit</h3>
+        <p>The small stuff that otherwise becomes an urgent-care copay: the kit costs less than one visit's cost sharing and counts as an eligible expense for most accounts.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=fsa+eligible+first+aid+kit&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">keep the receipts</span>
+        <h3>Receipt organizer</h3>
+        <p>Every HSA reimbursement needs the receipt kept, and every contested claim needs the explanation of benefits. A folder is cheaper than an unsubstantiated distribution.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=receipt+organizer+small+business&amp;tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon ↗</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the other annual resets</span>
+        <h3>Money Traps Playbook</h3>
+        <p>Deductibles, annual fees, subscription renewals and the rest of the once-a-year costs that arrive in the same eight weeks — in order of what they cost per year.</p>
+        <span class="price">Money Traps Playbook · $6.99</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See the playbook on Gumroad ↗</a>
+      </article>
+    </div>
+    <p class="fine" style="margin-top:.9rem">Some links above are affiliate links: if you buy through them, this site may earn a commission at no extra cost to you. Eligibility of any product for an HSA or FSA is decided by your account administrator and the IRS rules for the year — check before you spend the funds.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Why does my deductible start over on January 1?</summary>
+        <p>A deductible is an annual accumulator tied to the plan year, not to you. On a calendar-year plan the claims counted last year stop counting on December 31 and the accumulator returns to zero on January 1. Some employer and state plans run on a different twelve-month cycle, and for those the reset lands on that cycle's first day instead.</p>
+      </details>
+      <details>
+        <summary>Is anything covered before I meet the deductible?</summary>
+        <p>Yes. Non-grandfathered ACA plans must cover recommended preventive services with no cost sharing, so an annual physical, screening tests and recommended vaccines do not touch the deductible. Many plans also cover a set number of office visits at a copay before the deductible, put generics on a separate drug deductible, or pay some services at coinsurance without a deductible. The Summary of Benefits and Coverage names every exception in one table.</p>
+      </details>
+      <details>
+        <summary>Does a higher deductible ever cost less overall?</summary>
+        <p>Often, if you are healthy and the premium difference is large — a lower premium is saved every month whether or not you see a doctor, while a lower deductible only pays off in a year with claims. The plan comparison above adds premiums, deductible, coinsurance and the out-of-pocket maximum together at your expected spending, and shows the spending level where the two plans cross.</p>
+      </details>
+      <details>
+        <summary>What is the difference between the deductible and the out-of-pocket maximum?</summary>
+        <p>The deductible is what you pay before the plan starts sharing; the out-of-pocket maximum is the ceiling on your cost sharing for in-network covered care in the plan year, after which the plan pays 100%. The deductible counts toward the maximum, so they are not added together. Premiums and non-covered services count toward neither.</p>
+      </details>
+      <details>
+        <summary>Should I move care into December?</summary>
+        <p>Only if this year's deductible is already met and the care is genuinely due. In that case the service is covered at coinsurance in December and at the full allowed amount in January, which is a real saving. If the deductible is not met, moving care forward changes nothing. Never order care to use up a deductible.</p>
+      </details>
+      <details>
+        <summary>Are these numbers financial or medical advice?</summary>
+        <p>No. This is arithmetic on numbers you supply, plus published averages and the statutory figures for HSA-qualified plans. Your plan document decides what is covered, at what rate, and when; your insurer and your benefits administrator are the authority, and a doctor decides what care is indicated.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">sources</p>
+      <h2>Where the numbers come from</h2>
+    </div>
+    <ul class="sources">
+      <li>KFF, <a href="https://www.kff.org/health-costs/2025-employer-health-benefits-survey/" target="_blank" rel="noopener">2025 Employer Health Benefits Survey</a> — average deductibles, premium contributions, plan-type breakdown (published 22 October 2025).</li>
+      <li>IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" target="_blank" rel="noopener">Rev. Proc. 2025-19</a> — 2026 HSA contribution limits and high-deductible plan minimums and maximums.</li>
+      <li>HealthCare.gov, <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/" target="_blank" rel="noopener">Dates and deadlines</a> — open enrollment and coverage start dates for 2027.</li>
+      <li>CMS, <a href="https://content.govdelivery.com/accounts/USCMS/bulletins/4311f4e" target="_blank" rel="noopener">Plan Year 2027 Marketplace Plans and Prices fact sheet</a>, 30 October 2026 — open enrollment window.</li>
+      <li>HealthCare.gov, <a href="https://www.healthcare.gov/high-deductible-health-plan/hdhp-hsa-information/" target="_blank" rel="noopener">HSA-eligible plans</a> — deductible, out-of-pocket maximum and contribution limits in one table.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators for the costs that arrive once a year and are easy to underestimate — taxes, fees, heating, contracts and deductibles.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/#leaks">Subscription leaks</a>
+        <a href="/#compound">Compound interest</a>
+        <a href="/#budget">50/30/20</a>
+        <a href="/year-end-tax/">Year-end tax</a>
+        <a href="/fed-rate-hike/">Fed rate hike</a>
+        <a href="/holiday-money-traps/">Holiday traps</a>
+        <a href="/bonus-tax-calc/">Bonus tax</a>
+        <a href="/side-hustle-tax/">Side hustle tax</a>
+        <a href="/fsa-deadline-calc/">FSA deadline</a>
+        <a href="/space-heater-cost/">Heater cost</a>
+        <a href="/gym-cost-calc/">Gym cost</a>
+        <a href="/deductible-reset/">Deductible reset</a>
+        <a href="/annual-fee-worth-it/">Annual fee</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not insurance advice or medical advice. Plan documents, state insurance rules and the IRS decide what is covered and what is eligible. Some links are affiliate links.</p>
+      <p>© 2026 SmartSpark Tools · Updated 15 December 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 1000) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var ded = num('deductible');
+    var credited = num('credited');
+    var coins = num('coins') / 100;
+    var charges = num('charges');
+    var months = num('months') || 1;
+    var oopMax = num('oopmax');
+
+    var remaining = Math.max(0, ded - credited);
+    var fullPortion = Math.min(charges, remaining);
+    var rest = Math.max(0, charges - fullPortion);
+    var coinsPortion = rest * coins;
+    var total = fullPortion + coinsPortion;
+    var capped = false;
+    if (oopMax > 0 && total > oopMax) { total = oopMax; capped = true; }
+
+    $('dr-total').textContent = money(total);
+    $('dr-full').textContent = money(fullPortion);
+    $('dr-full-note').textContent = whole(fullPortion) + ' of charges at 100%';
+    $('dr-coins').textContent = money(coinsPortion);
+    $('dr-coins-note').textContent = whole(rest) + ' × ' + (Math.round(coins * 100)) + '%';
+    $('dr-pct').textContent = charges > 0 ? pct(total / charges) : '—';
+    $('dr-month').textContent = money(total / months);
+    $('dr-month-note').textContent = 'over ' + months + (months === 1 ? ' month' : ' months');
+    $('dr-room').textContent = oopMax > 0 ? money(Math.max(0, oopMax - total)) : 'no cap set';
+    $('dr-unmet').textContent = whole(Math.max(0, ded - credited - charges));
+    $('dr-visit').textContent = whole(150);
+    $('dr-visit-after').textContent = money(150 * coins);
+
+    var c = $('dr-callout');
+    if (charges <= 0) {
+      c.innerHTML = 'Put the allowed charges you expect on the left — one appointment, a course of labs, a procedure. Everything else follows from the deductible and the coinsurance.';
+    } else if (capped) {
+      c.innerHTML = '<b>The out-of-pocket maximum caps this at ' + money(total) + '.</b> At ' + whole(charges) +
+        ' of charges you reach the ceiling, and every covered in-network dollar after that is paid by the plan for the rest of the plan year.';
+    } else if (fullPortion >= charges) {
+      c.innerHTML = '<b>All ' + whole(charges) + ' lands in the deductible.</b> The plan pays nothing on this care — that is the fresh-year effect. The same care in December, with the deductible met, would have cost about <b>' +
+        money(charges * coins) + '</b>.';
+    } else {
+      c.innerHTML = '<b>' + money(total) + ' of the ' + whole(charges) + ' in allowed charges (' + pct(total / charges) +
+        ')</b>, with ' + whole(fullPortion) + ' paid at full price before the plan shared anything. Each $150 visit costs ' +
+        money(150) + ' until the deductible is met and ' + money(150 * coins) + ' after.';
+    }
+    calcPlans();
+  }
+
+  // Total annual cost of one plan at a given level of allowed charges
+  function planCost(prem, ded, coins, oop, hsa, spend) {
+    var share = Math.min(spend, ded) + Math.max(0, spend - ded) * coins;
+    if (oop > 0) { share = Math.min(share, oop); }
+    share = Math.max(0, share - hsa);
+    return prem * 12 + share;
+  }
+
+  function calcPlans() {
+    var aP = num('a-prem'), aD = num('a-ded'), aC = num('a-coins') / 100, aO = num('a-oop'), aH = num('a-hsa');
+    var bP = num('b-prem'), bD = num('b-ded'), bC = num('b-coins') / 100, bO = num('b-oop'), bH = num('b-hsa');
+    var spend = num('year-spend');
+
+    var aTotal = planCost(aP, aD, aC, aO, aH, spend);
+    var bTotal = planCost(bP, bD, bC, bO, bH, spend);
+
+    var aShare = aTotal - aP * 12;
+    var bShare = bTotal - bP * 12;
+
+    $('pl-a-prem').textContent = whole(aP * 12);
+    $('pl-a-prem-note').textContent = whole(aP) + ' × 12 months';
+    $('pl-a-oop').textContent = whole(aShare);
+    $('pl-a-oop-note').textContent = aH > 0 ? 'after the ' + whole(aH) + ' employer HSA' : 'deductible plus coinsurance';
+    $('pl-a-total').textContent = whole(aTotal);
+    $('pl-b-prem').textContent = whole(bP * 12);
+    $('pl-b-prem-note').textContent = whole(bP) + ' × 12 months';
+    $('pl-b-oop').textContent = whole(bShare);
+    $('pl-b-oop-note').textContent = bH > 0 ? 'after the ' + whole(bH) + ' employer HSA' : 'deductible plus coinsurance';
+    $('pl-b-total').textContent = whole(bTotal);
+    $('pl-diff').textContent = whole(Math.abs(aTotal - bTotal));
+
+    // crossover: first spending level (step 50) where the winner flips
+    var prevA = planCost(aP, aD, aC, aO, aH, 0) <= planCost(bP, bD, bC, bO, bH, 0);
+    var crossover = null;
+    for (var s = 50; s <= 400000; s += 50) {
+      var aWin = planCost(aP, aD, aC, aO, aH, s) <= planCost(bP, bD, bC, bO, bH, s);
+      if (aWin !== prevA) { crossover = s; break; }
+    }
+    $('pl-crossover').textContent = crossover === null ? 'never in range' : whole(crossover) + ' of care';
+
+    var bad = 25000;
+    var aBad = planCost(aP, aD, aC, aO, aH, bad);
+    var bBad = planCost(bP, bD, bC, bO, bH, bad);
+    $('pl-badyear').textContent = 'A ' + whole(aBad) + ' · B ' + whole(bBad);
+
+    var winner = aTotal <= bTotal ? 'Plan A' : 'Plan B';
+    $('pl-win').textContent = winner;
+    $('pl-win').style.color = 'var(--green)';
+
+    var c = $('pl-callout');
+    var gap = Math.abs(aTotal - bTotal);
+    var cheap = aTotal <= bTotal ? 'A' : 'B';
+    var dense = aTotal <= bTotal ? 'B' : 'A';
+    if (spend <= 0) {
+      c.innerHTML = 'With no care at all, the plan with the lower premium wins — that is the case for the lean plan, and it is a real case if it describes most of your years.';
+    } else {
+      c.innerHTML = 'At <b>' + whole(spend) + '</b> of allowed charges, Plan ' + cheap + ' costs <b>' + whole(Math.min(aTotal, bTotal)) +
+        '</b> and Plan ' + dense + ' costs <b>' + whole(Math.max(aTotal, bTotal)) + '</b> — a gap of ' + whole(gap) +
+        '. The two plans cross at about <b>' + (crossover === null ? 'no point in this range' : whole(crossover) + ' of care') +
+        '</b>, so the answer depends on the year you are actually going to have, not on the brochure.';
+    }
+  }
+
+  ['deductible', 'credited', 'coins', 'charges', 'months', 'oopmax',
+   'a-prem', 'a-ded', 'a-coins', 'a-oop', 'a-hsa',
+   'b-prem', 'b-ded', 'b-coins', 'b-oop', 'b-hsa', 'year-spend'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
