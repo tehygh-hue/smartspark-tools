@@ -193,7 +193,7 @@ a { color: inherit; text-decoration: none; }
   transition: border-color .15s, box-shadow .15s;
 }
 .input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-.input .pre { color: var(--muted); font-size: .88rem; }
+.input .pre { color: var(--muted); font-size: .88rem; white-space: nowrap; flex: 0 0 auto; }
 .input input {
   border: 0; background: transparent; outline: 0; font: inherit; font-size: 1rem; color: var(--ink);
   width: 100%; min-width: 0; font-variant-numeric: tabular-nums;
