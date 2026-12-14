@@ -666,7 +666,7 @@
     $('af-visit-note').textContent = visits + ' × ' + money(visitValue);
     $('af-other').textContent = '+' + money(other);
     $('af-extra').textContent = '+' + money(extra);
-    $('af-earn-note').textContent = (Math.round((earn - base) * 1000) / 10).toFixed(1) + ' pts × ' + money(spend);
+    $('af-earn-note').textContent = (Math.round((earn - base) * 1000) / 10).toFixed(1) + '% gap × ' + money(spend);
     $('af-net').textContent = signed(net);
     $('af-net').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
 
