@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Budget Calculator: Gifts, Food and Travel vs Your Pay (2026)</title>
+<meta name="description" content="Free Christmas budget calculator: add up gifts, hosting, travel and wrapping, see the weekly amount to set aside before December 25, and what the total costs if it goes on a card at 24% APR.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/christmas-budget-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="The gifts are half the Christmas bill — here is the other half">
+<meta property="og:description" content="Ten presents at $50 is $500, and the food, travel and wrapping usually cost more than that. Put your own numbers in and get the weekly set-aside and the January card payment.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/christmas-budget-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The gifts are half the Christmas bill — here is the other half">
+<meta name="twitter:description" content="Ten presents at $50 is $500, and the food, travel and wrapping usually cost more than that. Put your own numbers in and get the weekly set-aside and the January card payment.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Christmas Budget Calculator",
+  "url": "https://smartspark-tools.dynv6.net/christmas-budget-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Adds gifts, hosting, travel and extras into a Christmas total, then computes the weekly amount needed to cover it before December 25 and the monthly cost of financing it at a given APR."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Christmas budget",
+      "item": "https://smartspark-tools.dynv6.net/christmas-budget-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I spend on gifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no rule that fits every household. The useful version is a fixed amount per person decided before shopping, and a total that fits inside one month of take-home pay rather than three. The calculator shows the share of a month as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is $500 enough for Christmas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a small list with no travel, yes — four gifts at $60 plus $150 of food is $390. For a family with a flight and ten presents, $500 is usually the gift line alone. The number that decides it is the list, not the holiday."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use a credit card for Christmas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the balance is cleared when the statement arrives, a card costs nothing and adds protection on purchases. If it is not, the interest is a real charge: roughly 7% of the total when the balance is cleared over six months at 24% APR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about buy-now-pay-later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a loan with a payment schedule, usually without interest if every instalment is paid on time — and with late fees and a hit to the plan if one is missed. Four payments of $225 feel smaller than $900; they are not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop overspending on food?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Decide the menu, count the people, and shop once with a list and a budget. The waste is almost always the extras bought “just in case” in the final week, and those are bought at the year's highest prices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is addition on the numbers you enter, plus a six-payment amortisation at the APR you choose. What you spend on Christmas is a decision about your family, not an optimisation problem."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Christmas budget</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">december 2026 · 10 days to go</p>
+      <h1>Ten gifts at <em>$50</em> is $500 — and the food, travel and wrapping usually cost more.</h1>
+      <p class="hero-lead">Christmas is not one purchase, it is five categories that arrive in the same fortnight: presents, the meal, travel to get there, decorations, and the small things nobody budgets for. Add them once, see the total against a month of take-home pay, and decide before the shops do. The calculator also prices the version where it goes on a card and gets paid off in the new year.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Add up my Christmas
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#january">What January costs</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>10 gifts × $50</span><b class="mono">$500</b></div><div><span>$40/week since October</span><b class="mono">$480</b></div><div><span>$1,000 on a card at 24%</span><b class="mono">$20/mo interest</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Christmas budget">
+      <p class="eyebrow" style="margin-bottom:.7rem">a typical list · ten weeks before Christmas</p>
+      <div class="row"><span>Gifts: 10 people at $50</span><b>$500</b></div><div class="row"><span>The meal and hosting</span><b>$180</b></div><div class="row"><span>Travel to family</span><b>$150</b></div><div class="row"><span>Wrapping, cards, decorations</span><b>$60</b></div><div class="row"><span>The total nobody adds up first</span><b>$890</b></div>
+      <div class="big"><span>Set aside per week from today</span><strong class="mono">$89</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Ten weeks at $89 is the whole Christmas, paid for before it happens. The same $890 carried on a card at 24% APR and cleared over six months costs about $60 in interest — not fatal, but it is money spent on nothing.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What this Christmas actually costs</h2>
+      <p>Start with the list you can name, then add the categories that are always there and never written down. The weekly figure is the useful output: it is the only version of the budget you can act on in December.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>The Christmas total</h3>
+          <p>Two gift tiers keeps it honest — the people you buy a real present for, and the wider list of small ones. Food is what you are hosting or bringing, travel is petrol, tickets or a flight, and extras covers wrapping, cards, postage and decorations.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="gift-people">People on the main gift list<small>family, partner, close friends</small></label>
+            <div class="input"><input id="gift-people" type="number" value="10" min="0" max="200" step="1" aria-label="family, partner, close friends"></div>
+          </div>
+          <div class="field">
+            <label for="gift-each">Average main gift<small>what you usually spend</small></label>
+            <div class="input"><span class="pre">$</span><input id="gift-each" type="number" value="50" min="0" max="5000" step="5" aria-label="what you usually spend"></div>
+          </div>
+          <div class="field">
+            <label for="small-people">Small gifts<small>teachers, colleagues, neighbours</small></label>
+            <div class="input"><input id="small-people" type="number" value="6" min="0" max="200" step="1" aria-label="teachers, colleagues, neighbours"></div>
+          </div>
+          <div class="field">
+            <label for="small-each">Average small gift<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="small-each" type="number" value="15" min="0" max="500" step="1" aria-label="Average small gift"></div>
+          </div>
+          <div class="field">
+            <label for="food">Food and hosting<small>the meal, drinks, what you bring</small></label>
+            <div class="input"><span class="pre">$</span><input id="food" type="number" value="180" min="0" max="5000" step="10" aria-label="the meal, drinks, what you bring"></div>
+          </div>
+          <div class="field">
+            <label for="travel">Travel to get there<small>fuel, tickets, bags</small></label>
+            <div class="input"><span class="pre">$</span><input id="travel" type="number" value="150" min="0" max="10000" step="10" aria-label="fuel, tickets, bags"></div>
+          </div>
+          <div class="field">
+            <label for="extras">Wrapping, cards, decorations<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="extras" type="number" value="60" min="0" max="3000" step="5" aria-label="Wrapping, cards, decorations"></div>
+          </div>
+          <div class="field">
+            <label for="takehome">Your monthly take-home pay<small>for the share below</small></label>
+            <div class="input"><span class="pre">$</span><input id="takehome" type="number" value="4000" min="0" max="100000" step="100" aria-label="for the share below"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Total Christmas spend</span>
+            <span class="val mono" id="xmas-total">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Gifts<em>both tiers together</em></span><span class="mono" id="xmas-gifts">&mdash;</span></div>
+            <div><span>Gifts as a share of the total</span><span class="mono" id="xmas-share">&mdash;</span></div>
+            <div><span>Set aside per week until Dec 25<em>the number that matters now</em></span><span class="mono" id="xmas-week">&mdash;</span></div>
+            <div><span>As a share of one month&rsquo;s take-home<em>from the field below</em></span><span class="mono" id="xmas-paycheck">&mdash;</span></div>
+            <div><span>If it goes on a card at 24% APR<em>cleared over six months</em></span><span class="mono" id="xmas-monthly-card">&mdash;</span></div>
+            <div><span>Interest on that plan</span><span class="mono" id="xmas-interest">&mdash;</span></div>
+            <div><span>Cost per person on the main list</span><span class="mono" id="xmas-per-person">&mdash;</span></div>
+          </div>
+          <div class="callout" id="xmas-callout">
+            Add the categories up once. Ten presents at $50 is $500; the food, travel and wrapping usually take it past <b>$800</b>.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the five categories</p>
+      <h2>Where the money actually goes</h2>
+      <p>Presents are the visible cost and usually the smaller half. The categories below are the ones that turn a $500 Christmas into a $900 one.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Category</th><th>What it covers</th><th>Typical size</th><th>The fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gifts (main list)</td><td>family, partner, close friends</td><td>the largest single line</td><td>a fixed amount per person, decided first</td></tr><tr><td>Small gifts</td><td>teachers, colleagues, neighbours</td><td>grows quietly with the list</td><td>one shared gift per group, or cards only</td></tr><tr><td>Food and hosting</td><td>the meal, drinks, what you bring</td><td>often 20–25% of the total</td><td>assign dishes; nobody needs to cook everything</td></tr><tr><td>Travel</td><td>fuel, tickets, bags, a night away</td><td>the most variable line</td><td>book early or decide not to go</td></tr><tr><td>Extras</td><td>wrapping, cards, postage, decorations</td><td>small per item, large in total</td><td>one roll of paper, reuse the rest</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The “typical size” column is a share of a household total, not a survey result — your own list is the only number that decides it. The calculator above does that arithmetic for you.</p>
+  </div>
+</section>
+
+<section class="section" id="january" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the january bill</p>
+      <h2>What it costs to buy Christmas in January</h2>
+      <p>Putting the whole thing on a card does not change the price of the presents. It changes who is paid, and adds a charge for the delay.</p>
+    </div>
+    <p>Six equal payments on a carried balance at 24% APR add roughly 7% to the total — about $60 on $890, and about $120 on $1,800. That is not the disaster it is sometimes made out to be. The problem is the pattern: a January statement with the whole of Christmas on it, plus the January bills, is exactly the balance that turns into a year of minimum payments. The calculator on the <a href="/credit-card-interest-calculator/">credit card page</a> prices that part.</p>
+    <p>What does change the answer: a specific payoff date. “The Christmas balance gets $200 a month until it is gone” clears $890 in five months for about $50 of interest. “I will pay it off” clears it in whatever month the balance happens to be zero.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the cut order</p>
+      <h2>Five cuts that do not feel like cuts</h2>
+      <p>If the total is more than you want to spend, cut in this order — the first three are invisible to the people receiving anything.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>1 · Fewer people, better presents</h3>
+        <p>Ten people at $50 is $500. Six at $75 is $450 and reads as more generous, not less. The list is the only input with real leverage.</p>
+      </div>
+      <div class="guide">
+        <h3>2 · Agree a limit with the adults</h3>
+        <p>A $30 limit between adults, said out loud in November, removes the escalation nobody enjoys. Secret Santa does the same thing with a fixed price.</p>
+      </div>
+      <div class="guide">
+        <h3>3 · Buy the food you will cook, not the food you might</h3>
+        <p>The Christmas shop is where most waste happens: a second dessert, three cheeses, a ham that outlives the week. One plan, one list, one shop.</p>
+      </div>
+      <div class="guide">
+        <h3>4 · Travel is a decision, not a default</h3>
+        <p>A flight for four is often the largest line on the list. Deciding early either makes it cheap or makes it a thing you are not doing this year.</p>
+      </div>
+      <div class="guide">
+        <h3>5 · Skip the wrapping arms race</h3>
+        <p>Paper, cards and postage add up to more than people expect and are thrown away within a week. One roll, last year's gift bags, and cards only for the people who keep them.</p>
+      </div>
+      <div class="guide">
+        <h3>6 · Buy in the order that runs out</h3>
+        <p>Non-perishable gifts first, food last. Anything bought in the final week is bought at the price of urgency — the same object, 20–30% more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional, and none of them is a present</p>
+      <h2>Three cheap things that make the plan stick</h2>
+      <p>The plan works if the money is set aside before December and the spending is written down while it happens.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Holiday Money Traps — $6.99</h3>
+        <p>The five December charges that land on a January statement, and the order to defuse them before the card does.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/holiday-money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">write it down</span>
+        <h3>Budget planner notebook</h3>
+        <p>A gift list with an amount beside each name is the whole method. Paper is enough, and it is faster than an app in a shop.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">cash for the food shop</span>
+        <h3>Cash envelope wallet</h3>
+        <p>The Christmas food shop is where the budget goes. Carrying the food money as cash makes the last week visible in a way a card does not.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=cash+envelope+budget+wallet&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Two tiers is a simplification</h3>
+        <p>Many lists have a third tier — the office, the class, the neighbours — and small gifts multiply faster than the big ones. Add them as part of the main list if they are more than a card.</p>
+      </div><div class="guide">
+        <h3>Travel is not a purchase</h3>
+        <p>Fuel and tickets may be sunk already, in which case they belong in the total but not in the weekly figure. Take them out of the set-aside if they are paid for.</p>
+      </div><div class="guide">
+        <h3>The weeks are calendar weeks</h3>
+        <p>The calculator counts to December 25 from today, so it shrinks as December goes on. A late start is not a smaller Christmas — it is the same total in fewer weeks, which is why the card option gets used.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much should I spend on gifts?</summary>
+        <p>There is no rule that fits every household. The useful version is a fixed amount per person decided before shopping, and a total that fits inside one month of take-home pay rather than three. The calculator shows the share of a month as you type.</p>
+      </details><details>
+        <summary>Is $500 enough for Christmas?</summary>
+        <p>For a small list with no travel, yes — four gifts at $60 plus $150 of food is $390. For a family with a flight and ten presents, $500 is usually the gift line alone. The number that decides it is the list, not the holiday.</p>
+      </details><details>
+        <summary>Should I use a credit card for Christmas?</summary>
+        <p>If the balance is cleared when the statement arrives, a card costs nothing and adds protection on purchases. If it is not, the interest is a real charge: roughly 7% of the total when the balance is cleared over six months at 24% APR.</p>
+      </details><details>
+        <summary>What about buy-now-pay-later?</summary>
+        <p>It is a loan with a payment schedule, usually without interest if every instalment is paid on time — and with late fees and a hit to the plan if one is missed. Four payments of $225 feel smaller than $900; they are not.</p>
+      </details><details>
+        <summary>How do I stop overspending on food?</summary>
+        <p>Decide the menu, count the people, and shop once with a list and a budget. The waste is almost always the extras bought “just in case” in the final week, and those are bought at the year's highest prices.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is addition on the numbers you enter, plus a six-payment amortisation at the APR you choose. What you spend on Christmas is a decision about your family, not an optimisation problem.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The December bill arrives in January</h2>
+        <p>Christmas is the largest single month of discretionary spending in most households, and the category that decides the first quarter:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/credit-card-interest-calculator/">The credit card calculator</a> &mdash; what the January balance costs if it is carried</li><li><a href="/holiday-money-traps/">Holiday money traps</a> &mdash; the other December charges that renew without asking</li><li><a href="/savings-goal-calculator/">The savings goal calculator</a> &mdash; starting in January for next December</li><li><a href="/grocery-budget-calculator/">The grocery budget calculator</a> &mdash; the food shop, in cost per meal</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">5 Holiday Money Traps: protect your January paycheck from the December charges that renew without asking.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/holiday-money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var gifts = num('gift-people') * num('gift-each') + num('small-people') * num('small-each');
+    var food = num('food'), travel = num('travel'), extras = num('extras');
+    var total = gifts + food + travel + extras;
+    var takehome = num('takehome') || 4000;
+
+    // weeks from today to 25 December of this year (minimum 1)
+    var now = new Date();
+    var xmas = new Date(now.getFullYear(), 11, 25);
+    if (xmas - now < 0) xmas = new Date(now.getFullYear() + 1, 11, 25);
+    var weeks = Math.max(1, Math.ceil((xmas - now) / (7 * 24 * 3600 * 1000)));
+
+    $('xmas-total').textContent = whole(total);
+    $('xmas-gifts').textContent = whole(gifts);
+    $('xmas-share').textContent = total > 0 ? pct(gifts / total * 100) : '&mdash;';
+    $('xmas-week').textContent = money(total / weeks) + ' × ' + weeks + ' wk';
+    $('xmas-paycheck').textContent = pct(total / takehome * 100);
+    $('xmas-per-person').textContent = num('gift-people') > 0 ? money(gifts / num('gift-people')) : '&mdash;';
+
+    // six equal monthly payments at 24% APR (12 equal payments over six months, standard amortisation)
+    var r = 0.24 / 12, n = 6;
+    var pay = r > 0 ? r * total / (1 - Math.pow(1 + r, -n)) : total / n;
+    $('xmas-monthly-card').textContent = money(pay) + '/mo';
+    $('xmas-interest').textContent = money(pay * n - total);
+
+    var c = $('xmas-callout');
+    if (total <= 0) {
+      c.innerHTML = 'Fill in the gift list on the left, then the food and travel. The total is the part you can still change.';
+      return;
+    }
+    if (weeks <= 2) {
+      c.innerHTML = '<b>' + whole(total) + ' with ' + weeks + (weeks === 1 ? ' week' : ' weeks') +
+        ' to go.</b> There is no weekly plan left at this point — the honest choices are a smaller main gift list or paying part of it in January. Carrying ' +
+        whole(total) + ' on a card for six months costs ' + money(pay * n - total) + ' in interest.';
+    } else {
+      c.innerHTML = '<b>' + whole(total) + ' is ' + money(total / weeks) + ' a week for ' + weeks +
+        ' weeks.</b> Gifts are ' + pct(gifts / total * 100) + ' of it and the other ' +
+        pct((food + travel + extras) / total * 100) + ' is food, travel and wrapping — the part people forget when they budget for presents only.';
+    }
+  }
+
+  ['gift-people', 'gift-each', 'small-people', 'small-each', 'food', 'travel', 'extras', 'takehome'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

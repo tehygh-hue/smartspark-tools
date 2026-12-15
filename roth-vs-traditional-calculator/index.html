@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth vs Traditional Calculator: Which Tax Bill You Pay, and When</title>
+<meta name="description" content="Free Roth vs traditional calculator: the same contribution, the same return, two different tax bills. See the after-tax balance each one leaves and the retirement rate at which the answer flips.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/roth-vs-traditional-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="Same money, two tax bills: the Roth vs traditional question is one rate against another">
+<meta property="og:description" content="Pay tax now or later. Put your contribution, years, return and both rates in and compare what actually reaches your pocket.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/roth-vs-traditional-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Same money, two tax bills: the Roth vs traditional question is one rate against another">
+<meta name="twitter:description" content="Pay tax now or later. Put your contribution, years, return and both rates in and compare what actually reaches your pocket.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Roth vs Traditional Retirement Calculator",
+  "url": "https://smartspark-tools.dynv6.net/roth-vs-traditional-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compares the after-tax value of an equal pre-tax contribution to a traditional account against a Roth contribution taxed today, at a chosen expected return and retirement tax rate."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Roth vs traditional",
+      "item": "https://smartspark-tools.dynv6.net/roth-vs-traditional-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Roth or traditional: which is better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The one taxed at the lower rate. If your marginal rate today is above what you expect in retirement, traditional contributions win; if it is below, Roth wins; if they are equal, the two are identical."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Roth really grow tax-free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and so does the traditional account — the difference is when the tax is taken. A Roth contribution is taxed before it goes in and nothing is taxed on the way out; a traditional contribution is untaxed going in and fully taxed coming out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I do not know my retirement tax rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the bracket you expect your retirement income to fall in, and treat the answer as a range rather than a verdict. A common approach is to hold some of both, so that neither a rate rise nor a rate cut is a disaster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a traditional account to a Roth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and the converted amount is taxable income in the year of conversion. That makes a low-income year — or a year with a large deduction — the cheapest time to do it. The tax is due on the conversion, not on the growth afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about a Roth 401(k) at work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same comparison applies to the Roth option in a workplace plan, with two advantages: no income limit on contributions, and a higher annual limit than an IRA. The employer match is usually made as traditional money regardless."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is compound growth and tax-rate arithmetic on the numbers you enter. Contribution limits, withdrawal rules, state taxes and your own retirement spending are outside it."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Roth vs traditional</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">retirement accounts · the tax timing question</p>
+      <h1>The same $6,000 a year for 30 years at 7% is <em>$566,000</em> — the only question is which end you pay tax on.</h1>
+      <p class="hero-lead">Roth and traditional accounts hold the same investments and earn the same return. They differ in one thing: whether the tax is taken before the money goes in or after it comes out. That makes the decision a comparison of two rates — the one you pay now against the one you expect to pay in retirement — and the arithmetic is simple enough to do properly.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Compare the two
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#rate">The rate rule</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>$6,000 a year · 30 years · 7%</span><b class="mono">$566,764</b></div><div><span>Same rate either side</span><b class="mono">a wash</b></div><div><span>Lower rate in retirement</span><b class="mono">traditional wins</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Roth vs traditional">
+      <p class="eyebrow" style="margin-bottom:.7rem">$6,000 a year · 30 years · 7% · 24% now</p>
+      <div class="row"><span>Traditional balance before tax</span><b>$566,764</b></div><div class="row"><span>Tax at 22% on the way out</span><b>−$124,688</b></div><div class="row"><span>Traditional, after tax</span><b>$442,076</b></div><div class="row"><span>Roth contribution after 24% tax</span><b>$4,560/yr</b></div><div class="row"><span>Roth, after tax (no further tax)</span><b>$430,741</b></div>
+      <div class="big"><span>Difference</span><strong class="mono">$11,335</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">A 24% rate now against 22% later favours the traditional account by about $11,000 on this contribution — the whole difference comes from 2 percentage points of tax, not from the return.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>The same contribution, two tax bills</h2>
+      <p>To compare fairly, both accounts have to start with the same gross money. The traditional account invests the full contribution untaxed; the Roth account invests what is left after tax now. Both then grow at the same rate, and only one is taxed again.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>After-tax value at retirement</h3>
+          <p>The rates are marginal rates — the rate on the last dollar in, not the average rate on the whole income. Use your current bracket for the contribution and your expected bracket in retirement for the withdrawal.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="contrib">Contribution per year<small>gross, before any tax</small></label>
+            <div class="input"><span class="pre">$</span><input id="contrib" type="number" value="6000" min="0" max="100000" step="100" aria-label="gross, before any tax"></div>
+          </div>
+          <div class="field">
+            <label for="years">Years until retirement<small></small></label>
+            <div class="input"><span class="pre">years</span><input id="years" type="number" value="30" min="1" max="50" step="1" aria-label="Years until retirement"></div>
+          </div>
+          <div class="field">
+            <label for="ret">Expected annual return<small>before inflation</small></label>
+            <div class="input"><span class="pre">%</span><input id="ret" type="number" value="7" min="0" max="15" step="0.1" aria-label="before inflation"></div>
+          </div>
+          <div class="field">
+            <label for="now">Your marginal rate now<small>federal + state</small></label>
+            <div class="input"><span class="pre">%</span><input id="now" type="number" value="24" min="0" max="60" step="0.1" aria-label="federal + state"></div>
+          </div>
+          <div class="field">
+            <label for="later">Expected rate in retirement<small>federal + state</small></label>
+            <div class="input"><span class="pre">%</span><input id="later" type="number" value="22" min="0" max="60" step="0.1" aria-label="federal + state"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Traditional, after tax</span>
+            <span class="val mono" id="rt-trad">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Traditional balance before tax<em>grows untaxed</em></span><span class="mono" id="rt-balance">&mdash;</span></div>
+            <div><span>Tax paid on the way out<em>balance × retirement rate</em></span><span class="mono" id="rt-taxlater">&mdash;</span></div>
+            <div><span>Roth, after tax<em>tax was paid at the start</em></span><span class="mono" id="rt-roth">&mdash;</span></div>
+            <div><span>Tax paid on the way in<em>per year, Roth only</em></span><span class="mono" id="rt-taxnow">&mdash;</span></div>
+            <div><span>Better option<em>and by how much</em></span><span class="mono" id="rt-advantage">&mdash;</span></div>
+            <div><span>Retirement rate at which they tie<em>the break-even rate</em></span><span class="mono" id="rt-flip">&mdash;</span></div>
+            <div><span>Value of one point of rate<em>on the final balance</em></span><span class="mono" id="rt-perpoint">&mdash;</span></div>
+          </div>
+          <div class="callout" id="rt-callout">
+            Pay 24% now and nothing later, or nothing now and 22% later. The second is better by two points of tax on the whole balance — that is the entire question.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="rate" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the rule</p>
+      <h2>One comparison decides it</h2>
+      <p>If the rate you pay today is lower than the rate you will pay on the withdrawal, the Roth wins. If it is higher, the traditional account wins. If they are equal, the two are identical — the growth is untaxed either way.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Why “tax-free growth” is not free</h3>
+        <p>A Roth contribution is taxed before it goes in, so a $6,000 contribution at a 24% rate costs $7,895 of gross income. The traditional account gets the whole $7,895 and taxes it later. The growth is untaxed in both; only the moment of the tax differs.</p>
+      </div>
+      <div class="guide">
+        <h3>Why the rate, not the amount</h3>
+        <p>Taxing $100 at 24% and growing it 30 years, or growing it 30 years and taxing it at 24%, gives the same number — multiplication is commutative. The outcome only changes when the two rates differ.</p>
+      </div>
+      <div class="guide">
+        <h3>What usually differs</h3>
+        <p>Retirement income often sits in a lower bracket than peak earning years, which favours traditional contributions. A year of low income — a sabbatical, a gap between jobs, early retirement before required withdrawals begin — is when converting to Roth or contributing to Roth is cheapest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">what the calculator leaves out</p>
+      <h2>Five things that change the real answer</h2>
+      <p>The arithmetic above is exact; the assumptions around it are not. These are the ones that matter enough to move the decision.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>State tax</h3>
+        <p>A state income tax paid now on a Roth contribution may never be paid at all if you retire somewhere without one. Moving states in retirement is the largest single lever on this comparison and is entirely legal.</p>
+      </div>
+      <div class="guide">
+        <h3>Required withdrawals</h3>
+        <p>Traditional accounts force withdrawals from a set age, whether or not you need the money. Those withdrawals can push you into a higher bracket and can affect the tax treatment of Social Security benefits. A Roth has no such requirement for the owner.</p>
+      </div>
+      <div class="guide">
+        <h3>Future tax rates</h3>
+        <p>Every projection assumes today's brackets continue. They are law, not physics, and they change. A Roth is a hedge against higher future rates; a traditional account is a bet that they will not rise faster than your income falls.</p>
+      </div>
+      <div class="guide">
+        <h3>Contribution limits</h3>
+        <p>The amount you can put into an IRA or a workplace plan each year is set by the IRS and differs by account type and age. Check the current limit on the IRS site before sizing a contribution — the calculator takes any number.</p>
+      </div>
+      <div class="guide">
+        <h3>Heirs</h3>
+        <p>A traditional account inherited by an adult child must generally be emptied within ten years, taxed as ordinary income to them at their peak rate. A Roth inherited under the same rule comes out tax-free. For people who will not spend the account themselves, this can outweigh the rate comparison.</p>
+      </div>
+      <div class="guide">
+        <h3>Employer match</h3>
+        <p>A match is free money and belongs before any comparison — the order is usually: enough to get the full match, then the highest-rate debt, then the choice between Roth and traditional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional reading</p>
+      <h2>If the answer depends on the withdrawal side</h2>
+      <p>The rate comparison is the easy half. Deciding what your retirement income will look like — and how it gets withdrawn — is the half that decides the number.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>5 RMD Mistakes — $6.99</h3>
+        <p>The withdrawal and required-distribution mistakes that cost retirees the most, and the order to check them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/rmd-mistakes-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">write the plan down</span>
+        <h3>Budget planner notebook</h3>
+        <p>A contribution rate is a budget line. Writing it next to the other lines is how it survives a year with a raise in it.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the other half of the bill</span>
+        <h3>Year-End Tax Moves — $6.99</h3>
+        <p>What can still be moved before December 31, in the order that costs least — including the retirement contributions that reduce this year's bill.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/year-end-tax-moves-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>It is a single rate</h3>
+        <p>The calculator applies one marginal rate to the whole balance. Real retirement withdrawals are taxed in layers, and a large traditional balance can lift the effective rate well above today's bracket. Split the balance into bracket-sized pieces if you want the honest version.</p>
+      </div><div class="guide">
+        <h3>No employer match</h3>
+        <p>A match is an immediate return that swamps a two-point rate difference. The comparison here is only about the tax timing of your own contribution.</p>
+      </div><div class="guide">
+        <h3>No early withdrawals</h3>
+        <p>Money taken out before the allowed age is generally taxed and penalised, whichever account it comes from. A retirement account is not an emergency fund — that is what the <a href="/emergency-fund-calculator/">emergency fund calculator</a> is for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Roth or traditional: which is better?</summary>
+        <p>The one taxed at the lower rate. If your marginal rate today is above what you expect in retirement, traditional contributions win; if it is below, Roth wins; if they are equal, the two are identical.</p>
+      </details><details>
+        <summary>Does the Roth really grow tax-free?</summary>
+        <p>Yes, and so does the traditional account — the difference is when the tax is taken. A Roth contribution is taxed before it goes in and nothing is taxed on the way out; a traditional contribution is untaxed going in and fully taxed coming out.</p>
+      </details><details>
+        <summary>What if I do not know my retirement tax rate?</summary>
+        <p>Use the bracket you expect your retirement income to fall in, and treat the answer as a range rather than a verdict. A common approach is to hold some of both, so that neither a rate rise nor a rate cut is a disaster.</p>
+      </details><details>
+        <summary>Can I convert a traditional account to a Roth?</summary>
+        <p>Yes, and the converted amount is taxable income in the year of conversion. That makes a low-income year — or a year with a large deduction — the cheapest time to do it. The tax is due on the conversion, not on the growth afterwards.</p>
+      </details><details>
+        <summary>What about a Roth 401(k) at work?</summary>
+        <p>The same comparison applies to the Roth option in a workplace plan, with two advantages: no income limit on contributions, and a higher annual limit than an IRA. The employer match is usually made as traditional money regardless.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is compound growth and tax-rate arithmetic on the numbers you enter. Contribution limits, withdrawal rules, state taxes and your own retirement spending are outside it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The contribution is one year; the brackets are every year</h2>
+        <p>The retirement decision sits inside the annual tax decision. The calculators that pair with it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/year-end-tax/">Year-end tax moves</a> &mdash; what still reduces this year's bill before December 31</li><li><a href="/fsa-deadline-calc/">The FSA deadline calculator</a> &mdash; the other pre-tax money with a use-by date</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; the money that should not be in a retirement account</li><li><a href="/side-hustle-tax/">The side hustle tax guide</a> &mdash; self-employment income, and the retirement options that come with it</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">5 RMD Mistakes Costing Retirees $25,000 — the 2026 playbook.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/rmd-mistakes-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var C = num('contrib'), n = Math.round(num('years')) || 1;
+    var i = num('ret') / 100, tNow = num('now') / 100, tLater = num('later') / 100;
+    var factor = i === 0 ? n : (Math.pow(1 + i, n) - 1) / i;
+    var gross = C * factor;
+    var tradAfter = gross * (1 - tLater);
+    var rothGross = C * (1 - tNow) * factor;
+    var taxNow = C * tNow * n;
+    var taxLater = gross * tLater;
+    var diff = rothGross - tradAfter;
+
+    $('rt-trad').textContent = whole(tradAfter);
+    $('rt-balance').textContent = whole(gross);
+    $('rt-taxlater').textContent = '−' + whole(taxLater);
+    $('rt-roth').textContent = whole(rothGross);
+    $('rt-taxnow').textContent = whole(taxNow);
+    $('rt-advantage').textContent = Math.abs(diff) < 1 ? 'a wash' : (diff > 0 ? 'Roth' : 'Traditional') + ' +' + whole(Math.abs(diff));
+    $('rt-flip').textContent = pct(tNow * 100);
+    $('rt-perpoint').textContent = whole(gross * 0.01);
+
+    var c = $('rt-callout');
+    if (C <= 0) {
+      c.innerHTML = 'Put the annual contribution in on the left. Both accounts start from the same gross amount here, which is what makes the comparison fair.';
+      return;
+    }
+    if (Math.abs(diff) < 1) {
+      c.innerHTML = '<b>Identical.</b> When the rate going in equals the rate coming out, the two accounts leave exactly the same after-tax amount — the growth is untaxed on both paths, only at different moments.';
+    } else if (diff > 0) {
+      c.innerHTML = '<b>The Roth leaves ' + whole(diff) + ' more.</b> Your retirement rate (' + pct(tLater * 100) +
+        ') is above the rate you would pay today (' + pct(tNow * 100) + '), so paying the tax now is the cheaper of the two.';
+    } else {
+      c.innerHTML = '<b>The traditional leaves ' + whole(-diff) + ' more.</b> Your retirement rate (' + pct(tLater * 100) +
+        ') is below the rate today (' + pct(tNow * 100) + '), so deferring the tax is worth more than paying it now — and the tie point is exactly ' +
+        pct(tNow * 100) + '.';
+    }
+  }
+
+  ['contrib', 'years', 'ret', 'now', 'later'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

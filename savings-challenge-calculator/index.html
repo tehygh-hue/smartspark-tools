@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Challenge Calculator: 52-Week Plan, Reverse and Custom (2027)</title>
+<meta name="description" content="Free savings challenge calculator: $1 more each week adds to $1,378 over 52 weeks. Set the increment, run it backwards so the hard weeks come first, and see the weekly amounts and the finish date.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/savings-challenge-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="$1 a week, then $2 — 52 weeks adds up to $1,378">
+<meta property="og:description" content="The version you finish is the one with the hardest weeks first. Set the increment, the pattern and the start date, and see every week.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/savings-challenge-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$1 a week, then $2 — 52 weeks adds up to $1,378">
+<meta name="twitter:description" content="The version you finish is the one with the hardest weeks first. Set the increment, the pattern and the start date, and see every week.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Savings Challenge Calculator (52-week)",
+  "url": "https://smartspark-tools.dynv6.net/savings-challenge-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Builds a 52-week savings schedule in classic, reverse or custom increments, with the annual total, the weekly amounts and the finish date."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Savings challenge",
+      "item": "https://smartspark-tools.dynv6.net/savings-challenge-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does the 52-week challenge save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$1,378 at a $1 increment, because the sum of 1 through 52 is 1,378. At $2 it is $2,756, at 50 cents it is $689 — the total scales with the increment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the reverse 52-week challenge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same amounts in the opposite order: $52 in week 1 down to $1 in week 52. The total is identical, but most of the money is saved in the first quarter, when people actually have the motivation and the calendar is empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the challenge worth doing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a way to start saving, yes — it is small enough to begin and structured enough to continue. As a savings strategy, a standing transfer of the average amount does the same job with less ceremony."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I miss a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the missed amount to the following week or rejoin where the calendar is. The challenge is a schedule, not a contract; the people who finish are the ones who continue after a gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I do it with cash or in an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An account is safer and earns a little interest; cash is more visible and harder to spend on a card. Either works if it is separate from the money you spend from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should the money be for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Name it before starting: a car repair fund, a deposit, a holiday, the December bill. A challenge with no end use tends to be absorbed by ordinary spending by spring."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Savings challenge</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">january 2027 · the challenge that starts in the new year</p>
+      <h1>One dollar more each week adds to <em>$1,378</em> in a year — backwards, the hard weeks come while you are still excited.</h1>
+      <p class="hero-lead">The 52-week challenge is arithmetic dressed as a game: week 1 you save $1, week 2 $2, and by December you are saving $52. It adds to $1,378, which is a real number — and the version people finish runs in reverse, starting at $52 in January when the motivation is highest and ending at $1 in the month when the money is tightest.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Build my schedule
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#why">Why reverse works</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Classic, 52 weeks</span><b class="mono">$1,378 total</b></div><div><span>Reverse</span><b class="mono">$52 first, $1 last</b></div><div><span>Average a week</span><b class="mono">$26.50</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Savings challenge">
+      <p class="eyebrow" style="margin-bottom:.7rem">the classic 52-week schedule</p>
+      <div class="row"><span>Weeks 1–13</span><b>$91</b></div><div class="row"><span>Weeks 14–26</span><b>$260</b></div><div class="row"><span>Weeks 27–39</span><b>$429</b></div><div class="row"><span>Weeks 40–52</span><b>$598</b></div><div class="row"><span>The year</span><b>$1,378</b></div>
+      <div class="big"><span>The last month alone</span><strong class="mono">$598</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Two-thirds of the year's total lands in the last six months and nearly half in the final quarter — which is exactly when Christmas, heating and the new year's bills arrive. Running it in reverse moves that weight to January.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Your schedule, week by week</h2>
+      <p>The increment is the only input that scales the whole thing: $1 a week totals $1,378; $2 totals $2,756; 50 cents totals $689. The pattern decides which weeks are the expensive ones.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>52-week challenge</h3>
+          <p>The classic pattern adds the increment each week. The reverse pattern starts at 52 × the increment and falls. Flat saves the same amount every week — the same annual total, no ramp at all.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="pattern">Pattern<small>which weeks carry the weight</small></label>
+            <div class="input"><select id="pattern" aria-label="Pattern" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0"><option value="classic" selected>Classic — $1 more each week</option><option value="reverse">Reverse — $52 first, $1 last</option><option value="flat">Flat — the same amount every week</option></select></div>
+          </div>
+          <div class="field">
+            <label for="inc">Weekly increment<small>the step between weeks</small></label>
+            <div class="input"><span class="pre">$</span><input id="inc" type="number" value="1" min="0.25" max="100" step="0.25" aria-label="the step between weeks"></div>
+          </div>
+          <div class="field">
+            <label for="weeks">Weeks in the challenge<small>52 is a year</small></label>
+            <div class="input"><span class="pre">weeks</span><input id="weeks" type="number" value="52" min="4" max="104" step="1" aria-label="52 is a year"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Total saved</span>
+            <span class="val mono" id="sc-total">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Week 1<em>the amount that decides whether you start</em></span><span class="mono" id="sc-first">&mdash;</span></div>
+            <div><span>Final week<em>the amount that decides whether you finish</em></span><span class="mono" id="sc-last">&mdash;</span></div>
+            <div><span>Average a week<em>across the challenge</em></span><span class="mono" id="sc-avg">&mdash;</span></div>
+            <div><span>Average a month<em>4.33 weeks</em></span><span class="mono" id="sc-month">&mdash;</span></div>
+            <div><span>Saved by the halfway point<em>by week 26</em></span><span class="mono" id="sc-half">&mdash;</span></div>
+            <div><span>If you skip 4 weeks<em>the same total, fewer deposits</em></span><span class="mono" id="sc-skip">&mdash;</span></div>
+            <div><span>Finish date<em>from today</em></span><span class="mono" id="sc-finish">&mdash;</span></div>
+            <div><span>Run it twice in the year<em>the old money plus the new</em></span><span class="mono" id="sc-twice">&mdash;</span></div>
+          </div>
+          <div class="callout" id="sc-callout">
+            Fifty-two weeks of one more dollar is <b>$1,378</b>. In reverse, week 1 is $52 and the last week is $1 — the same total, arranged so the difficult part is behind you by summer.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">why reverse</p>
+      <h2>The schedule and the calendar pull in opposite directions</h2>
+      <p>The classic pattern asks for the most money in December, when heating, gifts and travel arrive together. Reversing it lines the heavy weeks up with January, when nothing else is happening.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Quarter</th><th>Classic (weeks 1–13 … 40–52)</th><th>Reverse</th><th>What else is happening</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>January–March</td><td>$91</td><td>$598</td><td>the resolution, the motivation, the empty calendar</td></tr><tr><td>April–June</td><td>$260</td><td>$429</td><td>tax season, the first good weather</td></tr><tr><td>July–September</td><td>$429</td><td>$260</td><td>holidays, travel, school costs</td></tr><tr><td>October–December</td><td>$598</td><td>$91</td><td>Christmas, heating, the new year</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Both columns total $1,378 for 52 weeks at a $1 increment. The reverse column simply moves the weight to the quarter with the fewest competing demands.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the arithmetic</p>
+      <h2>Why 52 weeks adds to $1,378</h2>
+      <p>The sum of 1 through 52 is 52 × 53 ÷ 2 = 1,378. That is the whole trick: a linear weekly increase totals a triangular number, so the year is worth about half of 52 × 52.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Scaling it</h3>
+        <p>Every increment scales the total linearly: $0.50 gives $689, $1 gives $1,378, $2 gives $2,756, $5 gives $6,890. The last week is 52 × the increment, which is also the test of whether the plan is realistic.</p>
+      </div>
+      <div class="guide">
+        <h3>Shortening it</h3>
+        <p>Twenty-six weeks at the same ramp is a quarter of the total — $351 at $1. A 26-week challenge is far more likely to be finished, and $351 is not nothing.</p>
+      </div>
+      <div class="guide">
+        <h3>The flat version</h3>
+        <p>Saving the average — $26.50 a week at a $1 increment — reaches the same $1,378 with no ramp. It is less motivating and much easier to automate, and a standing transfer beats a chart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">making it stick</p>
+      <h2>The four mechanics that decide whether it finishes</h2>
+      <p>The challenge is a behavioural trick, not a financial one. It works when the money moves without a decision.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>A separate account</h3>
+        <p>Money in the spending account is not saved, it is waiting. A second savings account with no card attached is the whole mechanism — and it makes the balance visible without being spendable.</p>
+      </div>
+      <div class="guide">
+        <h3>A weekly transfer, not a weekly decision</h3>
+        <p>Set four transfers a month at the average and adjust once a quarter, or set the schedule as recurring payments. A challenge that requires opening an app every Sunday ends in February.</p>
+      </div>
+      <div class="guide">
+        <h3>An end use</h3>
+        <p>$1,378 with a job — a car repair fund, a deposit, a holiday — survives. $1,378 for “savings” gets absorbed. The amount is the same; the difference is whether spending it feels like failure.</p>
+      </div>
+      <div class="guide">
+        <h3>Permission to restart</h3>
+        <p>Missing week 30 is not a failure, it is a week. The people who finish are the ones who rejoin at week 31 rather than starting over next January.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">cheap, and optional</p>
+      <h2>A challenge needs a home for the money</h2>
+      <p>One place for the cash, one page to tick the weeks off, and the playbook on the first-week decisions that decide the year.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>5 January Mistakes — $6.99</h3>
+        <p>The first-week decisions that cost people the year, including the savings plan that gets abandoned in February, and the version that holds.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/january-2027-limits-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">tick the weeks off</span>
+        <h3>2027 weekly planner</h3>
+        <p>A weekly layout is the right shape for a weekly challenge: one line a week, the amount beside it, the running total at the bottom.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=2027+weekly+planner&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">cash, if the account leaks</span>
+        <h3>Cash envelope wallet</h3>
+        <p>The challenge fails when the money stays within reach. Cash in a labelled envelope, put away weekly, is the lowest-tech version that survives.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=cash+envelope+budget+wallet&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>No interest is modeled</h3>
+        <p>The money usually sits in a savings account and earns something, which adds a few dollars to the total by December — small next to the $1,378 and not the point of the exercise.</p>
+      </div><div class="guide">
+        <h3>Weeks are not months</h3>
+        <p>A 52-week challenge is 12 months and one week. If the transfer is set monthly, the monthly amount is the average, not the week's amount — the schedule shifts, the total does not.</p>
+      </div><div class="guide">
+        <h3>The increment grows by itself</h3>
+        <p>At $1 a week the last weeks are $50 — easy. At $5 the last weeks are $260 each, and that is where a challenge breaks. The final week is always the number to sanity-check before starting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much does the 52-week challenge save?</summary>
+        <p>$1,378 at a $1 increment, because the sum of 1 through 52 is 1,378. At $2 it is $2,756, at 50 cents it is $689 — the total scales with the increment.</p>
+      </details><details>
+        <summary>What is the reverse 52-week challenge?</summary>
+        <p>The same amounts in the opposite order: $52 in week 1 down to $1 in week 52. The total is identical, but most of the money is saved in the first quarter, when people actually have the motivation and the calendar is empty.</p>
+      </details><details>
+        <summary>Is the challenge worth doing?</summary>
+        <p>As a way to start saving, yes — it is small enough to begin and structured enough to continue. As a savings strategy, a standing transfer of the average amount does the same job with less ceremony.</p>
+      </details><details>
+        <summary>What if I miss a week?</summary>
+        <p>Add the missed amount to the following week or rejoin where the calendar is. The challenge is a schedule, not a contract; the people who finish are the ones who continue after a gap.</p>
+      </details><details>
+        <summary>Should I do it with cash or in an account?</summary>
+        <p>An account is safer and earns a little interest; cash is more visible and harder to spend on a card. Either works if it is separate from the money you spend from.</p>
+      </details><details>
+        <summary>What should the money be for?</summary>
+        <p>Name it before starting: a car repair fund, a deposit, a holiday, the December bill. A challenge with no end use tends to be absorbed by ordinary spending by spring.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>A challenge is a savings goal with a calendar</h2>
+        <p>Same money, different schedule. The calculators that pair with it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/savings-goal-calculator/">The savings goal calculator</a> &mdash; a fixed deposit for a fixed deadline</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; the pot this challenge usually feeds</li><li><a href="/christmas-budget-calculator/">The Christmas budget calculator</a> &mdash; what the $1,378 could be for</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">5 January Mistakes Costing You $5,000 — the 2027 playbook for the first week of the year.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/january-2027-limits-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var n = Math.round(num('weeks')) || 52;
+    var inc = num('inc') || 1;
+    var pattern = document.getElementById('pattern').value;
+    var first, last, total, half;
+
+    if (pattern === 'flat') {
+      first = last = inc * (n + 1) / 2;
+      total = first * n;
+      half = first * Math.floor(n / 2);
+    } else if (pattern === 'reverse') {
+      first = inc * n;
+      last = inc;
+      total = inc * n * (n + 1) / 2;
+      half = total - inc * Math.floor(n / 2) * (Math.floor(n / 2) + 1) / 2;
+    } else {
+      first = inc;
+      last = inc * n;
+      total = inc * n * (n + 1) / 2;
+      var h = Math.floor(n / 2);
+      half = inc * h * (h + 1) / 2;
+    }
+
+    $('sc-total').textContent = whole(total);
+    $('sc-first').textContent = money(first);
+    $('sc-last').textContent = money(last);
+    $('sc-avg').textContent = money(total / n);
+    $('sc-month').textContent = money(total / n * 52 / 12);
+    $('sc-half').textContent = whole(half);
+    $('sc-skip').textContent = money(total + inc * 4) + ' over ' + (n + 4) + ' wk';
+    $('sc-twice').textContent = whole(total * 2);
+
+    var d = new Date();
+    d.setDate(d.getDate() + n * 7);
+    $('sc-finish').textContent = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+    var c = $('sc-callout');
+    var share = total > 0 ? half / total * 100 : 0;
+    if (pattern === 'reverse') {
+      c.innerHTML = '<b>' + whole(total) + '</b> in reverse: ' + money(first) + ' in week 1 and ' + money(last) +
+        ' in the last week. You hold ' + whole(half) + ' (' + pct(share) + ') by the halfway point — the mirror image of the classic pattern, which is why it gets finished.';
+    } else if (pattern === 'flat') {
+      c.innerHTML = '<b>' + whole(total) + '</b> with ' + money(first) + ' every week. It is the least exciting version and the one with no bad week at the end — the total is the same as the classic ramp.';
+    } else {
+      c.innerHTML = '<b>' + whole(total) + '</b> classic: ' + money(first) + ' in week 1, ' + money(last) +
+        ' in week ' + n + '. But ' + pct(100 - share) + ' of the money is due in the second half of the year, which is why so many people stop in November.';
+    }
+  }
+
+  ['pattern', 'inc', 'weeks'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

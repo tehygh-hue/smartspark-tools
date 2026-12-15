@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Price Calculator: Price per Ounce, Pound, Sheet or Load</title>
+<meta name="description" content="Free unit price calculator: compare two products by price per ounce, pound, gram, fluid ounce, litre, sheet, roll or load, and see the percentage difference and the yearly cost of the habit.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/unit-price-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="The bigger box is not always cheaper — price per ounce settles it">
+<meta property="og:description" content="$12 for 40 oz is 30¢ an ounce; $9 for 24 oz is 37.5¢. Put both products in and see which one actually costs less.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/unit-price-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The bigger box is not always cheaper — price per ounce settles it">
+<meta name="twitter:description" content="$12 for 40 oz is 30¢ an ounce; $9 for 24 oz is 37.5¢. Put both products in and see which one actually costs less.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unit Price Calculator",
+  "url": "https://smartspark-tools.dynv6.net/unit-price-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Converts two products with prices and package sizes into a common price per unit, compares them, and computes the annual cost of the difference at a stated purchase frequency."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Unit price",
+      "item": "https://smartspark-tools.dynv6.net/unit-price-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate price per unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Price divided by the quantity in the package, in whatever unit you choose: $12 for 40 oz is 30¢ per ounce. For a fair comparison both products have to be converted to the same unit first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the bigger package always cheaper per unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually, but not always. “Value packs” can be smaller than the standard size or priced above it, and the shelf label is printed per store and can lag a price change. Comparing the two numbers takes ten seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare price per ounce with price per pound?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the price per pound by 16 to get the price per ounce, or divide the price per ounce by 16 to get price per pound. The calculator converts both to ounces so the comparison is automatic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What unit should I use for paper towels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheets or square feet, not rolls. Sheet counts differ between brands and between “double” and “triple” roll descriptions, and square footage is usually printed on the pack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the unit price on the shelf label include the coupon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not. The label reflects the shelf price; the coupon is applied at the register. Compare the post-coupon prices yourself before deciding which is cheaper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the cheapest unit price the best buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you will use all of it. A large package of something that spoils or goes out of date costs more per use than a small one you finish, and the calculator cannot see your cupboard."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Unit price</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">the shelf-label trick, done properly</p>
+      <h1>$12 for 40 oz is <em>30¢ an ounce</em>; $9 for 24 oz is 37.5¢ — the bigger box wins by 20%.</h1>
+      <p class="hero-lead">Unit price is the only comparison that survives packaging. The supermarket shelf label usually prints it, and it is usually right — except when the two products are measured differently, when a coupon changes one price, or when the “value pack” is smaller than it looks. Put both prices and both sizes in and the answer takes one line.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Compare two products
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#traps">Where it misleads</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>40 oz for $12</span><b class="mono">30¢/oz</b></div><div><span>24 oz for $9</span><b class="mono">37.5¢/oz</b></div><div><span>The gap</span><b class="mono">20% cheaper</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Unit price">
+      <p class="eyebrow" style="margin-bottom:.7rem">the same product, three pack sizes</p>
+      <div class="row"><span>12 oz for $4.99</span><b>41.6¢/oz</b></div><div class="row"><span>24 oz for $8.49</span><b>35.4¢/oz</b></div><div class="row"><span>40 oz for $12.00</span><b>30.0¢/oz</b></div><div class="row"><span>40 oz vs 12 oz</span><b>28% cheaper per oz</b></div><div class="row"><span>Buying the big one twice a year</span><b>$7.18 saved</b></div>
+      <div class="big"><span>What the small pack costs you a year</span><strong class="mono">$7.18</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">On one product, the pack size is worth a few dollars a year. Across a weekly shop, the same 10–30% difference on a dozen items is where a grocery budget actually moves.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Two products, one number each</h2>
+      <p>Enter the price and the package size for each, and pick the unit printed on the label. Weight units convert to ounces, volume units to fluid ounces, and counts stay counts — the calculator will not compare a fluid ounce with an ounce, because that comparison is meaningless.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Price per unit</h3>
+          <p>Use the shelf price after any coupon and before sales tax — tax is proportional, so it does not change which one is cheaper. For paper goods, “sheets” and “rolls” are the only units worth comparing.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="pa">Product A price<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="pa" type="number" value="12" min="0" max="100000" step="0.01" aria-label="Product A price"></div>
+          </div>
+          <div class="field">
+            <label for="sa">Product A size<small>the number on the pack</small></label>
+            <div class="input"><input id="sa" type="number" value="40" min="0" max="100000" step="0.01" aria-label="the number on the pack"></div>
+          </div>
+          <div class="field">
+            <label for="ua">Product A unit<small></small></label>
+            <div class="input"><select id="ua" aria-label="Product A unit" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0"><option value="oz" selected>ounces (oz)</option><option value="lb">pounds (lb)</option><option value="g">grams (g)</option><option value="kg">kilograms (kg)</option><option value="floz">fluid ounces (fl oz)</option><option value="l">litres (L)</option><option value="gal">gallons (gal)</option><option value="ct">count (items)</option><option value="sheets">sheets</option><option value="rolls">rolls</option><option value="loads">loads</option></select></div>
+          </div>
+          <div class="field">
+            <label for="pb">Product B price<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="pb" type="number" value="9" min="0" max="100000" step="0.01" aria-label="Product B price"></div>
+          </div>
+          <div class="field">
+            <label for="sb">Product B size<small>the number on the pack</small></label>
+            <div class="input"><input id="sb" type="number" value="24" min="0" max="100000" step="0.01" aria-label="the number on the pack"></div>
+          </div>
+          <div class="field">
+            <label for="ub">Product B unit<small></small></label>
+            <div class="input"><select id="ub" aria-label="Product B unit" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0"><option value="oz" selected>ounces (oz)</option><option value="lb">pounds (lb)</option><option value="g">grams (g)</option><option value="kg">kilograms (kg)</option><option value="floz">fluid ounces (fl oz)</option><option value="l">litres (L)</option><option value="gal">gallons (gal)</option><option value="ct">count (items)</option><option value="sheets">sheets</option><option value="rolls">rolls</option><option value="loads">loads</option></select></div>
+          </div>
+          <div class="field">
+            <label for="peryear">Times you buy this a year<small>for the annual figure</small></label>
+            <div class="input"><span class="pre">×</span><input id="peryear" type="number" value="24" min="1" max="365" step="1" aria-label="for the annual figure"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cheaper per unit</span>
+            <span class="val mono" id="up-which">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Product A per unit<em>price ÷ size</em></span><span class="mono" id="up-a">&mdash;</span></div>
+            <div><span>Product B per unit<em>price ÷ size</em></span><span class="mono" id="up-b">&mdash;</span></div>
+            <div><span>Difference<em>relative to the dearer one</em></span><span class="mono" id="up-gap">&mdash;</span></div>
+            <div><span>Product A per 100 units<em>easier to read on small numbers</em></span><span class="mono" id="up-a100">&mdash;</span></div>
+            <div><span>Product B per 100 units</span><span class="mono" id="up-b100">&mdash;</span></div>
+            <div><span>Saved per purchase<em>buying the cheaper one</em></span><span class="mono" id="up-save">&mdash;</span></div>
+            <div><span>Saved per year<em>at the frequency above</em></span><span class="mono" id="up-year">&mdash;</span></div>
+            <div><span>Price for A that ties B per unit<em>at the same size as B</em></span><span class="mono" id="up-breakeven">&mdash;</span></div>
+          </div>
+          <div class="callout" id="up-callout">
+            $12 for 40 oz is <b>30¢ an ounce</b> and $9 for 24 oz is <b>37.5¢</b>. The cheaper-looking package is the dearer product.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="traps" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">where it misleads</p>
+      <h2>Four comparisons that look valid and are not</h2>
+      <p>Price per unit is arithmetic; choosing the right unit is judgment. These are the four places the shelf label and the shopper both get caught.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Fluid ounces are not ounces</h3>
+        <p>A “16 oz” bottle of shampoo at 16 fl oz and a 1 lb tub of cream at 16 oz are not the same quantity. One is volume, the other is weight, and the price per unit of each is only meaningful against the same measure.</p>
+      </div>
+      <div class="guide">
+        <h3>Counts hide size</h3>
+        <p>“24 rolls” means nothing without sheets per roll. Paper towels and toilet paper are the classic case: the pack with fewer rolls can hold more paper. Compare sheets, or square feet, which is what the label actually prints.</p>
+      </div>
+      <div class="guide">
+        <h3>Dilution and concentration</h3>
+        <p>Laundry detergent, cordial, cleaning spray: a concentrate makes twice as many loads from the same volume. The useful unit is cost per load or per use, not per litre — a bottle half the size can be cheaper to use.</p>
+      </div>
+      <div class="guide">
+        <h3>Waste</h3>
+        <p>The cheapest per ounce is not the cheapest if half of it is thrown away. A 40 oz tub of something you use twice a month, going stale in a cupboard, costs more per use than the small one you finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the coupon</p>
+      <h2>When a coupon changes the winner</h2>
+      <p>A 20% discount on the dearer product is usually a smaller saving than buying the cheaper one, and a “buy two” offer is only a discount on something you needed anyway.</p>
+    </div>
+    <p>The arithmetic to run before the coupon: the discount applies to the dearer unit price, so the cheaper product still wins unless the discount is larger than the gap. If the shelf prices are 30¢ and 37.5¢ an ounce, the second product needs more than a 20% discount just to pull level — and a “50¢ off” coupon is 4% of a $12 pack, not 20%.</p>
+    <p>Store brands sit 15–30% below the national brand on the same unit in most categories, and the gap is widest on staples: flour, sugar, oats, canned goods, frozen vegetables, painkillers where the active ingredient is identical. That is the everyday version of this calculator, and it compounds across a year of shopping in a way a single coupon does not.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the habit</p>
+      <h2>Ten items, once, is most of the saving</h2>
+      <p>Nobody needs to compare every item. Ten categories where the difference is large and the purchase is regular will do most of the work.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Category</th><th>What to compare</th><th>Typical gap</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Paper goods</td><td>price per sheet or per square foot</td><td>20–40%</td></tr><tr><td>Laundry and cleaning</td><td>price per load or per diluted litre</td><td>15–35%</td></tr><tr><td>Frozen vegetables</td><td>price per pound, not per bag</td><td>20–30%</td></tr><tr><td>Cereal and oats</td><td>price per ounce of dry product</td><td>25–45%</td></tr><tr><td>Coffee</td><td>price per ounce, then per cup at your dose</td><td>20–40%</td></tr><tr><td>Canned goods</td><td>price per ounce after draining</td><td>15–30%</td></tr><tr><td>Cheese</td><td>price per pound, not per piece</td><td>15–25%</td></tr><tr><td>Rice and pasta</td><td>price per pound dry</td><td>30–50%</td></tr><tr><td>Pet food</td><td>price per pound and per calorie</td><td>10–25%</td></tr><tr><td>Painkillers</td><td>price per dose of the same active ingredient</td><td>40–70%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Ranges are the usual spread between the cheapest and the dearest comparable item on a supermarket shelf, not a survey result. The point is that the differences are large enough to be worth one comparison each.</p>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional</p>
+      <h2>If you want the number rather than the label</h2>
+      <p>A scale settles portion and price per gram; the playbook covers the other half of the grocery bill.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">price per gram, exactly</span>
+        <h3>Digital kitchen scale</h3>
+        <p>A scale turns “one chicken breast” and “a scoop” into grams, which is the only way to compare two packages honestly — and the way portion costs become visible.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=digital+kitchen+scale&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges and quiet price increases that cost more per year than the pack-size decisions do.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the weekly total</span>
+        <h3>Budget planner notebook</h3>
+        <p>Unit prices change the shop; the weekly total changes the month. One page a week is enough to see whether either did.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Sales tax and fees</h3>
+        <p>The calculator compares pre-tax prices. Tax is proportional and does not change which product is cheaper, but bottle deposits, bag fees and delivery charges are not proportional — add them to the price if they apply.</p>
+      </div><div class="guide">
+        <h3>Quality is not in the number</h3>
+        <p>Price per ounce says nothing about what is in the package. A cheaper unit price on something you will not finish, or will not use, is not a saving.</p>
+      </div><div class="guide">
+        <h3>Membership pricing</h3>
+        <p>Warehouse-club prices assume a membership fee. Divide the fee by the number of trips a year and add it to the basket, or the per-unit comparison flatters the club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How do I calculate price per unit?</summary>
+        <p>Price divided by the quantity in the package, in whatever unit you choose: $12 for 40 oz is 30¢ per ounce. For a fair comparison both products have to be converted to the same unit first.</p>
+      </details><details>
+        <summary>Is the bigger package always cheaper per unit?</summary>
+        <p>Usually, but not always. “Value packs” can be smaller than the standard size or priced above it, and the shelf label is printed per store and can lag a price change. Comparing the two numbers takes ten seconds.</p>
+      </details><details>
+        <summary>How do I compare price per ounce with price per pound?</summary>
+        <p>Multiply the price per pound by 16 to get the price per ounce, or divide the price per ounce by 16 to get price per pound. The calculator converts both to ounces so the comparison is automatic.</p>
+      </details><details>
+        <summary>What unit should I use for paper towels?</summary>
+        <p>Sheets or square feet, not rolls. Sheet counts differ between brands and between “double” and “triple” roll descriptions, and square footage is usually printed on the pack.</p>
+      </details><details>
+        <summary>Does the unit price on the shelf label include the coupon?</summary>
+        <p>Usually not. The label reflects the shelf price; the coupon is applied at the register. Compare the post-coupon prices yourself before deciding which is cheaper.</p>
+      </details><details>
+        <summary>Is the cheapest unit price the best buy?</summary>
+        <p>Only if you will use all of it. A large package of something that spoils or goes out of date costs more per use than a small one you finish, and the calculator cannot see your cupboard.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The same arithmetic, applied to the whole shop</h2>
+        <p>Unit price is one item at a time. The weekly and monthly versions:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/grocery-budget-calculator/">The grocery budget calculator</a> &mdash; cost per meal and per person</li><li><a href="/electricity-cost-calculator/">The electricity cost calculator</a> &mdash; the same per-unit thinking on the power bill</li><li><a href="/credit-card-interest-calculator/">The credit card calculator</a> &mdash; the unit price of carrying a balance</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges and quiet price increases that cost more than the pack sizes do.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  var UNITS = {
+    oz: ['weight', 1, 'oz'], lb: ['weight', 16, 'lb'], g: ['weight', 0.03527396, 'g'],
+    kg: ['weight', 35.27396, 'kg'], floz: ['volume', 1, 'fl oz'], l: ['volume', 33.81402, 'L'],
+    gal: ['volume', 128, 'gal'], ct: ['count', 1, 'item'], sheets: ['count', 1, 'sheet'],
+    rolls: ['count', 1, 'roll'], loads: ['count', 1, 'load']
+  };
+  function calc() {
+    var pa = num('pa'), sa = num('sa'), pb = num('pb'), sb = num('sb');
+    var ua = document.getElementById('ua').value, ub = document.getElementById('ub').value;
+    var A = UNITS[ua] || UNITS.oz, B = UNITS[ub] || UNITS.oz;
+    var fa = A[1], fb = B[1];
+    var same = A[0] === B[0];
+    var base = { weight: 'oz', volume: 'fl oz', count: A[2] }[A[0]];
+    var baseb = { weight: 'oz', volume: 'fl oz', count: B[2] }[B[0]];
+
+    var ua1 = sa * fa, ub1 = sb * fb;   // in base units of their own family
+    var pea = sa > 0 ? pa / ua1 : 0;    // price per base unit A
+    var peb = sb > 0 ? pb / ub1 : 0;    // price per base unit B
+    var peryear = num('peryear') || 12;
+
+    $('up-a').textContent = pea > 0 ? (pea < 1 ? (pea * 100).toFixed(1) + '¢' : money(pea)) + ' / ' + base : '&mdash;';
+    $('up-b').textContent = peb > 0 ? (peb < 1 ? (peb * 100).toFixed(1) + '¢' : money(peb)) + ' / ' + baseb : '&mdash;';
+    $('up-a100').textContent = pea > 0 ? money(pea * 100) : '&mdash;';
+    $('up-b100').textContent = peb > 0 ? money(peb * 100) : '&mdash;';
+
+    var c = $('up-callout');
+    if (!same || pea <= 0 || peb <= 0) {
+      $('up-which').textContent = 'not comparable';
+      $('up-gap').textContent = '&mdash;';
+      $('up-save').textContent = '&mdash;';
+      $('up-year').textContent = '&mdash;';
+      $('up-breakeven').textContent = '&mdash;';
+      if (pea > 0 && peb > 0) {
+        c.innerHTML = 'These two are measured in different families — a weight and a volume, or a count and a weight — so a unit price cannot compare them. Pick units from the same family (ounces and pounds; fluid ounces and litres; counts and counts).';
+      } else {
+        c.innerHTML = 'Put both prices and both package sizes in on the left, and pick the unit printed on each label.';
+      }
+      return;
+    }
+
+    var cheaper = pea < peb ? 'A' : 'B';
+    var dear = Math.max(pea, peb), cheap = Math.min(pea, peb);
+    var gap = dear > 0 ? (dear - cheap) / dear * 100 : 0;
+    var save = Math.abs(pa - (pb / ub1) * ua1);
+    $('up-which').textContent = 'Product ' + cheaper;
+    $('up-gap').textContent = pct(gap) + ' cheaper';
+    $('up-save').textContent = money(save) + ' per pack';
+    $('up-year').textContent = money(save * peryear);
+    var mA = pa / sa, mB = pb / sb;
+    $('up-breakeven').textContent = money(pa > 0 && sa > 0 ? (pb / sb) * sa : 0);
+
+    c.innerHTML = 'Product <b>' + cheaper + '</b> is ' + pct(gap) + ' cheaper per ' + (cheaper === 'A' ? base : baseb) +
+      '. At ' + peryear + ' purchases a year the difference is ' + money(save * peryear) +
+      ' — and if the cheaper one is also the smaller pack, price per unit is the only thing that would have shown it.';
+  }
+
+  ['pa', 'sa', 'ua', 'pb', 'sb', 'ub', 'peryear'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

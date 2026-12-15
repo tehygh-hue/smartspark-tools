@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery Budget Calculator: Cost per Meal and per Person</title>
+<meta name="description" content="Free grocery budget calculator: turn a weekly shop into cost per meal and cost per person per day, then see what a 15% cut is worth over a month and a year.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/grocery-budget-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="$250 a week for four people is $2.98 a meal">
+<meta property="og:description" content="The per-meal number is the one you can change. Put your weekly shop, your household and your meals in and see the cost of each plate.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/grocery-budget-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$250 a week for four people is $2.98 a meal">
+<meta name="twitter:description" content="The per-meal number is the one you can change. Put your weekly shop, your household and your meals in and see the cost of each plate.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Grocery Budget Calculator (cost per meal)",
+  "url": "https://smartspark-tools.dynv6.net/grocery-budget-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Converts a weekly grocery spend and a household size into cost per meal and cost per person per day, with monthly and annual totals."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Grocery budget",
+      "item": "https://smartspark-tools.dynv6.net/grocery-budget-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should a family of four spend on groceries a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single right number — costs vary by region and by what the household eats. What is comparable across households is the cost per meal: a plate at $2.50–$3.50 covers most home cooking, and the calculator shows where yours sits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate cost per meal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weekly grocery spend divided by the number of meals eaten at home in that week. Four people eating three meals a day at home is 84 meals, so $250 is $2.98 a meal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to meal plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most households, yes — not because the food costs less but because the shop is planned, the top-up trips stop, and less is thrown away. The saving is usually 10–20%, and it comes from waste and convenience pricing rather than from eating less."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cheapest way to add protein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eggs, beans, lentils, chicken thighs, canned fish, tofu and yoghurt are consistently the cheapest protein per gram. Buying them in the largest pack you will actually finish, at the best unit price, is the whole method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do store brands really save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On staples, usually 15–30% for a comparable product. The gap is smallest on products where the brand is the product (some snacks, some drinks) and largest on flour, sugar, oats, canned goods, frozen vegetables and pharmacy generics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is division on the numbers you enter. What a household should spend on food is a decision about health, time and preference, none of which is in the calculator."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Grocery budget</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">the largest flexible line in the budget</p>
+      <h1><em>$250 a week</em> for four people, three meals a day, is $2.98 a meal.</h1>
+      <p class="hero-lead">A grocery total is too big to argue with and too vague to change. Divided into meals it becomes a number you can act on: $2.98 a plate versus $4.20 is not a moral question, it is a menu question. The calculator also shows the cost per person per day and what a modest cut is worth over a year — which is usually more than the coupons are.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my shop
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#cut">Cutting without eating worse</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>$250/wk · 4 people</span><b class="mono">$2.98 a meal</b></div><div><span>Per person per day</span><b class="mono">$8.93</b></div><div><span>A 15% cut, a year</span><b class="mono">$1,950</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Grocery budget">
+      <p class="eyebrow" style="margin-bottom:.7rem">$250 a week · four people · all meals at home</p>
+      <div class="row"><span>Meals a week (4 × 21)</span><b>84</b></div><div class="row"><span>Cost per meal</span><b>$2.98</b></div><div class="row"><span>Cost per person per day</span><b>$8.93</b></div><div class="row"><span>A month of groceries</span><b>$1,083</b></div><div class="row"><span>A year</span><b>$13,000</b></div>
+      <div class="big"><span>Saved by a 15% cut, per year</span><strong class="mono">$1,950</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Fifteen percent is the difference between the store brand and the national brand on staples, plus one planned shop a week. It is not a diet — it is the same meals at a lower unit price.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>From the weekly total to the cost of a plate</h2>
+      <p>Divide the shop by the meals it produces. That is the whole calculation — the difficulty is agreeing on how many meals the household actually eats at home.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Grocery cost per meal</h3>
+          <p>Count meals eaten at home, not meals bought. If the household eats out twice a week, the meals at home drop and the cost per meal rises — which is the honest picture, and usually the more useful one.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="spend">Weekly grocery spend<small>one shop, including top-up trips</small></label>
+            <div class="input"><span class="pre">$</span><input id="spend" type="number" value="250" min="0" max="5000" step="5" aria-label="one shop, including top-up trips"></div>
+          </div>
+          <div class="field">
+            <label for="people">People in the household<small></small></label>
+            <div class="input"><input id="people" type="number" value="4" min="1" max="20" step="1" aria-label="People in the household"></div>
+          </div>
+          <div class="field">
+            <label for="meals">Meals at home per person per day<small>3 if every meal</small></label>
+            <div class="input"><input id="meals" type="number" value="3" min="1" max="4" step="1" aria-label="3 if every meal"></div>
+          </div>
+          <div class="field">
+            <label for="dining">Eating out and takeaway per week<small>for the full food picture</small></label>
+            <div class="input"><span class="pre">$</span><input id="dining" type="number" value="80" min="0" max="5000" step="5" aria-label="for the full food picture"></div>
+          </div>
+          <div class="field">
+            <label for="target">Target per meal<small>what you would like it to be</small></label>
+            <div class="input"><span class="pre">$</span><input id="target" type="number" value="2.5" min="0" max="100" step="0.25" aria-label="what you would like it to be"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cost per meal</span>
+            <span class="val mono" id="gb-meal">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Meals a week<em>people × meals × 7</em></span><span class="mono" id="gb-week">&mdash;</span></div>
+            <div><span>Cost per person per day<em>groceries only</em></span><span class="mono" id="gb-person">&mdash;</span></div>
+            <div><span>A month of groceries<em>4.33 weeks</em></span><span class="mono" id="gb-month">&mdash;</span></div>
+            <div><span>A year of groceries</span><span class="mono" id="gb-year">&mdash;</span></div>
+            <div><span>Cost per meal, eating out included<em>all food, all meals</em></span><span class="mono" id="gb-allmeal">&mdash;</span></div>
+            <div><span>A 15% cut saves<em>per month</em></span><span class="mono" id="gb-cut">&mdash;</span></div>
+            <div><span>To hit your target per meal<em>the weekly spend that does it</em></span><span class="mono" id="gb-to-target">&mdash;</span></div>
+            <div><span>Difference from the target<em>per meal</em></span><span class="mono" id="gb-gap">&mdash;</span></div>
+          </div>
+          <div class="callout" id="gb-callout">
+            Divide the shop by the meals it makes: <b>$250 over 84 meals is $2.98</b>. That is the number to compare with the menu, not the receipt total.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="cut" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the cut</p>
+      <h2>Fifteen percent without changing what you eat</h2>
+      <p>The biggest grocery savings are not coupons or apps. They are the same meals bought differently — and they do not require anyone to eat less well.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Store brands on staples</h3>
+        <p>Flour, sugar, oats, rice, pasta, canned tomatoes, frozen vegetables, butter, milk. The product is often made in the same plants; the difference is 15–30% on the shelf. This single change is most of the 15%.</p>
+      </div>
+      <div class="guide">
+        <h3>One planned shop, one list</h3>
+        <p>Top-up trips are where the budget goes: they are unplanned, bought at convenience prices, and they are usually for something that was already in the cupboard. A list written against a menu cuts them.</p>
+      </div>
+      <div class="guide">
+        <h3>Protein is the price driver</h3>
+        <p>Meat and cheese are the two lines that move the per-meal number most. Two meat-free dinners a week, or cheaper cuts cooked longer, changes the average more than any other swap.</p>
+      </div>
+      <div class="guide">
+        <h3>Waste, measured once</h3>
+        <p>For one week, put everything thrown away in a bag and look at it on Sunday. Most households are throwing away 10–20% of the food they buy; that is the same money as the store-brand switch and requires no change in what is cooked.</p>
+      </div>
+      <div class="guide">
+        <h3>Frozen, not fresh, when it is out of season</h3>
+        <p>Frozen vegetables are picked and frozen at the same ripeness, cost less per pound in winter, and do not go off. The nutrition argument against them has not been true for decades.</p>
+      </div>
+      <div class="guide">
+        <h3>Buy the unit price, not the pack</h3>
+        <p>The <a href="/unit-price-calculator/">unit price calculator</a> does this one item at a time. Applied to ten regular purchases it is the same 10–30% on each of them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the benchmark</p>
+      <h2>How to know whether your number is high</h2>
+      <p>A cost per meal is only meaningful against something. There are three comparisons that are actually useful.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Against a takeaway</h3>
+        <p>The cheapest fast food meal is several times the cost of a home-cooked plate. That comparison is not the point of a grocery budget, but it is the reason a home-cooked $3 meal is a good deal at any income.</p>
+      </div>
+      <div class="guide">
+        <h3>Against the published food plans</h3>
+        <p>The US Department of Agriculture publishes monthly food-plan costs at four spending levels (thrifty, low-cost, moderate, liberal) for households by size and age. It is a published benchmark rather than a survey, so it is worth checking against your own per-person figure — the thrifty plan is the one used for benefit calculations.</p>
+      </div>
+      <div class="guide">
+        <h3>Against last year</h3>
+        <p>Your own number twelve months ago is the most useful comparison there is, because it holds the household constant. Food prices move, so a flat per-meal cost across a year is a real cut in real terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the part people miss</p>
+      <h2>Eating out is in a different column</h2>
+      <p>The grocery budget covers one half of the food bill. The other half — takeaway, coffee, delivery fees — usually costs more per meal and is invisible in the weekly shop.</p>
+    </div>
+    <p>Two dinners delivered a week at $35 is $70 — more than a quarter of a $250 grocery shop, for two meals out of 84. Adding that line to the calculator changes the cost per meal from $2.98 to $3.81, which is the honest figure for what the household spends on food.</p>
+    <p>The useful structure is not “spend less on food” but two named lines: groceries, and food bought prepared. Each has a different fix. Groceries respond to unit prices and meal planning; eating out responds to a decision about how many times a week it happens. Treating them as one number is why the total feels out of control while no single purchase looks unreasonable.</p>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional</p>
+      <h2>Two cheap tools and one habit</h2>
+      <p>Portioning and storing is what turns a planned shop into meals instead of waste.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">eat what you bought</span>
+        <h3>Glass meal-prep containers</h3>
+        <p>Cooking once and portioning four lunches is the cheapest form of eating out avoided. Glass survives the freezer and the microwave, which is what makes it a system rather than a purchase.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=glass+meal+prep+containers&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">price per gram</span>
+        <h3>Digital kitchen scale</h3>
+        <p>The only way to compare two packages of the same thing, and the fastest way to see that a “family pack” of chicken is priced per pound like the small one.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=digital+kitchen+scale&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges that quietly outrank groceries in a monthly budget, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Meals are not equal</h3>
+        <p>A roast dinner and a bowl of soup are both one meal. The per-meal average hides the spread, and the expensive meals are usually the ones that were planned least.</p>
+      </div><div class="guide">
+        <h3>Household members do not eat the same</h3>
+        <p>Children, teenagers and adults eat different amounts. Dividing by headcount gives an average; dividing by adult equivalents gives a better number, and most published plans publish both.</p>
+      </div><div class="guide">
+        <h3>The shop is not the food</h3>
+        <p>Pantry stock bought in bulk, garden produce, school meals and work lunches all sit outside a weekly grocery figure. If any of those are significant, the per-meal cost here is not the household's real food cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much should a family of four spend on groceries a week?</summary>
+        <p>There is no single right number — costs vary by region and by what the household eats. What is comparable across households is the cost per meal: a plate at $2.50–$3.50 covers most home cooking, and the calculator shows where yours sits.</p>
+      </details><details>
+        <summary>How do I calculate cost per meal?</summary>
+        <p>Weekly grocery spend divided by the number of meals eaten at home in that week. Four people eating three meals a day at home is 84 meals, so $250 is $2.98 a meal.</p>
+      </details><details>
+        <summary>Is it cheaper to meal plan?</summary>
+        <p>For most households, yes — not because the food costs less but because the shop is planned, the top-up trips stop, and less is thrown away. The saving is usually 10–20%, and it comes from waste and convenience pricing rather than from eating less.</p>
+      </details><details>
+        <summary>What is the cheapest way to add protein?</summary>
+        <p>Eggs, beans, lentils, chicken thighs, canned fish, tofu and yoghurt are consistently the cheapest protein per gram. Buying them in the largest pack you will actually finish, at the best unit price, is the whole method.</p>
+      </details><details>
+        <summary>Do store brands really save money?</summary>
+        <p>On staples, usually 15–30% for a comparable product. The gap is smallest on products where the brand is the product (some snacks, some drinks) and largest on flour, sugar, oats, canned goods, frozen vegetables and pharmacy generics.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is division on the numbers you enter. What a household should spend on food is a decision about health, time and preference, none of which is in the calculator.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>Groceries are the flexible line that pays for the others</h2>
+        <p>A per-meal number is the most controllable figure in a budget. The calculators that pair with it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/unit-price-calculator/">The unit price calculator</a> &mdash; the same arithmetic on one item at a time</li><li><a href="/christmas-budget-calculator/">The Christmas budget calculator</a> &mdash; the one month where the food line doubles</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; where a 15% cut could go instead</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges that quietly outrank groceries in a monthly budget.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var spend = num('spend'), people = Math.max(1, Math.round(num('people'))) || 1;
+    var perDay = Math.max(1, Math.round(num('meals'))) || 3, dining = num('dining'), target = num('target');
+    var mealsWeek = people * perDay * 7;
+    var perMeal = mealsWeek > 0 ? spend / mealsWeek : 0;
+    var month = spend * 52 / 12;
+
+    $('gb-meal').textContent = money(perMeal);
+    $('gb-week').textContent = mealsWeek;
+    $('gb-person').textContent = money(spend / people / 7);
+    $('gb-month').textContent = money(month);
+    $('gb-year').textContent = whole(spend * 52);
+    $('gb-allmeal').textContent = money((spend + dining) / mealsWeek);
+    $('gb-cut').textContent = money(month * 0.15 + dining * 0.15 * 52 / 12);
+    $('gb-to-target').textContent = money(target * mealsWeek) + '/wk';
+    $('gb-gap').textContent = (perMeal >= target ? '+' : '−') + money(Math.abs(perMeal - target));
+
+    var c = $('gb-callout');
+    if (spend <= 0) {
+      c.innerHTML = 'Put the weekly shop in on the left. Everything here is that number divided by the meals it produces, which is the only form of it you can act on.';
+      return;
+    }
+    var perPersonDay = spend / people / 7;
+    c.innerHTML = '<b>' + money(perMeal) + ' a meal</b> — ' + money(spend) + ' across ' + mealsWeek + ' meals, or ' +
+      money(perPersonDay) + ' per person per day. ' +
+      (target > 0 && perMeal > target
+        ? 'To reach ' + money(target) + ' a meal the weekly shop has to come down to ' + money(target * mealsWeek) + ', a cut of ' + pct((1 - target / perMeal) * 100) + '.'
+        : 'Compared with the menu, that is a reasonable number — the next question is what the eating-out line adds.') +
+      ' Eating out adds ' + money(dining) + ' a week, which is ' + money(dining * 52 / 12) + ' a month on its own.';
+  }
+
+  ['spend', 'people', 'meals', 'dining', 'target'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Consolidation Calculator: Blended Rate vs One Loan</title>
+<meta name="description" content="Free debt consolidation calculator: your cards' blended APR, the interest you pay now, a consolidation loan payment and total interest, and whether the lower rate actually saves money.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/debt-consolidation-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="A lower rate can still cost more if the term gets longer">
+<meta property="og:description" content="Three cards at 29%, 24% and 19% average about 26%. A 12% loan halves the rate — and a 60-month term can still cost more than it saves.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/debt-consolidation-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A lower rate can still cost more if the term gets longer">
+<meta name="twitter:description" content="Three cards at 29%, 24% and 19% average about 26%. A 12% loan halves the rate — and a 60-month term can still cost more than it saves.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Consolidation Calculator",
+  "url": "https://smartspark-tools.dynv6.net/debt-consolidation-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Computes the blended APR of several card balances, the payoff time and interest at current payments, and compares a consolidation loan payment and total interest at a chosen rate, term and fee."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Debt consolidation",
+      "item": "https://smartspark-tools.dynv6.net/debt-consolidation-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does debt consolidation save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the loan's rate and term together cost less than the payoff you already have. A 12% loan over 36 months usually saves against cards at 25%; the same loan over 60 months can cost more. Run both numbers, not just the rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a blended APR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The weighted average of every balance's rate: each balance times its APR, added together, divided by the total. Three cards at 29%, 24% and 19% with balances of $3,000, $2,000 and $1,000 blend to 25.7%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a consolidation loan bad for my credit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new loan is a hard inquiry and a new account, which can lower a score a little in the short term. Paying several accounts down and making a single on-time payment every month usually helps over a year or two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use a 0% balance transfer instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the balance can be cleared inside the promotional window, it is usually cheaper than a loan — the fee is one-off and the interest is zero. If it cannot, the rate at the end of the promotion is the rate that matters, and it is often higher than the loan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I consolidate without a loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A debt-management plan through a nonprofit credit-counselling agency can negotiate lower rates with issuers, and paying the highest APR first with every spare dollar achieves the same result more slowly without a credit check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is amortisation arithmetic on the numbers you enter. Lenders decide the rate and term you are actually offered, and the fee and the credit implications are outside the calculator."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Debt consolidation</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">three balances, one rate</p>
+      <h1>Three cards at 29%, 24% and 19% average <em>25.7%</em> — a 12% loan halves the rate, but a longer term can cost more.</h1>
+      <p class="hero-lead">Consolidation does not pay off debt. It replaces several payments with one, at a different rate, over a different number of months. The rate is the part everyone compares and the term is the part that decides whether the total goes up or down. Put your balances and the loan you have been offered in and see both.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Compare the two
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#trap">The term trap</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>$6,000 at a blended 25.7%</span><b class="mono">~$128/mo interest</b></div><div><span>12% over 36 months</span><b class="mono">$199/mo</b></div><div><span>12% over 60 months</span><b class="mono">$133/mo</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Debt consolidation">
+      <p class="eyebrow" style="margin-bottom:.7rem">$6,000 on three cards · a 12% loan</p>
+      <div class="row"><span>Blended card APR</span><b>25.7%</b></div><div class="row"><span>Interest this month, cards</span><b>~$128</b></div><div class="row"><span>12% loan over 36 months</span><b>$199/mo · $1,171 interest</b></div><div class="row"><span>12% loan over 60 months</span><b>$133/mo · $2,005 interest</b></div><div class="row"><span>A 3% origination fee</span><b>$180</b></div>
+      <div class="big"><span>The 60-month loan costs more than the 36</span><strong class="mono">$834</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Same rate, same balance, five years instead of three: the payment falls by a third and the interest rises by two-thirds. A consolidation loan is only cheaper if the term is short enough for the rate cut to pay for itself.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Your balances against the loan offer</h2>
+      <p>The blended rate is what you pay now: each balance times its APR, added up and divided by the total. The loan replaces all of it with one rate, one payment and one end date.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Consolidation comparison</h3>
+          <p>Use the current balance and the purchase APR from each statement, and the minimum payment you actually make. For the loan, use the APR in the offer, the term in months, and any origination fee as a percentage of the amount borrowed.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="b1">Card 1 balance<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="b1" type="number" value="3000" min="0" max="200000" step="50" aria-label="Card 1 balance"></div>
+          </div>
+          <div class="field">
+            <label for="r1">Card 1 APR<small></small></label>
+            <div class="input"><span class="pre">%</span><input id="r1" type="number" value="29" min="0" max="60" step="0.1" aria-label="Card 1 APR"></div>
+          </div>
+          <div class="field">
+            <label for="p1">Card 1 payment<small>minimum you pay</small></label>
+            <div class="input"><span class="pre">$</span><input id="p1" type="number" value="90" min="0" max="10000" step="5" aria-label="minimum you pay"></div>
+          </div>
+          <div class="field">
+            <label for="b2">Card 2 balance<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="b2" type="number" value="2000" min="0" max="200000" step="50" aria-label="Card 2 balance"></div>
+          </div>
+          <div class="field">
+            <label for="r2">Card 2 APR<small></small></label>
+            <div class="input"><span class="pre">%</span><input id="r2" type="number" value="24" min="0" max="60" step="0.1" aria-label="Card 2 APR"></div>
+          </div>
+          <div class="field">
+            <label for="p2">Card 2 payment<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="p2" type="number" value="60" min="0" max="10000" step="5" aria-label="Card 2 payment"></div>
+          </div>
+          <div class="field">
+            <label for="b3">Card 3 balance<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="b3" type="number" value="1000" min="0" max="200000" step="50" aria-label="Card 3 balance"></div>
+          </div>
+          <div class="field">
+            <label for="r3">Card 3 APR<small></small></label>
+            <div class="input"><span class="pre">%</span><input id="r3" type="number" value="19" min="0" max="60" step="0.1" aria-label="Card 3 APR"></div>
+          </div>
+          <div class="field">
+            <label for="p3">Card 3 payment<small></small></label>
+            <div class="input"><span class="pre">$</span><input id="p3" type="number" value="30" min="0" max="10000" step="5" aria-label="Card 3 payment"></div>
+          </div>
+          <div class="field">
+            <label for="loan-rate">Loan APR<small>from the offer</small></label>
+            <div class="input"><span class="pre">%</span><input id="loan-rate" type="number" value="12" min="0" max="40" step="0.1" aria-label="from the offer"></div>
+          </div>
+          <div class="field">
+            <label for="loan-term">Loan term<small></small></label>
+            <div class="input"><span class="pre">months</span><input id="loan-term" type="number" value="60" min="6" max="120" step="1" aria-label="Loan term"></div>
+          </div>
+          <div class="field">
+            <label for="fee">Origination fee<small>percent of the amount borrowed</small></label>
+            <div class="input"><span class="pre">%</span><input id="fee" type="number" value="3" min="0" max="10" step="0.1" aria-label="percent of the amount borrowed"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Blended card APR</span>
+            <span class="val mono" id="dc-blend">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Total balance<em>all three cards</em></span><span class="mono" id="dc-total">&mdash;</span></div>
+            <div><span>You pay a month now<em>the three payments</em></span><span class="mono" id="dc-now-pay">&mdash;</span></div>
+            <div><span>Card interest this month<em>balance × blended rate ÷ 12</em></span><span class="mono" id="dc-now-int">&mdash;</span></div>
+            <div><span>Payoff at these payments<em>at current minimums</em></span><span class="mono" id="dc-now-months">&mdash;</span></div>
+            <div><span>Total interest, cards</span><span class="mono" id="dc-now-total-int">&mdash;</span></div>
+            <div><span>Loan payment<em>principal + fee, this term</em></span><span class="mono" id="dc-loan-pay">&mdash;</span></div>
+            <div><span>Loan interest + fee<em>over the whole term</em></span><span class="mono" id="dc-loan-int">&mdash;</span></div>
+            <div><span>Loan vs cards<em>positive means the loan saves</em></span><span class="mono" id="dc-save">&mdash;</span></div>
+            <div><span>Loan at the card payoff term<em>the fair comparison</em></span><span class="mono" id="dc-same-term">&mdash;</span></div>
+          </div>
+          <div class="callout" id="dc-callout">
+            The blended rate is what you pay today — each balance times its rate, divided by the total. A lower rate only saves money if the term does not stretch past the payoff you already have.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="trap" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the term trap</p>
+      <h2>A lower rate over more months</h2>
+      <p>The payment is what a loan is sold on, and the payment is the number that falls when the term stretches. Total interest is what rises.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>A $6,000 loan at 12%</th><th>Payment</th><th>Total interest</th><th>Months</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>24 months</td><td>$282</td><td>$779</td><td>24</td></tr><tr><td>36 months</td><td>$199</td><td>$1,171</td><td>36</td></tr><tr><td>48 months</td><td>$158</td><td>$1,583</td><td>48</td></tr><tr><td>60 months</td><td>$133</td><td>$2,005</td><td>60</td></tr><tr><td>72 months</td><td>$117</td><td>$2,451</td><td>72</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Standard amortisation on $6,000 at 12% APR, before any fee. The payment falls by more than half from 24 to 72 months; the interest triples. A 3% origination fee would add $180 to every row.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the arithmetic</p>
+      <h2>The blended rate, and why it is the only number to compare</h2>
+      <p>What you pay now is not the highest APR — it is the weighted average of every balance. That is the rate a consolidation loan has to beat.</p>
+    </div>
+    <p>Each balance costs its own rate: $3,000 at 29% is $870 a year, $2,000 at 24% is $480, $1,000 at 19% is $190. Together that is $1,540 on $6,000, or 25.7% — not 29%, because most of the money is not on the most expensive card. Comparing a loan offer with the highest rate on a statement overstates what consolidation saves.</p>
+    <p>The second number is time. At their current payments, the three cards may clear in 40 months or may never clear — the calculator tells you which. A loan's value is that it has a fixed end date, and its cost is the interest and fee over that term. If the loan's term is longer than the payoff the cards already had, the rate cut has fewer months to work with and can lose.</p>
+    <p>And a consolidation loan does not fix the thing that created the balances. Card balances often come back — sometimes on the same cards, now with a loan payment alongside them. The version that works is a loan payment treated as a bill, the cards left at home, and the difference between the old payments and the loan payment sent to the loan as an extra.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">alternatives</p>
+      <h2>Three options besides a consolidation loan</h2>
+      <p>The loan is one of four ways to deal with several expensive balances. The others cost less and require less.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Pay the highest APR first</h3>
+        <p>Minimums on everything, plus every spare dollar on the 29% card. It minimises interest without a credit check, an application or a fee — the <a href="/credit-card-interest-calculator/">credit card calculator</a> shows what each payment does to the timeline.</p>
+      </div>
+      <div class="guide">
+        <h3>A 0% balance transfer</h3>
+        <p>Typically a 3–5% fee, a promotional period of 12–21 months, and a rate that jumps at the end. It is the cheapest option if the whole balance can be cleared inside the window, and expensive if it cannot.</p>
+      </div>
+      <div class="guide">
+        <h3>A nonprofit credit-counselling plan</h3>
+        <p>A debt-management plan through a nonprofit agency can negotiate lower rates with issuers and consolidate into one payment, usually for a modest monthly fee. It is worth a comparison against the loan offer — and worth checking that the agency is genuinely nonprofit.</p>
+      </div>
+      <div class="guide">
+        <h3>Doing nothing, explicitly</h3>
+        <p>Sometimes the cheapest option is to stop using the cards, pay the minimums and wait — particularly when the balance is small relative to the fee and the term. The number that matters is the interest per month, and it is in the calculator.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional</p>
+      <h2>The loan is a tool; the spending is the cause</h2>
+      <p>Nothing here is needed for the comparison. These are the things that keep the balances from coming back.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges and fees that rebuild a cleared balance, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the December version</span>
+        <h3>5 Traps Before Dec 31 — $6.99</h3>
+        <p>The end-of-year charges and renewals that land on a January statement, and how to defuse them in the last two weeks of the year.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/dec31-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">write the payoff down</span>
+        <h3>Budget planner notebook</h3>
+        <p>A single page with the loan payment, the end date and the card balances at zero is the difference between a plan and an application.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>The fee is charged up front</h3>
+        <p>An origination fee is usually deducted from what you receive, so a $6,000 loan with a 3% fee pays off $5,820 of card balances. The calculator adds the fee to the principal instead — the same money, shown as interest over the term rather than taken out at the start.</p>
+      </div><div class="guide">
+        <h3>New spending is not modelled</h3>
+        <p>The comparison assumes no new card balances. Consolidating and then using the cleared cards again is the most common way the exercise fails, and it is not arithmetic — it is a decision about the cards themselves.</p>
+      </div><div class="guide">
+        <h3>Your payoff differs</h3>
+        <p>Card minimums are set by the issuer and change as the balance falls. The calculator holds the payment you entered constant, which is more optimistic than a percentage minimum — the real card payoff is usually longer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Does debt consolidation save money?</summary>
+        <p>Only if the loan's rate and term together cost less than the payoff you already have. A 12% loan over 36 months usually saves against cards at 25%; the same loan over 60 months can cost more. Run both numbers, not just the rate.</p>
+      </details><details>
+        <summary>What is a blended APR?</summary>
+        <p>The weighted average of every balance's rate: each balance times its APR, added together, divided by the total. Three cards at 29%, 24% and 19% with balances of $3,000, $2,000 and $1,000 blend to 25.7%.</p>
+      </details><details>
+        <summary>Is a consolidation loan bad for my credit?</summary>
+        <p>A new loan is a hard inquiry and a new account, which can lower a score a little in the short term. Paying several accounts down and making a single on-time payment every month usually helps over a year or two.</p>
+      </details><details>
+        <summary>Should I use a 0% balance transfer instead?</summary>
+        <p>If the balance can be cleared inside the promotional window, it is usually cheaper than a loan — the fee is one-off and the interest is zero. If it cannot, the rate at the end of the promotion is the rate that matters, and it is often higher than the loan.</p>
+      </details><details>
+        <summary>Can I consolidate without a loan?</summary>
+        <p>Yes. A debt-management plan through a nonprofit credit-counselling agency can negotiate lower rates with issuers, and paying the highest APR first with every spare dollar achieves the same result more slowly without a credit check.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is amortisation arithmetic on the numbers you enter. Lenders decide the rate and term you are actually offered, and the fee and the credit implications are outside the calculator.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>One payment is not the same as one problem</h2>
+        <p>The rate is arithmetic; the balances are behaviour. The calculators that pair with it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/credit-card-interest-calculator/">The credit card calculator</a> &mdash; what each balance costs a month, card by card</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; the buffer that stops the next balance</li><li><a href="/annual-fee-worth-it/">The annual fee calculator</a> &mdash; whether the cards involved earn their fees</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">5 Traps That Cost You $3,400 by December 31 — the personal finance playbook.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/dec31-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var cards = [
+      { b: num('b1'), r: num('r1') / 100 / 12, p: num('p1') },
+      { b: num('b2'), r: num('r2') / 100 / 12, p: num('p2') },
+      { b: num('b3'), r: num('r3') / 100 / 12, p: num('p3') }
+    ];
+    var total = 0, weighted = 0, payNow = 0, monthInt = 0;
+    cards.forEach(function (c) {
+      total += c.b; weighted += c.b * c.r * 12; payNow += c.p; monthInt += c.b * c.r;
+    });
+    var blend = total > 0 ? weighted / total : 0;
+
+    // months each card lasts at its own payment
+    var worst = 0, totInt = 0;
+    cards.forEach(function (c) {
+      var bal = c.b, n = 0, i = 0;
+      if (c.p > c.b * c.r) {
+        while (bal > 0.01 && n < 1200) { var ch = bal * c.r; i += ch; bal = bal + ch - c.p; n++; }
+      } else if (c.b > 0) { n = 1200; i = 0; }
+      totInt += i;
+      if (n > worst) worst = n;
+    });
+
+    var lr = num('loan-rate') / 100 / 12;
+    var term = Math.round(num('loan-term')) || 60;
+    var fee = total * num('fee') / 100;
+    var principal = total + fee;
+    var pay = lr > 0 ? lr * principal / (1 - Math.pow(1 + lr, -term)) : principal / term;
+    var loanInt = pay * term - principal + fee;
+
+    var samePay = lr > 0 ? lr * total / (1 - Math.pow(1 + lr, -Math.max(6, worst))) : total / Math.max(6, worst);
+    var sameInt = samePay * Math.max(6, worst) - total;
+
+    $('dc-blend').textContent = pct(blend * 100);
+    $('dc-total').textContent = whole(total);
+    $('dc-now-pay').textContent = money(payNow) + '/mo';
+    $('dc-now-int').textContent = money(monthInt);
+    $('dc-now-months').textContent = worst >= 1200 ? 'never at these payments' : worst + ' months';
+    $('dc-now-total-int').textContent = worst >= 1200 ? '&mdash;' : whole(totInt);
+    $('dc-loan-pay').textContent = money(pay) + '/mo';
+    $('dc-loan-int').textContent = whole(loanInt);
+    $('dc-same-term').textContent = worst >= 1200 ? '&mdash;' : money(samePay) + '/mo, ' + whole(sameInt) + ' interest';
+    $('dc-save').textContent = worst >= 1200 ? 'clears the balance' : money(totInt - loanInt);
+
+    var c = $('dc-callout');
+    if (total <= 0) {
+      c.innerHTML = 'Put your card balances and payments in on the left, then the loan offer. Without both sides there is nothing to compare.';
+      return;
+    }
+    if (worst >= 1200) {
+      c.innerHTML = 'At these payments the cards <b>never clear</b>: at least one payment does not cover its own interest. That is the case where a fixed-term loan helps most — not because the rate is lower, but because the balance has an end date.';
+      return;
+    }
+    var saved = totInt - loanInt;
+    if (saved > 0) {
+      c.innerHTML = '<b>The loan saves about ' + whole(saved) + '.</b> Cards: ' + worst + ' months and ' + whole(totInt) +
+        ' of interest at your current payments. Loan: ' + term + ' months, ' + whole(loanInt) + ' including the fee. The saving comes from the rate cut outrunning the term.';
+    } else {
+      c.innerHTML = '<b>The loan costs ' + whole(-saved) + ' more.</b> At ' + pct(blend * 100) + ' the cards are cheaper to carry over ' + worst +
+        ' months than a ' + term + '-month loan at ' + pct(num('loan-rate')) + ' with a ' + pct(num('fee')) +
+        ' fee. Shorten the term — at ' + worst + ' months the loan payment would be ' + money(samePay) + ' — or keep paying the cards.';
+    }
+  }
+
+  ['b1', 'r1', 'p1', 'b2', 'r2', 'p2', 'b3', 'r3', 'p3', 'loan-rate', 'loan-term', 'fee'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

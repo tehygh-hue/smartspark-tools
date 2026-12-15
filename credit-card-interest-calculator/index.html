@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Interest Calculator: What a Balance Really Costs (2026)</title>
+<meta name="description" content="A $5,000 balance at 24% APR is about $100 of interest a month. Free calculator: interest per month, months to payoff at your payment, total interest, and the payment that clears it in 12, 24 or 36 months.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/credit-card-interest-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="A $5,000 balance at 24% APR costs $100 a month in interest">
+<meta property="og:description" content="Put your balance, APR and payment in: get the interest you pay this month, how long the balance lasts, what it costs in total, and the payment that ends it in a year.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/credit-card-interest-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A $5,000 balance at 24% APR costs $100 a month in interest">
+<meta name="twitter:description" content="Put your balance, APR and payment in: get the interest you pay this month, how long the balance lasts, what it costs in total, and the payment that ends it in a year.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Credit Card Interest and Payoff Calculator",
+  "url": "https://smartspark-tools.dynv6.net/credit-card-interest-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Computes monthly interest from a balance and APR, the months and total interest to payoff at a given payment, and the payment required to clear the balance in 12, 24 or 36 months using standard amortisation."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Credit card interest",
+      "item": "https://smartspark-tools.dynv6.net/credit-card-interest-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is credit card interest calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "APR ÷ 365 gives a daily rate. The issuer multiplies it by the balance on each day of the cycle (the average daily balance) and adds the days up. At 24% APR on a $5,000 balance that is roughly $100 for a 30-day month — the same number the calculator shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 24% APR normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is within the range that many general-purpose cards charge on purchases, and retail cards are often higher. The rate that matters is the one printed on your statement — use that, not an average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does paying before the due date avoid interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the previous statement balance was paid in full, in which case the grace period applies to new purchases. Once a balance is carried month to month, interest accrues from the transaction date and paying early reduces the average daily balance rather than eliminating the charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a 0% balance transfer worth the fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare the fee with the interest it replaces. A 3% fee on $5,000 is $150; at 24% APR you pay about $100 a month in interest, so the fee is covered in about six weeks. It only helps if the balance is cleared before the promotional rate ends, and the transfer usually cannot move a balance between cards from the same issuer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I close the card after paying it off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Closing a card reduces available credit and can raise your utilisation ratio, which is a large part of a credit score. Keeping it open with a small recurring charge paid in full each month is usually cheaper than closing it — but a card you cannot leave alone is a different calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is amortisation arithmetic on the numbers you type, using the standard monthly-rate convention. Your issuer computes interest on the average daily balance and applies its own rules for minimums, fees and promotional balances."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Credit card interest</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">december 2026 · carried balances</p>
+      <h1>A <em>$5,000 balance at 24% APR</em> costs $100 a month in interest — and a 2% minimum payment is $100.</h1>
+      <p class="hero-lead">That is the trap in one line. The minimum payment on a carried balance is calculated as a small percentage of what you owe, so as the balance falls, the payment falls with it — and the part that is interest takes years to shrink. Type your own balance, rate and payment: the calculator shows the interest this month, the payoff date, and the payment that ends it on a schedule you choose.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my balance
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#minimum">Why minimums last</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>24% APR</span><b class="mono">2% a month</b></div><div><span>$5,000 balance</span><b class="mono">$100/mo interest</b></div><div><span>2% minimum</span><b class="mono">$100 — all interest</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Credit card interest">
+      <p class="eyebrow" style="margin-bottom:.7rem">a $5,000 balance · 24% APR · $150 a month</p>
+      <div class="row"><span>Interest this month</span><b>$100</b></div><div class="row"><span>Principal from the first payment</span><b>$50</b></div><div class="row"><span>Payoff at $150 a month</span><b>4 years 8 months</b></div><div class="row"><span>Total interest at $150</span><b>$3,322</b></div><div class="row"><span>Payment to clear it in 36 months</span><b>$196</b></div>
+      <div class="big"><span>Interest paid before it is gone</span><strong class="mono">$3,322</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Two thirds of the original balance again, paid to the bank rather than to the balance. The same $5,000 cleared in 36 months costs $2,062 in interest — the difference is the payment, not the rate.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Your balance, your rate, your payment</h2>
+      <p>Interest is charged on the balance you carry, not on the amount you spend. The issuer multiplies the average daily balance by the daily rate (APR ÷ 365) and adds it up over the cycle — which is why the rate and the balance are the only two inputs that decide the monthly charge.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Interest and payoff</h3>
+          <p>Enter the balance from the statement, the APR on the same statement (the purchase APR, not the introductory one), and the amount you actually send each month. New spending is not modelled: adding charges while carrying a balance is what keeps it alive.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="balance">Balance carried<small>statement balance</small></label>
+            <div class="input"><span class="pre">$</span><input id="balance" type="number" value="5000" min="0" max="200000" step="100" aria-label="statement balance"></div>
+          </div>
+          <div class="field">
+            <label for="apr">Purchase APR<small>the rate on the statement</small></label>
+            <div class="input"><span class="pre">%</span><input id="apr" type="number" value="24" min="0" max="60" step="0.01" aria-label="the rate on the statement"></div>
+          </div>
+          <div class="field">
+            <label for="payment">Monthly payment<small>what you actually send</small></label>
+            <div class="input"><span class="pre">$</span><input id="payment" type="number" value="150" min="0" max="20000" step="10" aria-label="what you actually send"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Months to payoff</span>
+            <span class="val mono" id="cc-months">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Interest this month<em>balance × APR ÷ 12</em></span><span class="mono" id="cc-interest">&mdash;</span></div>
+            <div><span>Of your payment, to principal<em>the rest is interest</em></span><span class="mono" id="cc-principal">&mdash;</span></div>
+            <div><span>Total interest to payoff<em>at this payment</em></span><span class="mono" id="cc-total-int">&mdash;</span></div>
+            <div><span>Total paid<em>payments + interest</em></span><span class="mono" id="cc-total-paid">&mdash;</span></div>
+            <div><span>Debt-free around<em>if payments start next month</em></span><span class="mono" id="cc-date">&mdash;</span></div>
+            <div><span>Payment to clear in 12 months</span><span class="mono" id="cc-p12">&mdash;</span></div>
+            <div><span>Payment to clear in 24 months</span><span class="mono" id="cc-p24">&mdash;</span></div>
+            <div><span>Payment to clear in 36 months</span><span class="mono" id="cc-p36">&mdash;</span></div>
+            <div><span>A 2% minimum payment today<em>typical minimum structure</em></span><span class="mono" id="cc-minnow">&mdash;</span></div>
+          </div>
+          <div class="callout" id="cc-callout">
+            A $5,000 balance at 24% APR costs about <b>$100 in interest a month</b>. A 2% minimum payment is $100 — the balance does not move.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the mechanism</p>
+      <h2>Three numbers decide the whole thing</h2>
+      <p>Not the brand of the card, not the rewards rate, not the credit limit. The balance, the APR, and how much you send past the interest.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>The daily rate</h3>
+        <p>APR ÷ 365 gives the daily periodic rate. At 24% that is 0.0658% a day, applied to the average daily balance and summed across the cycle. A 30-day month at 24% works out to roughly 1.97% of the balance — the “2% a month” everyone quotes.</p>
+      </div>
+      <div class="guide">
+        <h3>The average daily balance</h3>
+        <p>Charges made mid-cycle raise the average for the days they are on the book, and a payment lowers it from the day it posts. That is why a payment sent on day 2 of the cycle costs less than the same payment on day 25 — same amount, different average.</p>
+      </div>
+      <div class="guide">
+        <h3>The grace period</h3>
+        <p>If the previous statement balance was paid in full, new purchases usually carry no interest until the due date. The moment a balance is carried, that grace period is generally gone for new purchases too — so the way out is to stop adding charges, not to pay a little more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="minimum" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the minimum payment</p>
+      <h2>Why a minimum payment can last for decades</h2>
+      <p>Issuers commonly set the minimum at 1–3% of the balance with a floor of $25–$35. A percentage minimum shrinks as the balance shrinks, which is exactly backwards for getting out.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Monthly payment on $5,000 at 24%</th><th>Months to clear</th><th>Total interest</th><th>Total paid</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2% of the balance (falls each month)</td><td>never</td><td>grows</td><td>grows</td></tr><tr><td>$150 fixed</td><td>56 months</td><td>$3,322</td><td>$8,322</td></tr><tr><td>$196 fixed</td><td>36 months</td><td>$2,062</td><td>$7,062</td></tr><tr><td>$265 fixed</td><td>24 months</td><td>$1,345</td><td>$6,345</td></tr><tr><td>$473 fixed</td><td>12 months</td><td>$674</td><td>$5,674</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Arithmetic on a $5,000 balance at 24% APR with no new charges. The 2% row is the equilibrium case: at a $5,000 balance the minimum is $100 and the interest is $100, so the principal does not fall. Above that balance the same structure makes the balance grow.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">what works</p>
+      <h2>Three moves, in the order they cost least</h2>
+      <p>None of them needs a new card, a loan or a fee — the first one is free and it does most of the work.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>1 · Fix the payment, not the percentage</h3>
+        <p>Pick a number you can send every month until the balance is gone — $150, $250, the amount of one subscription you cancelled — and set it as a scheduled transfer the day after payday. A fixed payment is the only structure that ends on a date.</p>
+      </div>
+      <div class="guide">
+        <h3>2 · Compare the transfer fee to the interest</h3>
+        <p>A 0% balance-transfer offer typically charges 3% up front: $150 on $5,000. At 24% APR you pay about $100 a month in interest, so the fee is recovered in roughly six weeks — provided the whole balance is cleared before the promotional period ends and the rate jumps back.</p>
+      </div>
+      <div class="guide">
+        <h3>3 · Direct every extra dollar at the highest APR</h3>
+        <p>If you carry more than one balance, the minimum on all of them plus everything spare on the most expensive one minimises total interest. Paying the same extra amount on the smallest balance instead clears an account sooner and feels better — it just costs more in interest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required for the math</p>
+      <h2>If the balance is the problem, the tools are cheap</h2>
+      <p>A planner that shows the payment, a place to put the cash you are not spending, and the playbook of the fees that usually sit beside a carried balance.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges, fees and quiet price increases that keep a balance alive, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">write the payment down</span>
+        <h3>Budget planner notebook</h3>
+        <p>A paper monthly budget with a debt column is still the fastest way to see whether the payment you promised is the payment you sent.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">spend cash, not credit</span>
+        <h3>Cash envelope wallet</h3>
+        <p>The cheapest way to stop new charges while a balance is being paid: the categories you overspend in get cash, and the card stays home.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=cash+envelope+budget+wallet&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>New charges</h3>
+        <p>The calculator assumes no new spending. A single recurring charge put back on the card each month is enough to add years — it is charged at the purchase APR from the day it posts, not after a grace period.</p>
+      </div><div class="guide">
+        <h3>Promotional rates</h3>
+        <p>A 0% period on purchases or a transfer does not mean 0% on everything. Balances are usually paid in a fixed order, and a promotional rate that ends mid-payoff jumps to the standard APR on whatever is left.</p>
+      </div><div class="guide">
+        <h3>The rate can move</h3>
+        <p>A variable APR follows an index, so a rate change moves the payment requirement and the payoff date. A fixed payment recalculates against the new rate in the calculator — which is why the payment, not the minimum, is the number to hold steady.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How is credit card interest calculated?</summary>
+        <p>APR ÷ 365 gives a daily rate. The issuer multiplies it by the balance on each day of the cycle (the average daily balance) and adds the days up. At 24% APR on a $5,000 balance that is roughly $100 for a 30-day month — the same number the calculator shows.</p>
+      </details><details>
+        <summary>Is 24% APR normal?</summary>
+        <p>It is within the range that many general-purpose cards charge on purchases, and retail cards are often higher. The rate that matters is the one printed on your statement — use that, not an average.</p>
+      </details><details>
+        <summary>Does paying before the due date avoid interest?</summary>
+        <p>Only if the previous statement balance was paid in full, in which case the grace period applies to new purchases. Once a balance is carried month to month, interest accrues from the transaction date and paying early reduces the average daily balance rather than eliminating the charge.</p>
+      </details><details>
+        <summary>Is a 0% balance transfer worth the fee?</summary>
+        <p>Compare the fee with the interest it replaces. A 3% fee on $5,000 is $150; at 24% APR you pay about $100 a month in interest, so the fee is covered in about six weeks. It only helps if the balance is cleared before the promotional rate ends, and the transfer usually cannot move a balance between cards from the same issuer.</p>
+      </details><details>
+        <summary>Should I close the card after paying it off?</summary>
+        <p>Closing a card reduces available credit and can raise your utilisation ratio, which is a large part of a credit score. Keeping it open with a small recurring charge paid in full each month is usually cheaper than closing it — but a card you cannot leave alone is a different calculation.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is amortisation arithmetic on the numbers you type, using the standard monthly-rate convention. Your issuer computes interest on the average daily balance and applies its own rules for minimums, fees and promotional balances.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The balance is one line; the rest of the budget is the other</h2>
+        <p>Interest is the most expensive thing on a statement, but it is rarely the only leak. The same arithmetic, applied to the rest:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/annual-fee-worth-it/">The annual fee calculator</a> &mdash; whether the card that carries the balance earns its fee</li><li><a href="/holiday-money-traps/">Holiday money traps</a> &mdash; the December spending that lands on a January statement</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; the buffer that stops the next surprise becoming a balance</li><li><a href="/#leaks">The subscription leak</a> &mdash; recurring charges that renew quietly on the same card</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges, fees and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var B = num('balance'), apr = num('apr') / 100, pay = num('payment');
+    var r = apr / 12;
+    var interest = B * r;
+    $('cc-interest').textContent = money(interest);
+    $('cc-principal').textContent = money(Math.max(0, pay - interest));
+    $('cc-minnow').textContent = money(B * 0.02);
+
+    var months = 0, bal = B, tot = 0;
+    if (pay > interest + 0.005) {
+      while (bal > 0.01 && months < 1200) {
+        var i = bal * r;
+        tot += i;
+        bal = bal + i - pay;
+        months++;
+      }
+      if (bal < 0) bal = 0;
+    }
+
+    function payFor(n) {
+      if (r <= 0) return B / n;
+      return r * B / (1 - Math.pow(1 + r, -n));
+    }
+    $('cc-p12').textContent = money(payFor(12));
+    $('cc-p24').textContent = money(payFor(24));
+    $('cc-p36').textContent = money(payFor(36));
+
+    var c = $('cc-callout');
+    if (B <= 0) {
+      $('cc-months').textContent = '0';
+      $('cc-total-int').textContent = money(0);
+      $('cc-total-paid').textContent = money(0);
+      $('cc-date').textContent = 'no balance';
+      c.innerHTML = 'Put the balance from your statement in on the left. Everything here is arithmetic on that number and the rate beside it.';
+      return;
+    }
+    if (pay <= interest + 0.005) {
+      $('cc-months').textContent = 'never';
+      $('cc-total-int').textContent = '&mdash;';
+      $('cc-total-paid').textContent = '&mdash;';
+      $('cc-date').textContent = 'not at this payment';
+      c.innerHTML = 'At <b>' + money(pay) + ' a month</b> the payment no longer covers the interest of ' + money(interest) +
+        '. The balance grows every month, and the minimum payment rises with it. Anything above ' + money(interest) +
+        ' starts to reduce the principal.';
+      return;
+    }
+    var d = new Date();
+    d.setMonth(d.getMonth() + Math.min(months, 1200));
+    $('cc-months').textContent = months >= 1200 ? '1200+' : months;
+    $('cc-total-int').textContent = money(tot);
+    $('cc-total-paid').textContent = money(B + tot);
+    $('cc-date').textContent = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+
+    var y = Math.floor(months / 12), m = months % 12;
+    var span = y ? y + (y === 1 ? ' year ' : ' years ') + (m ? m + ' months' : '').trim() : months + ' months';
+    if (months >= 600) {
+      c.innerHTML = '<b>' + money(interest) + ' of interest a month</b> and a payment of ' + money(pay) +
+        ': the balance takes more than 50 years to clear, and ' + money(tot) + ' of interest with it. Raising the payment to ' +
+        money(payFor(60)) + ' clears it in five years.';
+    } else {
+      c.innerHTML = '<b>' + span.trim() + ' at ' + money(pay) + ' a month.</b> You pay ' + money(tot) +
+        ' of interest on a ' + whole(B) + ' balance. Sending ' + money(payFor(36)) +
+        ' instead ends it in three years and saves ' + money(Math.max(0, tot - (payFor(36) * 36 - B))) + '.';
+    }
+  }
+
+  ['balance', 'apr', 'payment'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

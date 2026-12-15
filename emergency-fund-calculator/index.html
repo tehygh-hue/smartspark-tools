@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Fund Calculator: How Much You Need and How Long to Save It</title>
+<meta name="description" content="Free emergency fund calculator: add up essential monthly costs, choose 3, 6 or 12 months of cover, and see the gap, the monthly transfer and the month you get to the target.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/emergency-fund-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="Six months of essentials is the number — here is yours">
+<meta property="og:description" content="A household that spends $4,000 a month on essentials needs $24,000 for six months of cover. Put your own costs in and get the gap and the monthly transfer.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/emergency-fund-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Six months of essentials is the number — here is yours">
+<meta name="twitter:description" content="A household that spends $4,000 a month on essentials needs $24,000 for six months of cover. Put your own costs in and get the gap and the monthly transfer.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Emergency Fund Calculator",
+  "url": "https://smartspark-tools.dynv6.net/emergency-fund-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Sums essential monthly expenses, multiplies by a chosen number of months of cover, and computes the shortfall, the monthly contribution and the month the target is reached."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Emergency fund",
+      "item": "https://smartspark-tools.dynv6.net/emergency-fund-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should an emergency fund be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three to six months of essential expenses is the common planning range: three if income is stable and shared, six if you are the main earner, and more if the work is contract-based or the household has dependants. The number is months × your must-pay bills, not months × your spending."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I save or pay off debt first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A small starter fund first — often $1,000 or one month of essentials — then the highest-interest debt, then the rest of the fund. Without the starter, the next surprise goes on a card and undoes the payoff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I keep an emergency fund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An insured savings account you can reach in a day or two, separate from the account you spend from. Not a brokerage account: money that might be worth less on the day you need it is not a fund, it is a second investment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need to be 6 months if I have a stable job?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Six months is a hedge against how long a job search takes and how many people depend on the income. A two-earner household with steady salaries and no dependants can reasonably hold three."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the first milestone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$1,000, or one month of essentials if that is smaller. It covers the most common emergencies — a repair, a medical bill, a tyre and a brake job — and it stops the pattern of borrowing for them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is arithmetic on the bills you enter, with the usual planning ranges as defaults. Your job security, household and insurance decide the right number, and none of those are in the calculator."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Emergency fund</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">the boring number that decides everything else</p>
+      <h1>Six months of a <em>$4,000-a-month</em> household is $24,000 — the target is the boring part; the monthly transfer is the plan.</h1>
+      <p class="hero-lead">An emergency fund is not an investment and not a savings goal with a purchase at the end. It is the money that decides whether a lost job, a dead water heater or a car repair becomes a credit card balance. Start from what you must pay, not what you spend: the difference between those two numbers is the difference between a $12,000 target and a $24,000 one.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Size my fund
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#where">Where to keep it</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>$4,000 essentials</span><b class="mono">$24,000 for 6 months</b></div><div><span>$400/month</span><b class="mono">5 years to $24,000</b></div><div><span>$1,000 starter</span><b class="mono">the first goal</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Emergency fund">
+      <p class="eyebrow" style="margin-bottom:.7rem">a household · $4,000 of essentials</p>
+      <div class="row"><span>3 months of cover</span><b>$12,000</b></div><div class="row"><span>6 months of cover</span><b>$24,000</b></div><div class="row"><span>At $400 a month</span><b>5 years</b></div><div class="row"><span>At $1,000 a month</span><b>2 years</b></div><div class="row"><span>What a $3,000 emergency costs on a card</span><b>about $300 in interest</b></div>
+      <div class="big"><span>The monthly transfer that finishes in 2 years</span><strong class="mono">$1,000</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">The first $1,000 is the one that changes behaviour, because it is the size of most real emergencies. After that the fund is a hedge against losing income, and the target depends on how long it would take to find the next job.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>What yours is, and how long it takes</h2>
+      <p>Use the bills that arrive whether or not you have a job: housing, food, utilities, transport, insurance, minimum debt payments. Leave out streaming, holidays and the money you would cut in the first week of a crisis.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Emergency fund target</h3>
+          <p>The months of cover is the number worth arguing about. Three months if your income is stable and there are two earners; six if you are the only earner or the work is contract-based; twelve for a single income with dependants or a specialised trade.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="rent">Housing<small>rent or mortgage</small></label>
+            <div class="input"><span class="pre">$</span><input id="rent" type="number" value="1600" min="0" max="20000" step="50" aria-label="rent or mortgage"></div>
+          </div>
+          <div class="field">
+            <label for="food">Food and household<small>groceries, not restaurants</small></label>
+            <div class="input"><span class="pre">$</span><input id="food" type="number" value="700" min="0" max="10000" step="25" aria-label="groceries, not restaurants"></div>
+          </div>
+          <div class="field">
+            <label for="utilities">Utilities<small>power, water, internet, phone</small></label>
+            <div class="input"><span class="pre">$</span><input id="utilities" type="number" value="350" min="0" max="5000" step="10" aria-label="power, water, internet, phone"></div>
+          </div>
+          <div class="field">
+            <label for="transport">Transport<small>car, fuel, insurance, transit</small></label>
+            <div class="input"><span class="pre">$</span><input id="transport" type="number" value="450" min="0" max="5000" step="10" aria-label="car, fuel, insurance, transit"></div>
+          </div>
+          <div class="field">
+            <label for="insurance">Insurance and healthcare<small>premiums and out-of-pocket</small></label>
+            <div class="input"><span class="pre">$</span><input id="insurance" type="number" value="300" min="0" max="5000" step="10" aria-label="premiums and out-of-pocket"></div>
+          </div>
+          <div class="field">
+            <label for="debt">Minimum debt payments<small>the smallest amount that keeps them current</small></label>
+            <div class="input"><span class="pre">$</span><input id="debt" type="number" value="300" min="0" max="5000" step="10" aria-label="the smallest amount that keeps them current"></div>
+          </div>
+          <div class="field">
+            <label for="other">Other must-pay costs<small>childcare, tuition, support</small></label>
+            <div class="input"><span class="pre">$</span><input id="other" type="number" value="300" min="0" max="10000" step="25" aria-label="childcare, tuition, support"></div>
+          </div>
+          <div class="field">
+            <label for="months">Months of cover<small>how long a job search would take</small></label>
+            <div class="input"><select id="months" aria-label="Months of cover" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0"><option value="3" selected>3 months — stable income, two earners</option><option value="6">6 months — one main earner</option><option value="9">9 months — variable or contract income</option><option value="12">12 months — specialist work or dependants</option></select></div>
+          </div>
+          <div class="field">
+            <label for="saved">Already saved<small>only cash you can reach inside a week</small></label>
+            <div class="input"><span class="pre">$</span><input id="saved" type="number" value="2000" min="0" max="500000" step="100" aria-label="only cash you can reach inside a week"></div>
+          </div>
+          <div class="field">
+            <label for="monthly">Monthly transfer<small>what you can move every month</small></label>
+            <div class="input"><span class="pre">$</span><input id="monthly" type="number" value="500" min="0" max="20000" step="25" aria-label="what you can move every month"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Target</span>
+            <span class="val mono" id="ef-target">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Essential monthly costs<em>the sum of the fields</em></span><span class="mono" id="ef-essentials">&mdash;</span></div>
+            <div><span>Still to save<em>target minus what you have</em></span><span class="mono" id="ef-gap">&mdash;</span></div>
+            <div><span>Months to fill the gap<em>at this transfer</em></span><span class="mono" id="ef-months">&mdash;</span></div>
+            <div><span>Reached around</span><span class="mono" id="ef-date">&mdash;</span></div>
+            <div><span>Months of cover you have today<em>savings ÷ essentials</em></span><span class="mono" id="ef-cover">&mdash;</span></div>
+            <div><span>Saved per year at this pace</span><span class="mono" id="ef-year">&mdash;</span></div>
+            <div><span>First milestone: $1,000<em>the one that stops the next card balance</em></span><span class="mono" id="ef-first">&mdash;</span></div>
+            <div><span>Once filled, it can earn<em>at 4% APY, per year</em></span><span class="mono" id="ef-perm">&mdash;</span></div>
+          </div>
+          <div class="callout" id="ef-callout">
+            Add the must-pay bills. Six months of a $4,000 household is <b>$24,000</b> — and the gap, not the target, is what you are saving towards.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">what counts</p>
+      <h2>An emergency, and everything that is not one</h2>
+      <p>A fund is only useful if it is not spent on things that were entirely predictable. The line is simple: an emergency is an expense you did not choose, cannot postpone, and cannot cover from the month's income.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>It is an emergency</h3>
+        <p>A job loss, a medical bill, a car repair that stops you getting to work, a broken furnace in January, a flight to a family emergency. The test: did you choose the timing, and could you have known?</p>
+      </div>
+      <div class="guide">
+        <h3>It is a sinking fund</h3>
+        <p>The car needs tyres every few years, the roof will need replacing, Christmas is on 25 December every year. These are predictable, and paying for them monthly in a separate pot is what keeps them out of the emergency fund.</p>
+      </div>
+      <div class="guide">
+        <h3>It is a goal</h3>
+        <p>A holiday, a new laptop, a deposit. Wanting something is allowed; spending the emergency fund on it removes the one thing that makes every other plan survivable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="where" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">where it lives</p>
+      <h2>Three rules for holding the money</h2>
+      <p>The fund has one job: be there, in full, on the day you need it. That rules out most of the places people keep savings.</p>
+    </div>
+    <p><b>Reachable inside a week.</b> A high-yield savings account at an insured bank (FDIC) or credit union (NCUA) transfers to your checking account in a day or two. Insured means the balance is protected up to the deposit-insurance limit if the institution fails — which is the whole point of holding cash.</p>
+    <p><b>Not invested.</b> Money in a brokerage account can be worth 20% less on the day you need it. The expected return of an index fund is irrelevant to a fund whose purpose is to be spent during a bad month; a savings account yielding 3–4% is the right trade for that certainty.</p>
+    <p><b>Separate from the account you spend from.</b> A fund in the same account as the spending money is a fund you will spend. A separate savings account with a small automatic transfer on payday is the entire mechanism — there is no cleverer version.</p>
+    <p><b>The order against debt:</b> a small starter fund (often $1,000, or one month of essentials) before aggressive debt payoff, then the rest of the fund once expensive debt is gone. Without the starter fund, every surprise goes back on a card at 24% and undoes the progress. The <a href="/credit-card-interest-calculator/">credit card page</a> prices what carrying it costs.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the pace</p>
+      <h2>How people actually fill one</h2>
+      <p>The arithmetic is easy; the pace is the part that fails. These are the patterns that survive contact with a real month.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Automate on payday, not on leftovers</h3>
+        <p>A transfer the day after the salary arrives, for an amount you will not miss, beats a bigger transfer at the end of the month that is cancelled when the month runs out. The <a href="/savings-goal-calculator/">savings goal calculator</a> turns any target into that monthly number.</p>
+      </div>
+      <div class="guide">
+        <h3>Bank the windfalls</h3>
+        <p>A bonus, a tax refund, a rebate, a cancelled subscription: these are the fastest months of progress, and the ones most easily absorbed by ordinary spending. Deciding in advance that a windfall goes to the fund is the whole decision.</p>
+      </div>
+      <div class="guide">
+        <h3>Raise it with the income</h3>
+        <p>When a raise lands, the transfer rises with it before the spending does. A fund that was 5% of income at $60,000 is still 5% at $70,000 only if someone changes the transfer.</p>
+      </div>
+      <div class="guide">
+        <h3>Recount the target once a year</h3>
+        <p>Rent rises, a child arrives, a car payment ends. The target is months × essentials, and both move. Recounting in January takes ten minutes and keeps the number honest.</p>
+      </div>
+      <div class="guide">
+        <h3>Spend it without guilt when it is real</h3>
+        <p>A fund that is never used is a fund that gets raided for something else. Using it for the thing it exists for — and then refilling it — is the system working.</p>
+      </div>
+      <div class="guide">
+        <h3>Ignore the average</h3>
+        <p>Household savings figures include people with decades of accumulation and people with none. Your number is months of your essentials, and nothing else is relevant to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">none of these is required</p>
+      <h2>Cheap tools for keeping the money where it is</h2>
+      <p>The mechanism is a separate account and a standing transfer. These just make the rest of the month easier to control, which is what protects the fund.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges and fees that quietly eat the transfer you just set up, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">see the whole month</span>
+        <h3>Budget planner notebook</h3>
+        <p>One page a month with the transfer already written in it. Paper survives the months when every app is one notification too many.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">cash for the variable categories</span>
+        <h3>Cash envelope wallet</h3>
+        <p>Groceries and eating out are the two lines that absorb a savings transfer. Cash in an envelope makes the limit visible before the card comes out.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=cash+envelope+budget+wallet&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Essentials are not expenses</h3>
+        <p>The target uses the bills that survive a job loss: housing, food, utilities, transport, insurance, minimum debt. If the number on the left includes restaurants and subscriptions, the target will be larger than the one you need.</p>
+      </div><div class="guide">
+        <h3>Income replacement matters</h3>
+        <p>A fund covers costs, not income. If unemployment benefits or a partner's income would cover part of the month, the months of cover can be shorter — or the target smaller by the amount that still arrives.</p>
+      </div><div class="guide">
+        <h3>One-off costs are missing</h3>
+        <p>A job loss often comes with a move, a COBRA premium or a deposit. Add the likely one-off to the target if the risk is a specific one you are planning for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much should an emergency fund be?</summary>
+        <p>Three to six months of essential expenses is the common planning range: three if income is stable and shared, six if you are the main earner, and more if the work is contract-based or the household has dependants. The number is months × your must-pay bills, not months × your spending.</p>
+      </details><details>
+        <summary>Should I save or pay off debt first?</summary>
+        <p>A small starter fund first — often $1,000 or one month of essentials — then the highest-interest debt, then the rest of the fund. Without the starter, the next surprise goes on a card and undoes the payoff.</p>
+      </details><details>
+        <summary>Where should I keep an emergency fund?</summary>
+        <p>An insured savings account you can reach in a day or two, separate from the account you spend from. Not a brokerage account: money that might be worth less on the day you need it is not a fund, it is a second investment.</p>
+      </details><details>
+        <summary>Does it need to be 6 months if I have a stable job?</summary>
+        <p>Not necessarily. Six months is a hedge against how long a job search takes and how many people depend on the income. A two-earner household with steady salaries and no dependants can reasonably hold three.</p>
+      </details><details>
+        <summary>What is the first milestone?</summary>
+        <p>$1,000, or one month of essentials if that is smaller. It covers the most common emergencies — a repair, a medical bill, a tyre and a brake job — and it stops the pattern of borrowing for them.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is arithmetic on the bills you enter, with the usual planning ranges as defaults. Your job security, household and insurance decide the right number, and none of those are in the calculator.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The fund decides whether the next shock is a bill or a balance</h2>
+        <p>Everything else in a budget is easier with three months of essentials behind it. The calculators that pair with it:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/credit-card-interest-calculator/">The credit card calculator</a> &mdash; what a surprise costs when there is no fund</li><li><a href="/savings-goal-calculator/">The savings goal calculator</a> &mdash; turning the target into a monthly transfer</li><li><a href="/debt-consolidation-calculator/">The debt consolidation calculator</a> &mdash; when the emergency has already happened</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges and fees that eat the transfer you just set up.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var ess = num('rent') + num('food') + num('utilities') + num('transport') + num('insurance') + num('debt') + num('other');
+    var months = num('months') || 6;
+    var target = ess * months;
+    var saved = num('saved');
+    var gap = Math.max(0, target - saved);
+    var monthly = num('monthly');
+
+    $('ef-target').textContent = whole(target);
+    $('ef-essentials').textContent = whole(ess) + '/mo';
+    $('ef-gap').textContent = whole(gap);
+    $('ef-cover').textContent = ess > 0 ? (Math.round(saved / ess * 10) / 10).toFixed(1) + ' months' : '&mdash;';
+    $('ef-year').textContent = whole(monthly * 12);
+    $('ef-first').textContent = saved >= 1000 ? 'already there' : whole(1000 - saved) + ' to go';
+    $('ef-perm').textContent = whole(saved * 0.04);
+
+    var c = $('ef-callout');
+    if (ess <= 0) {
+      $('ef-months').textContent = '&mdash;';
+      $('ef-date').textContent = '&mdash;';
+      c.innerHTML = 'Fill in the must-pay bills on the left. The target is those costs times the months of cover, so the first number decides everything.';
+      return;
+    }
+    if (gap <= 0) {
+      $('ef-months').textContent = 'done';
+      $('ef-date').textContent = 'already covered';
+      c.innerHTML = 'You already hold <b>' + whole(saved) + '</b>, which is ' + (Math.round(saved / ess * 10) / 10).toFixed(1) +
+        ' months of essentials — the target is ' + whole(target) + '. From here the question is where it is held, not how much more to add.';
+      return;
+    }
+    if (monthly <= 0) {
+      $('ef-months').textContent = 'no pace set';
+      $('ef-date').textContent = '&mdash;';
+      c.innerHTML = 'The gap is <b>' + whole(gap) + '</b>. Put a monthly transfer in on the left — even $50 a month sets a date, and a date is what makes it a plan rather than an intention.';
+      return;
+    }
+    var n = Math.ceil(gap / monthly);
+    var d = new Date();
+    d.setMonth(d.getMonth() + n);
+    $('ef-months').textContent = n + ' months';
+    $('ef-date').textContent = d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    var years = Math.round(n / 12 * 10) / 10;
+    c.innerHTML = '<b>' + whole(target) + '</b> is the target and <b>' + whole(gap) + '</b> is the gap. At ' + whole(monthly) +
+      ' a month you get there in ' + n + ' months (' + years + ' years)' +
+      (n > 36 ? ' — long enough that the first move is usually to raise the transfer rather than to lower the target.' : '.') +
+      ' The first $1,000 matters more than the last $10,000: it is the size of most real emergencies.';
+  }
+
+  ['rent', 'food', 'utilities', 'transport', 'insurance', 'debt', 'other', 'months', 'saved', 'monthly'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Cost Calculator: What an Appliance Costs to Run (2026)</title>
+<meta name="description" content="Free appliance electricity cost calculator: watts, hours and your price per kWh into cost per hour, day, month and year. Plus what the big appliances actually draw and which ones make up the bill.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/electricity-cost-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="What your appliances cost to run, in kWh and dollars">
+<meta property="og:description" content="A 1,500-watt heater at 17¢/kWh is 25¢ an hour; a fridge is about $7 a month. Put the watts on your label in and get the monthly number.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/electricity-cost-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What your appliances cost to run, in kWh and dollars">
+<meta name="twitter:description" content="A 1,500-watt heater at 17¢/kWh is 25¢ an hour; a fridge is about $7 a month. Put the watts on your label in and get the monthly number.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Appliance Electricity Cost Calculator",
+  "url": "https://smartspark-tools.dynv6.net/electricity-cost-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Converts an appliance wattage and running hours into kilowatt-hours and dollars per hour, day, month and year at a given electricity rate."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Electricity cost",
+      "item": "https://smartspark-tools.dynv6.net/electricity-cost-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate the cost of running an appliance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Watts ÷ 1,000 × hours × your price per kWh. A 1,500-watt heater run for one hour is 1.5 kWh; at 17¢ that is 25.5¢. Multiply by the hours a day and the days a month for the bill line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the average US electricity rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Residential rates have been running in the high teens of cents per kWh nationally, with the Northeast and California well above that and the Northwest and South below. The number that applies to you is on your own bill: total charge ÷ kWh used."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my bill higher than this calculator says?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually three reasons: the all-in rate is higher than the supply rate, the appliance runs more hours than estimated, or the bill includes fixed charges, taxes and other fees that no appliance causes. Compare the kWh on the bill with the kWh the calculator gives, not the dollars."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do space heaters or the furnace cost more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A resistance heater converts one unit of electricity to one unit of heat, while a heat pump moves two to three. Per unit of heat, the heat pump is cheaper in most climates — the heater saves money only by heating a smaller area for fewer hours. The space heater page prices that trade directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does unplugging appliances save money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A few dollars a month at most for a whole house of standby devices. It is not nothing, but a water heater set 10°F lower or a dryer run on low heat changes the bill more in a week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a smart plug or energy monitor worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you are deciding whether to replace an appliance, yes — one measurement of real kWh removes the guessing. If you only want the number for curiosity, this calculator is free and close enough."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  .moves { display: grid; gap: 1rem; }
+  .move { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); }
+  .move-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .move-chip { font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-wash); border-radius: 999px; padding: .18rem .55rem; }
+  .move dl { display: grid; grid-template-columns: 104px 1fr; gap: .4rem .8rem; margin: 0; font-size: .89rem; }
+  .move dt { color: var(--muted); font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; padding-top: .12rem; }
+  .move dd { margin: 0; color: var(--ink-soft); }
+  .move dd b { color: var(--ink); }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#leaks">Leaks</a>
+      <a href="/#directory">All tools</a>
+      <a href="/holiday-money-traps/">Holiday traps</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/space-heater-cost/">Heater cost</a>
+      <a href="/gym-cost-calc/">Gym cost</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Electricity cost</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">winter 2026–27 · the power bill</p>
+      <h1>A fridge costs about <em>$7 a month</em>; a 1,500-watt heater costs 25¢ an hour.</h1>
+      <p class="hero-lead">The bill is not one charge, it is every appliance multiplied by the hours it runs and the rate you pay. The label on the appliance gives the watts; the bill gives the rate; the hours are the only number nobody writes down. Put them together here and the monthly figure stops being a surprise.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Cost my appliance
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#table">The ten that matter</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 15 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>1,500 W heater</span><b class="mono">25.5¢/hour at 17¢</b></div><div><span>Fridge, all month</span><b class="mono">~$7.45</b></div><div><span>One dryer load</span><b class="mono">~60¢</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Electricity cost">
+      <p class="eyebrow" style="margin-bottom:.7rem">the same 1,000 watts for one hour</p>
+      <div class="row"><span>Energy used</span><b>1 kWh</b></div><div class="row"><span>At 12¢/kWh</span><b>$0.12</b></div><div class="row"><span>At 17¢/kWh</span><b>$0.17</b></div><div class="row"><span>At 25¢/kWh</span><b>$0.25</b></div><div class="row"><span>At 34¢/kWh (Hawaii range)</span><b>$0.34</b></div>
+      <div class="big"><span>What a rate difference costs a month</span><strong class="mono">$78</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">Run 1,000 watts for eight hours a day for 30 days and you use 240 kWh. At 12¢ that is $28.80; at 34¢ it is $81.60 — the same appliance, the same hours, three times the bill. On this bill the rate is not a detail.</p>
+    </aside>
+  </div>
+</section>
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Watts × hours × your rate</h2>
+      <p>Appliances that heat are the expensive ones because heat is what electricity is worst at: a dryer, an oven, a water heater and a space heater each draw more than every light in the house together.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Appliance running cost</h3>
+          <p>Pick a typical appliance to fill the wattage in, then replace it with the number on your own label — the label is on the back, inside the door, or on the cord tag. Hours are the hours the appliance is actually running, not the hours it is plugged in.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="preset">Appliance<small>picks a typical wattage</small></label>
+            <div class="input"><select id="preset" aria-label="Appliance" style="border:0;background:transparent;font:inherit;width:100%;color:var(--ink);outline:0"><option value="1500" selected>Space heater, high (1,500 W)</option><option value="60">Refrigerator, average draw (60 W)</option><option value="100">TV, 55-inch (100 W)</option><option value="9">LED bulb, 60 W equivalent (9 W)</option><option value="2400">Electric oven (2,400 W)</option><option value="5000">Clothes dryer (5,000 W)</option><option value="1200">Dishwasher (1,200 W)</option><option value="4000">Electric water heater (4,000 W)</option><option value="3500">Central air conditioner (3,500 W)</option><option value="50">Laptop (50 W)</option><option value="1200">Microwave (1,200 W)</option><option value="150">Washing machine (150 W while running)</option></select></div>
+          </div>
+          <div class="field">
+            <label for="watts">Watts on the label<small>the number by the model name</small></label>
+            <div class="input"><span class="pre">W</span><input id="watts" type="number" value="1500" min="1" max="20000" step="10" aria-label="the number by the model name"></div>
+          </div>
+          <div class="field">
+            <label for="hours">Hours running per day<small>the element or motor on, not plugged in</small></label>
+            <div class="input"><span class="pre">h</span><input id="hours" type="number" value="4" min="0" max="24" step="0.25" aria-label="the element or motor on, not plugged in"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Your price per kWh<small>total bill ÷ kWh used</small></label>
+            <div class="input"><span class="pre">¢</span><input id="rate" type="number" value="17" min="1" max="80" step="0.1" aria-label="total bill ÷ kWh used"></div>
+          </div>
+          <div class="field">
+            <label for="days">Days per month<small></small></label>
+            <div class="input"><span class="pre">days</span><input id="days" type="number" value="30" min="1" max="31" step="1" aria-label="Days per month"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Cost per month</span>
+            <span class="val mono" id="el-month">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Cost per hour<em>watts ÷ 1,000 × rate</em></span><span class="mono" id="el-hour">&mdash;</span></div>
+            <div><span>Cost per day<em>at the hours above</em></span><span class="mono" id="el-day">&mdash;</span></div>
+            <div><span>kWh per day<em>what the meter counts</em></span><span class="mono" id="el-kwh-day">&mdash;</span></div>
+            <div><span>kWh per month</span><span class="mono" id="el-kwh-month">&mdash;</span></div>
+            <div><span>Cost per year<em>same pace all year</em></span><span class="mono" id="el-year">&mdash;</span></div>
+            <div><span>At 25¢/kWh instead<em>the same appliance</em></span><span class="mono" id="el-month-rate">&mdash;</span></div>
+            <div><span>A 10% cut in hours saves<em>per month</em></span><span class="mono" id="el-ten">&mdash;</span></div>
+            <div><span>If it drew 100 W less<em>per month, same hours</em></span><span class="mono" id="el-watt2">&mdash;</span></div>
+          </div>
+          <div class="callout" id="el-callout">
+            1,500 watts for four hours a day is 180 kWh a month — about <b>$30.60</b> at 17¢. Half the hours halves it; a different brand does not.
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="table" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the big ones</p>
+      <h2>What the ten appliances that matter actually draw</h2>
+      <p>Label wattage is a maximum, not an average: a fridge cycles, an oven cycles, a dryer runs for 45 minutes at a time. The table pairs a typical wattage with a typical monthly run and prices the result at 17¢/kWh.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Appliance</th><th>Typical watts</th><th>Typical use a month</th><th>kWh</th><th>Cost at 17¢</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Refrigerator</td><td>60 W average</td><td>730 hours</td><td>44</td><td>$7.45</td></tr><tr><td>Clothes dryer</td><td>5,000 W</td><td>22 loads (0.75 h each)</td><td>83</td><td>$14.03</td></tr><tr><td>Electric water heater</td><td>4,000 W</td><td>90 hours</td><td>360</td><td>$61.20</td></tr><tr><td>Space heater</td><td>1,500 W</td><td>120 hours</td><td>180</td><td>$30.60</td></tr><tr><td>Central air conditioner</td><td>3,500 W</td><td>180 hours (summer)</td><td>630</td><td>$107.10</td></tr><tr><td>Electric oven</td><td>2,400 W</td><td>30 hours</td><td>72</td><td>$12.24</td></tr><tr><td>Dishwasher</td><td>1,200 W</td><td>30 runs (1 h each)</td><td>36</td><td>$6.12</td></tr><tr><td>Washing machine</td><td>150 W</td><td>20 loads (1 h each)</td><td>3</td><td>$0.51</td></tr><tr><td>TV, 55-inch</td><td>100 W</td><td>120 hours</td><td>12</td><td>$2.04</td></tr><tr><td>LED bulbs ×10</td><td>90 W total</td><td>150 hours</td><td>14</td><td>$2.31</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Label watts × hours × 17¢/kWh, rounded. Heating and cooling appliances dominate; lighting and electronics are small because they draw so little. A water heater and an air conditioner together can be more than half an electric bill, which is why thermostat and timer settings move the total so much.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">reading the two numbers</p>
+      <h2>The label, and the bill</h2>
+      <p>The wattage is printed on the appliance; the rate is on the bill but is rarely the number people think it is.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Find the watts</h3>
+        <p>A rating plate on the back or inside the door, or a tag on the cord, gives volts and amps or watts directly. If it gives amps only, multiply by volts: 12 A at 120 V is 1,440 W. A 240 V appliance uses both numbers.</p>
+      </div>
+      <div class="guide">
+        <h3>Use the all-in rate</h3>
+        <p>Supply plus delivery plus taxes, divided by the kWh on the bill, is the number that actually prices an extra hour. In many states delivery is a third to a half of the total — using the supply rate alone understates every appliance by that much.</p>
+      </div>
+      <div class="guide">
+        <h3>Count running hours, not plug-in hours</h3>
+        <p>A fridge compressor runs roughly a third of the time; an oven element cycles; a laptop idles at a fraction of its peak. Overshooting the hours is the most common reason a hand estimate comes out double the real number.</p>
+      </div>
+      <div class="guide">
+        <h3>Then measure, if it matters</h3>
+        <p>A plug-in energy monitor between the outlet and the appliance replaces every assumption above with a number. For a heater, a fridge or a window unit it pays for itself in the confidence it gives you.</p>
+      </div>
+      <div class="guide">
+        <h3>Time-of-use plans change the price of an hour</h3>
+        <p>On a time-of-use tariff the same kWh costs two or three times more in the evening peak. Running the dishwasher, the dryer or the car charger after 9 pm can matter more than the wattage.</p>
+      </div>
+      <div class="guide">
+        <h3>Standby load is real but small</h3>
+        <p>The devices on standby in a house typically add up to a few dollars a month, not tens. Unplugging them is fine; it is not where the bill is. The water heater and the heating system are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">optional hardware</p>
+      <h2>Measure it, or make the cheap change</h2>
+      <p>One of these turns the estimate into a measurement; the others are the two changes with the fastest payback.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">measure the appliance</span>
+        <h3>WiFi energy monitor plug (US)</h3>
+        <p>Sits between the outlet and the appliance and logs kWh by the day. For a fridge, a heater or a window unit it settles the hours question permanently. Choose the US plug option at checkout.</p>
+        <span class="price">AliExpress · affiliate · price on listing</span>
+        <a href="https://s.click.aliexpress.com/e/_c38niCS9" target="_blank" rel="sponsored noopener">Check price on AliExpress &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the cheapest kWh is the one you do not use</span>
+        <h3>LED bulbs, 60 W equivalent</h3>
+        <p>A 9-watt LED replaces a 60-watt incandescent for the same light. Ten bulbs run 150 hours a month saves about $13 a month against the old ones — the payback is measured in weeks.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=led+light+bulbs+60w+equivalent&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the heater, smaller</span>
+        <h3>Electric heated throw</h3>
+        <p>A 200-watt throw costs about 3.4¢ an hour where a 1,500-watt room heater costs 25.5¢. For sitting still in one chair it is the cheapest heat in the house — the <a href="/space-heater-cost/">heater page</a> does that comparison in full.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=electric+heated+throw+blanket&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon, AliExpress and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Cycling</h3>
+        <p>The calculator assumes the element or motor runs the whole time. Real appliances cycle — a thermostat-controlled heater might run 40% of the hours you keep it on, which cuts the monthly figure by 60%.</p>
+      </div><div class="guide">
+        <h3>Old appliances</h3>
+        <p>An old fridge can draw twice what a current model does; a failed door seal adds 10–25%. The label gives the design figure, not the condition of the machine in your kitchen.</p>
+      </div><div class="guide">
+        <h3>Fixed charges</h3>
+        <p>The monthly service charge, meter fee and minimum bills are not part of this arithmetic. On a low-usage month they are most of the bill, and no appliance change touches them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How do I calculate the cost of running an appliance?</summary>
+        <p>Watts ÷ 1,000 × hours × your price per kWh. A 1,500-watt heater run for one hour is 1.5 kWh; at 17¢ that is 25.5¢. Multiply by the hours a day and the days a month for the bill line.</p>
+      </details><details>
+        <summary>What is the average US electricity rate?</summary>
+        <p>Residential rates have been running in the high teens of cents per kWh nationally, with the Northeast and California well above that and the Northwest and South below. The number that applies to you is on your own bill: total charge ÷ kWh used.</p>
+      </details><details>
+        <summary>Why is my bill higher than this calculator says?</summary>
+        <p>Usually three reasons: the all-in rate is higher than the supply rate, the appliance runs more hours than estimated, or the bill includes fixed charges, taxes and other fees that no appliance causes. Compare the kWh on the bill with the kWh the calculator gives, not the dollars.</p>
+      </details><details>
+        <summary>Do space heaters or the furnace cost more?</summary>
+        <p>A resistance heater converts one unit of electricity to one unit of heat, while a heat pump moves two to three. Per unit of heat, the heat pump is cheaper in most climates — the heater saves money only by heating a smaller area for fewer hours. The <a href="/space-heater-cost/">space heater page</a> prices that trade directly.</p>
+      </details><details>
+        <summary>Does unplugging appliances save money?</summary>
+        <p>A few dollars a month at most for a whole house of standby devices. It is not nothing, but a water heater set 10°F lower or a dryer run on low heat changes the bill more in a week.</p>
+      </details><details>
+        <summary>Is a smart plug or energy monitor worth it?</summary>
+        <p>If you are deciding whether to replace an appliance, yes — one measurement of real kWh removes the guessing. If you only want the number for curiosity, this calculator is free and close enough.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The winter bill is one number made of many</h2>
+        <p>Electricity, heating and the subscriptions that run alongside them. The same arithmetic, applied to the rest:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/space-heater-cost/">The space heater calculator</a> &mdash; whether zone heat beats the furnace</li><li><a href="/gym-cost-calc/">The gym cost calculator</a> &mdash; the other monthly contract in the budget</li><li><a href="/emergency-fund-calculator/">The emergency fund calculator</a> &mdash; what a failed water heater costs you</li><li><a href="/#tools">All the calculators</a> &mdash; the full list on one page</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 15 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function whole(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+
+  function calc() {
+    var w = num('watts'), h = num('hours'), rate = num('rate') / 100, days = num('days') || 30;
+    var kwhDay = w / 1000 * h;
+    var perHour = w / 1000 * rate;
+    var day = perHour * h;
+    var month = day * days;
+    $('el-hour').textContent = '$' + (Math.round(perHour * 1000) / 1000).toFixed(3);
+    $('el-day').textContent = money(day);
+    $('el-kwh-day').textContent = (Math.round(kwhDay * 100) / 100).toFixed(2) + ' kWh';
+    $('el-kwh-month').textContent = Math.round(kwhDay * days) + ' kWh';
+    $('el-year').textContent = whole(month * 12);
+    $('el-month-rate').textContent = money(kwhDay * days * 0.25);
+    $('el-ten').textContent = money(month * 0.1);
+    $('el-watt2').textContent = money(Math.max(0, w - 100) / 1000 * h * rate * days);
+
+    var c = $('el-callout');
+    if (w <= 0 || h <= 0) {
+      c.innerHTML = 'Put the wattage from the label and the hours it actually runs in on the left. Without those two numbers there is nothing to multiply.';
+    } else if (month < 1) {
+      c.innerHTML = '<b>' + money(month) + ' a month.</b> At ' + w + ' W for ' + h + ' hours a day this is not a line that moves the bill — the fixed charges are bigger than the appliance.';
+    } else {
+      c.innerHTML = '<b>' + money(month) + ' a month</b> at ' + w + ' W for ' + h + ' hours a day: ' +
+        Math.round(kwhDay * days) + ' kWh, or ' + whole(month * 12) + ' a year. Cutting one hour a day saves ' +
+        money(perHour * (days)) + ' a month without buying anything.';
+    }
+  }
+  if (document.getElementById('preset')) {
+    document.getElementById('preset').addEventListener('change', function () {
+      document.getElementById('watts').value = this.value;
+      calc();
+    });
+  }
+
+  ['preset', 'watts', 'hours', 'rate', 'days'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
