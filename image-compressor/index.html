@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor — Resize and Compress JPEG, PNG, WebP in the Browser</title>
+<meta name="description" content="Drop photos, set a max width and quality, download the compressed files. Batch compress JPEG, PNG and WebP with no upload and no server — the images never leave your device.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/image-compressor/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="Image compressor — resize and compress in the tab">
+<meta property="og:description" content="Set a max width and a quality level, drop in a folder of photos, download the smaller files. No upload, no account, works offline once loaded.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/image-compressor/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image compressor — resize and compress in the tab">
+<meta name="twitter:description" content="Batch compress and resize JPEG, PNG and WebP without uploading a single file.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Browser image compressor and resizer",
+  "url": "https://smartspark-tools.dynv6.net/image-compressor/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Resizes and re-encodes JPEG, PNG and WebP images in the browser canvas with a chosen maximum width, quality and output format, and reports the before and after size for each file."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Image compressor", "item": "https://smartspark-tools.dynv6.net/image-compressor/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Each image is read by the browser from your own disk, drawn to a canvas and re-encoded there. No request carries the image anywhere, so it works with the network switched off once the page has loaded." }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should I compress to?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Match the width the image will be shown at. A photo displayed at 800 px wide does not need to be 4032 px: downsizing does most of the work, and re-encoding a photo that is already small enough often makes it look worse without saving much. 1600 px suits a blog or marketplace listing; 1080 px suits most phone screens." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which output format should I choose?",
+      "acceptedAnswer": { "@type": "Answer", "text": "WebP is usually the smallest of the three at the same visual quality and every current browser reads it. JPEG is the safe choice for email attachments, upload forms that reject WebP, and print shops. PNG keeps transparency but is lossless, so a photo in PNG stays large — do not use it to shrink photographs." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my PNG still big after compressing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The quality slider is lossy compression: it applies to JPEG and WebP. PNG is lossless in this tool, so the only saving comes from reducing the pixel dimensions. To shrink a photograph, switch the output to JPEG or WebP; to keep transparency, keep PNG and lower the max width." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does compressing remove the EXIF data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Redrawing through a canvas writes a new file with no metadata, so camera and phone details, including GPS coordinates, are not carried over. That is often the point — the orientation is applied to the pixels before saving, so rotated phone photos still look right." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many images can it handle at once?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The whole batch is processed one image at a time in the tab, so the limit is memory rather than a count. A few dozen phone photos is comfortable on a laptop; several hundred at full resolution will slow a phone down. Work in batches if the page starts to stutter." }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.02rem; letter-spacing: -.02em; }
+  .note { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .drop { border: 2px dashed var(--line-strong); border-radius: var(--r-md); padding: 2rem 1rem; text-align: center; cursor: pointer; background: var(--bg); transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.hot { border-color: var(--accent); background: var(--accent-wash); }
+  .drop b { display: block; font-family: var(--display); font-size: 1.05rem; margin-bottom: .25rem; }
+  .drop span { font-size: .84rem; color: var(--muted); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1.1rem; }
+  .grid3 .field, .grid3 .input, .grid3 input, .grid3 select { min-width: 0; }
+  .grid3 .field { margin-bottom: 0; }
+  .grid3 select { font: inherit; font-size: .9rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .6rem; width: 100%; cursor: pointer; }
+  .range-val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+  input[type="range"] { width: 100%; margin: 0; display: block; accent-color: var(--accent-deep); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: 1.1rem; }
+  .btn-sm { font: inherit; font-size: .86rem; font-weight: 600; padding: .62rem 1rem; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn-sm:hover { border-color: var(--ink); }
+  .btn-sm.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-sm.primary:hover { background: var(--accent-deep); }
+  .btn-sm:disabled { opacity: .5; cursor: not-allowed; }
+  .status { font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .status.ok { color: var(--green); }
+  .bar { height: 8px; background: var(--bg-2); border-radius: 99px; overflow: hidden; margin-top: .9rem; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .results { margin-top: 1.2rem; display: grid; gap: .55rem; }
+  .result-row { display: grid; grid-template-columns: 48px 1fr auto; gap: .8rem; align-items: center; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+  .result-row img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--bg-2); }
+  .result-row .meta { min-width: 0; }
+  .result-row .fname { font-size: .86rem; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .result-row .sizes { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .result-row .sizes b { color: var(--green); font-weight: 600; }
+  .result-row .sizes .grew { color: var(--red); }
+  .result-row .dl { font: inherit; font-size: .8rem; font-weight: 600; padding: .45rem .7rem; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .result-row .dl:hover { border-color: var(--ink); }
+  .result-row .pending { font-size: .78rem; color: var(--muted); }
+  .total-line { margin-top: .9rem; font-size: .88rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .total-line b { color: var(--ink); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .hero-facts { grid-template-columns: 1fr; }
+    .result-row { grid-template-columns: 40px 1fr; }
+    .result-row img { width: 40px; height: 40px; }
+    .result-row .dl, .result-row .pending { grid-column: 2; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the compressor</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/invoice-generator/">Invoice</a>
+      <a href="/list-cleaner/">List cleaner</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Image compressor</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">december 2026 · photos, smaller</p>
+      <h1>Your phone takes <em>4 MB photos</em>. The place you are uploading them wants 300 KB.</h1>
+      <p class="hero-lead">That gap is almost never about clever compression — it is about size. A 4032 × 3024 photo displayed at 900 px wide is throwing away three quarters of its pixels for nobody. Set a maximum width, drop the folder in, and each image is drawn to a canvas at that width and re-encoded. Nothing is uploaded, so this works on a locked-down work laptop and with the Wi-Fi off.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">Compress an image
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#settings">Which settings</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No upload</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Batch, drag and drop</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> EXIF removed</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Reads</span><b>JPEG · PNG · WebP</b></div>
+        <div><span>Writes</span><b>JPEG · WebP · PNG</b></div>
+        <div><span>Uploads</span><b>Zero files</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="What changes the file size">
+      <p class="eyebrow" style="margin-bottom:.7rem">a 4032 × 3024 phone photo</p>
+      <div class="row"><span>Pixels thrown away at 1600 px wide</span><b>84%</b></div>
+      <div class="row"><span>At 1080 px wide</span><b>93%</b></div>
+      <div class="row"><span>Quality slider</span><b>JPEG · WebP only</b></div>
+      <div class="row"><span>Metadata carried over</span><b>None</b></div>
+      <div class="big"><span>Time per image</span><strong class="mono">&lt; 1 s</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">On a modern phone or laptop, resizing by area is fast because the expensive part — capture — already happened. The result is not “compressed” in a clever way; it is smaller because it is smaller.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the compressor</p>
+      <h2>Drop, set, download</h2>
+      <p>Choose the width the image will actually be viewed at, then a quality. The table under the drop zone shows what each file weighed before and after, and the total saved.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Resize and re-encode</h3>
+          <p>Multiple files are fine. Each one is processed in turn, at the size and format you pick, and download links appear as they finish.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose images or drop them here">
+          <b>Drop images here, or click to choose</b>
+          <span>JPEG, PNG, WebP · as many as you like · nothing is sent anywhere</span>
+        </div>
+        <input id="file" type="file" accept="image/*" multiple hidden>
+        <div class="grid3">
+          <div class="field">
+            <label for="maxw">Max width <small>px</small></label>
+            <div class="input"><input id="maxw" type="number" value="1600" min="100" step="100" aria-label="Maximum width in pixels"></div>
+          </div>
+          <div class="field">
+            <label for="q">Quality <small class="range-val" id="qv">82%</small></label>
+            <input id="q" type="range" min="40" max="100" value="82" aria-label="JPEG and WebP quality">
+          </div>
+          <div class="field">
+            <label for="fmt">Output format</label>
+            <select id="fmt">
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/webp">WebP</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button class="btn-sm primary" id="go" type="button">Compress</button>
+          <button class="btn-sm" id="all" type="button">Download all</button>
+          <button class="btn-sm" id="reset" type="button">Clear</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="bar" id="barwrap" hidden><i id="prog"></i></div>
+        <div class="results" id="rows"></div>
+        <p class="total-line" id="total"></p>
+        <p class="note" style="margin-top:.6rem">The quality slider is lossy and applies to JPEG and WebP. PNG output is lossless here, so only the width reduction saves anything — for photographs, PNG is the wrong format to shrink.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="settings" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the two settings that matter</p>
+      <h2>Width does the work, quality does the rest</h2>
+      <p>Almost every “the file is too big” problem is a dimension problem wearing a compression costume.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Where the image goes</th><th>Max width</th><th>Format</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Marketplace listing, blog post</td><td>1600 px</td><td>JPEG or WebP</td><td>Wide enough for a retina phone, small enough to upload in a second</td></tr>
+          <tr><td>Email attachment</td><td>1200 px</td><td>JPEG</td><td>Every mail client opens JPEG; many choke on large PNGs</td></tr>
+          <tr><td>Phone wallpaper or chat</td><td>1080 px</td><td>JPEG or WebP</td><td>Matches the screen; larger is invisible and slower</td></tr>
+          <tr><td>Logo or screenshot with transparency</td><td>as needed</td><td>PNG</td><td>Lossless keeps the edges clean; do not run a photo through it</td></tr>
+          <tr><td>Print</td><td>Original</td><td>JPEG at 95+</td><td>Print needs pixels and headroom; compress the web copy instead</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:.8rem">Quality 82 is the usual sweet spot: below 70, gradients in skies and skin start to band; above 90, the file grows quickly for differences most screens cannot show.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">what it does to the file</p>
+      <h2>Three things happen when you press compress</h2>
+      <p>Worth knowing, because each one is a trade you are making on purpose.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Pixels are resampled</h3>
+        <p>The browser draws the image into a canvas at the new size with high-quality smoothing. Detail smaller than one pixel is averaged away — that is where most of the bytes go, and why a photo resized to 1600 px can be a tenth of the original without looking broken.</p>
+      </div>
+      <div class="guide">
+        <h3>The encoder throws away more</h3>
+        <p>JPEG and WebP compress by discarding colour detail the eye notices least, and the quality setting decides how bold they are about it. Below about 70 on a photo with smooth gradients you can see the result; on a busy photo you often cannot.</p>
+      </div>
+      <div class="guide">
+        <h3>Metadata is not carried</h3>
+        <p>A canvas export writes pixels only. Camera model, capture time and GPS coordinates are gone, and the orientation is baked into the pixels first, so a portrait phone photo still comes out upright. That is usually a feature — a photo posted with its home coordinates attached is a smaller problem before it is a bigger one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">honest limits</p>
+      <h2>When this is the wrong tool</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>You need HEIC or RAW</h3>
+        <p>Cameras that shoot HEIC or RAW produce files the browser canvas will not decode consistently. Convert them first; this tool handles what the browser can already display.</p>
+      </div>
+      <div class="guide">
+        <h3>You need the quality checked, not assumed</h3>
+        <p>The size difference is measured exactly; the visual difference is not. For a portfolio or a print proof, compare the output at 100% before replacing the original — and keep the original.</p>
+      </div>
+      <div class="guide">
+        <h3>You are compressing thousands of files</h3>
+        <p>This is a tab, not a pipeline. For a whole media library, a command-line tool such as ImageMagick or cwebp runs unattended and keeps the folder structure. Use this for the twenty files that are due today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required</p>
+      <h2>Where the photos end up living</h2>
+      <p>If the reason you are compressing is a full phone, the cheaper fix is usually somewhere to put the originals.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">keep the originals</span>
+        <h3>Portable SSD</h3>
+        <p>Compress for upload, keep the full-resolution file on something that is not the phone. A card that lives in a drawer is not a backup; a drive you plug in monthly is.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=portable+ssd+1tb+usb-c&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">get the files off the card</span>
+        <h3>USB-C card reader</h3>
+        <p>The fastest way to move a camera card onto a laptop without the camera battery dying halfway through the copy.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=usb-c+sd+card+reader&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices and availability belong to the sellers and change without notice. The Amazon links above are affiliate links: a purchase may earn a commission at no extra cost to you. Nothing listed is needed for the compressor to work.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Are my images uploaded?</summary>
+        <p>No. Each image is read by the browser from your own disk, drawn to a canvas and re-encoded there. No request carries the image anywhere, so it works with the network switched off once the page has loaded.</p>
+      </details>
+      <details>
+        <summary>What size should I compress to?</summary>
+        <p>Match the width the image will be shown at. A photo displayed at 800 px wide does not need to be 4032 px: downsizing does most of the work, and re-encoding a photo that is already small enough often makes it look worse without saving much. 1600 px suits a blog or marketplace listing; 1080 px suits most phone screens.</p>
+      </details>
+      <details>
+        <summary>Which output format should I choose?</summary>
+        <p>WebP is usually the smallest of the three at the same visual quality and every current browser reads it. JPEG is the safe choice for email attachments, upload forms that reject WebP, and print shops. PNG keeps transparency but is lossless, so a photo in PNG stays large — do not use it to shrink photographs.</p>
+      </details>
+      <details>
+        <summary>Why is my PNG still big after compressing?</summary>
+        <p>The quality slider is lossy compression: it applies to JPEG and WebP. PNG is lossless in this tool, so the only saving comes from reducing the pixel dimensions. To shrink a photograph, switch the output to JPEG or WebP; to keep transparency, keep PNG and lower the max width.</p>
+      </details>
+      <details>
+        <summary>Does compressing remove the EXIF data?</summary>
+        <p>Yes. Redrawing through a canvas writes a new file with no metadata, so camera and phone details, including GPS coordinates, are not carried over. That is often the point — the orientation is applied to the pixels before saving, so rotated phone photos still look right.</p>
+      </details>
+      <details>
+        <summary>How many images can it handle at once?</summary>
+        <p>The whole batch is processed one image at a time in the tab, so the limit is memory rather than a count. A few dozen phone photos is comfortable on a laptop; several hundred at full resolution will slow a phone down. Work in batches if the page starts to stutter.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The rest of the toolbox</h2>
+        <p>Files in, files out, nothing uploaded.</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/csv-json-converter/">CSV ⇄ JSON</a> &mdash; convert the export before you upload it</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; print to PDF with no account</li>
+          <li><a href="/list-cleaner/">List cleaner</a> &mdash; dedupe the list of filenames you just made</li>
+          <li><a href="/#directory">All 24 tools</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">Ads and a couple of affiliate links. No account, no watermark, no “compress 3 images free then pay”.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Images are processed locally in your browser; nothing is uploaded. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 16 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var items = [];
+  function kb(n) { return n < 1024 ? n + ' B' : (n / 1024).toFixed(0) + ' KB'; }
+  function mb(n) { return n < 1048576 ? kb(n) : (n / 1048576).toFixed(2) + ' MB'; }
+  function ext() { return $('fmt').value.split('/')[1].replace('jpeg', 'jpg'); }
+  function baseName(name) { return name.replace(/\.\w+$/, ''); }
+  function status(text, ok) { var el = $('status'); el.textContent = text || ''; el.className = 'status' + (ok ? ' ok' : ''); }
+
+  function add(files) {
+    var added = 0;
+    Array.prototype.slice.call(files).forEach(function (f) {
+      if (!f.type || f.type.indexOf('image/') !== 0) return;
+      var img = new Image();
+      img.onload = function () {
+        items.push({ file: f, img: img, out: null, url: null });
+        render();
+      };
+      img.onerror = function () { status('Could not read one file — is it a format the browser cannot decode?'); };
+      img.src = URL.createObjectURL(f);
+      added++;
+    });
+    if (!added) status('No image files in that selection.');
+    else status(added + ' image' + (added === 1 ? '' : 's') + ' added. Press Compress.');
+  }
+
+  function render() {
+    var rows = $('rows');
+    rows.innerHTML = '';
+    items.forEach(function (it, i) {
+      var row = document.createElement('div');
+      row.className = 'result-row';
+      var thumb = document.createElement('img');
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      thumb.src = it.url || it.img.src;
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var fn = document.createElement('div');
+      fn.className = 'fname';
+      fn.textContent = it.file.name;
+      fn.title = it.file.name;
+      var sizes = document.createElement('div');
+      sizes.className = 'sizes';
+      var dims = it.img.naturalWidth + '×' + it.img.naturalHeight;
+      if (it.out) {
+        var pct = Math.round((1 - it.out.size / it.file.size) * 100);
+        sizes.innerHTML = dims + ' · ' + mb(it.file.size) + ' → ' + mb(it.out.size) +
+          ' · <b class="' + (pct < 0 ? 'grew' : '') + '">' + (pct >= 0 ? pct + '% smaller' : Math.abs(pct) + '% larger') + '</b>';
+      } else {
+        sizes.textContent = dims + ' · ' + mb(it.file.size) + ' · not compressed yet';
+      }
+      meta.appendChild(fn);
+      meta.appendChild(sizes);
+      row.appendChild(thumb);
+      row.appendChild(meta);
+      if (it.url) {
+        var a = document.createElement('a');
+        a.className = 'dl';
+        a.href = it.url;
+        a.download = baseName(it.file.name) + '.' + ext();
+        a.textContent = 'Download';
+        row.appendChild(a);
+      } else {
+        var p = document.createElement('span');
+        p.className = 'pending';
+        p.textContent = 'pending';
+        row.appendChild(p);
+      }
+      rows.appendChild(row);
+    });
+
+    var before = 0, after = 0;
+    items.forEach(function (x) { before += x.file.size; after += x.out ? x.out.size : 0; });
+    if (items.length && after) {
+      var saved = Math.round((1 - after / before) * 100);
+      $('total').innerHTML = '<b>' + items.length + '</b> image' + (items.length === 1 ? '' : 's') +
+        ' · ' + mb(before) + ' → ' + mb(after) + ' · <b>' + saved + '%</b> smaller overall';
+    } else if (items.length) {
+      $('total').textContent = items.length + ' image' + (items.length === 1 ? '' : 's') + ' queued · ' + mb(before) + ' in total';
+    } else {
+      $('total').textContent = '';
+    }
+  }
+
+  $('drop').addEventListener('click', function () { $('file').click(); });
+  $('drop').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); }
+  });
+  $('file').addEventListener('change', function (e) { add(e.target.files); });
+  ['dragover', 'dragenter'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.add('hot'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    $('drop').addEventListener(ev, function (e) { e.preventDefault(); $('drop').classList.remove('hot'); });
+  });
+  $('drop').addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files.length) add(e.dataTransfer.files);
+  });
+  $('q').addEventListener('input', function (e) { $('qv').textContent = e.target.value + '%'; });
+
+  $('go').addEventListener('click', function () {
+    if (!items.length) { status('Add an image first.'); return; }
+    var maxw = parseInt($('maxw').value, 10) || 1600;
+    var q = parseInt($('q').value, 10) / 100;
+    var fmt = $('fmt').value;
+    var i = 0;
+    $('barwrap').hidden = false;
+    status('Compressing…');
+    function next() {
+      if (i >= items.length) { status('Done — ' + items.length + ' image' + (items.length === 1 ? '' : 's') + ' processed.', true); return; }
+      var it = items[i];
+      var scale = Math.min(1, maxw / it.img.naturalWidth);
+      var w = Math.max(1, Math.round(it.img.naturalWidth * scale));
+      var h = Math.max(1, Math.round(it.img.naturalHeight * scale));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      if (fmt === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(it.img, 0, 0, w, h);
+      c.toBlob(function (blob) {
+        if (blob) {
+          it.out = blob;
+          if (it.url) URL.revokeObjectURL(it.url);
+          it.url = URL.createObjectURL(blob);
+        }
+        i++;
+        $('prog').style.width = Math.round((i / items.length) * 100) + '%';
+        render();
+        setTimeout(next, 0);
+      }, fmt, q);
+    }
+    next();
+  });
+
+  $('all').addEventListener('click', function () {
+    items.forEach(function (it) {
+      if (!it.url) return;
+      var a = document.createElement('a');
+      a.href = it.url;
+      a.download = baseName(it.file.name) + '.' + ext();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+    status('Downloading every finished file.');
+  });
+
+  $('reset').addEventListener('click', function () {
+    items.forEach(function (it) { if (it.url) URL.revokeObjectURL(it.url); });
+    items = [];
+    render();
+    $('prog').style.width = '0';
+    $('barwrap').hidden = true;
+    status('');
+  });
+})();
+</script>
+</body>
+</html>

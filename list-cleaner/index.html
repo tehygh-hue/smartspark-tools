@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List Cleaner — Dedupe, Trim, Sort and Filter a Pasted List</title>
+<meta name="description" content="Clean a list of emails, keywords, IDs or URLs in the browser: remove duplicates and blanks, trim spaces, change case, sort, filter by pattern or length, and see exactly how many lines were removed.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/list-cleaner/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="List cleaner — dedupe, trim, sort, filter">
+<meta property="og:description" content="Paste a messy list, get a clean one: duplicates, blanks, whitespace, case, sorting and a regex filter, with a count of what was removed.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/list-cleaner/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="List cleaner — dedupe, trim, sort, filter">
+<meta name="twitter:description" content="Every clean-up step runs in the tab; the list is never uploaded.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "List cleaner — dedupe, trim, sort and filter",
+  "url": "https://smartspark-tools.dynv6.net/list-cleaner/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Cleans a pasted line-separated list in the browser: trims whitespace, drops blanks, removes duplicates case-insensitively, changes case, sorts, filters by regex or by valid email/URL shape, and reports how many lines were removed."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "List cleaner", "item": "https://smartspark-tools.dynv6.net/list-cleaner/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the list uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The whole clean-up runs in JavaScript in this tab. Nothing is sent to a server, and the page keeps no copy after you close it." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are duplicates detected?",
+      "acceptedAnswer": { "@type": "Answer", "text": "By comparing the lowercased line, so Ada@Example.com and ada@example.com count as one. The first occurrence is the one kept, which means the input order decides which variant of the address survives — sort first if you want the alphabetically first spelling to win." }
+    },
+    {
+      "@type": "Question",
+      "name": "What regex can I use in the keep-lines field?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any JavaScript regular expression, without the slashes: ^[a-z]+@ starts with letters then an at sign, \\.co\\.uk$ ends with a UK domain, and ^\\d{5}$ is exactly five digits. The filter tests each line and keeps it if the pattern matches anywhere unless you anchor it with ^ and $." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my count change after cleaning?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every step removes or rewrites lines: blanks disappear, duplicates collapse, and the case, sort and filter options each drop something. The counter under the output shows lines before, lines kept and lines removed for the exact settings you used." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it find near-duplicates like misspelled emails?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It compares whole lines exactly after lowercasing, so gmial.com and gmail.com stay as two different entries. Fuzzy matching, domain typo detection and bounce checking need a mailing platform that validates against a real mail server." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many lines can it take?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tens of thousands of short lines are fine — the work is string comparison in memory. A list long enough to make the tab stutter is better handled with sort, uniq and awk on the command line." }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.02rem; letter-spacing: -.02em; }
+  .note { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .5rem .9rem; margin-bottom: 1.1rem; }
+  .chk { display: flex; align-items: center; gap: .45rem; font-size: .86rem; color: var(--ink-soft); cursor: pointer; }
+  .chk input { width: 15px; height: 15px; accent-color: var(--accent-deep); flex: none; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: .7rem .9rem; align-items: center; margin-bottom: 1.1rem; }
+  .ctrl { display: flex; align-items: center; gap: .4rem; font-size: .84rem; color: var(--ink-soft); }
+  .ctrl input { font: inherit; font-size: .86rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 9px; padding: .42rem .55rem; min-width: 0; width: 190px; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pane label { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+  .pane label em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .pane textarea { width: 100%; height: 300px; padding: .85rem .9rem; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--ink); font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+  .pane textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: 1rem; }
+  .btn-sm { font: inherit; font-size: .86rem; font-weight: 600; padding: .62rem 1rem; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn-sm:hover { border-color: var(--ink); }
+  .btn-sm.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-sm.primary:hover { background: var(--accent-deep); }
+  .pill { font-size: .8rem; font-weight: 600; color: var(--ink-soft); background: var(--card-2); border: 1px solid var(--line); border-radius: 99px; padding: .3rem .7rem; font-variant-numeric: tabular-nums; }
+  .pill b { color: var(--green); }
+  .msg { font-size: .84rem; font-weight: 600; color: var(--red); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .data-table code { font-size: .8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: .05rem .3rem; }
+  .table-wrap { overflow-x: auto; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  @media (max-width: 900px) { .panes { grid-template-columns: 1fr; } .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } .pane textarea { height: 210px; } .ctrl input { width: 100%; } .ctrl { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the list cleaner</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/image-compressor/">Image compressor</a>
+      <a href="/invoice-generator/">Invoice</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / List cleaner</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">december 2026 · one item per line</p>
+      <h1>Eight thousand lines, <em>eleven hundred duplicates</em>, nothing that tells you which.</h1>
+      <p class="hero-lead">Lists arrive as they were kept: copy-pasted from three places, with trailing spaces, blank lines where someone pressed return twice, the same email in two different cases, and the word “unsubscribe” mixed in from a badly copied footer. Paste it here, tick what you want, and read the count of what was removed before you upload it anywhere.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">Clean a list
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#regex">Regex examples</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No upload</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Exact before/after count</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Download as .txt</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Dedupe</span><b>case-insensitive</b></div>
+        <div><span>Filter</span><b>regex or shape</b></div>
+        <div><span>Output</span><b>copy or .txt</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="What a list clean-up removes">
+      <p class="eyebrow" style="margin-bottom:.7rem">what actually gets removed</p>
+      <div class="row"><span>Exact duplicates</span><b>whole line</b></div>
+      <div class="row"><span>Same address, other case</span><b>one kept</b></div>
+      <div class="row"><span>Leading and trailing spaces</span><b>trimmed</b></div>
+      <div class="row"><span>Blank lines</span><b>dropped</b></div>
+      <div class="row"><span>Lines you name</span><b>substring match</b></div>
+      <div class="big"><span>Fuzzy “did you mean”</span><strong class="mono">not here</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">A cleaner that silently “fixes” entries is worse than none: you cannot tell what it decided. This one only removes and rewrites under options you ticked, and reports the count.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the cleaner</p>
+      <h2>Paste, tick, clean</h2>
+      <p>The order of operations is fixed and shown below: trim, drop blanks, case, then your removals and filters, then dedupe, then sort. Sort last so it works on the final set.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>List clean-up</h3>
+          <p>One item per line. Emails, keywords, product codes, URLs, filenames — the tool does not care what the lines mean, only whether they are equal after the options you chose.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="opts">
+          <label class="chk"><input type="checkbox" id="trim" checked> trim spaces</label>
+          <label class="chk"><input type="checkbox" id="blank" checked> drop empty lines</label>
+          <label class="chk"><input type="checkbox" id="dedupe" checked> remove duplicates (ignore case)</label>
+          <label class="chk"><input type="checkbox" id="lower"> lowercase everything</label>
+          <label class="chk"><input type="checkbox" id="uniqsort"> sort A → Z</label>
+          <label class="chk"><input type="checkbox" id="emailonly"> keep only valid emails</label>
+          <label class="chk"><input type="checkbox" id="urlonly"> keep only http(s) URLs</label>
+        </div>
+        <div class="ctrl-row">
+          <label class="ctrl">Remove lines containing <input type="text" id="dropIn" placeholder="unsubscribe, test@, example.com"></label>
+          <label class="ctrl">Keep lines matching <input type="text" id="keepRe" placeholder="^[a-z0-9._%+-]+@"></label>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <label for="inp">Input <em id="in-stat">0 lines</em></label>
+            <textarea id="inp" spellcheck="false" placeholder="one item per line"></textarea>
+          </div>
+          <div class="pane">
+            <label for="out">Output <em id="out-stat">&nbsp;</em></label>
+            <textarea id="out" spellcheck="false" readonly placeholder="the cleaned list"></textarea>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button class="btn-sm primary" id="run" type="button">Clean →</button>
+          <button class="btn-sm" id="copy" type="button">Copy</button>
+          <button class="btn-sm" id="dl" type="button">Download .txt</button>
+          <button class="btn-sm" id="swap" type="button">Use output as input</button>
+          <span class="pill" id="stats">—</span>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        </div>
+        <p class="note" style="margin-top:.7rem">Commas in the remove field separate several words; a line is removed if it contains any of them, ignoring case. The keep field takes one regular expression and applies it after the removals.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the order of operations</p>
+      <h2>Why the order is fixed</h2>
+      <p>Each step changes which lines the next one sees. Doing them in a different order gives a different list, so the tool does not let you shuffle them.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Step</th><th>What it does</th><th>Effect on the count</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Trim</td><td>Removes spaces, tabs and invisible line-end characters around each entry</td><td>None, but “ ada@x.com” and “ada@x.com” become duplicates in step 4</td></tr>
+          <tr><td>2 · Drop blanks</td><td>Removes empty lines, including lines made of spaces</td><td>Usually 1–3% of a pasted list</td></tr>
+          <tr><td>3 · Case</td><td>Lowercases everything if you ask; the dedupe below compares in lowercase either way</td><td>None</td></tr>
+          <tr><td>4 · Remove words</td><td>Drops any line containing one of your comma-separated substrings</td><td>Depends on the words; “test” and “example” catch most junk</td></tr>
+          <tr><td>5 · Shape filters</td><td>Keeps only lines that look like an email or an http(s) URL</td><td>Aggressive — check the output before you trust it</td></tr>
+          <tr><td>6 · Regex</td><td>Keeps only lines the pattern matches</td><td>Whatever your pattern says</td></tr>
+          <tr><td>7 · Dedupe</td><td>Removes repeats, comparing case-insensitively, keeping the first occurrence</td><td>The largest single cut on most lists</td></tr>
+          <tr><td>8 · Sort</td><td>Orders the survivors A → Z</td><td>None; makes eyeballing possible</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="regex" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the keep field</p>
+      <h2>Six patterns that cover most clean-ups</h2>
+      <p>These go in the “keep lines matching” box as written, without slashes around them. The filter tests the whole line, so anchor with ^ and $ when you mean exactly.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Pattern</th><th>Keeps lines that…</th><th>Use it for SaaS exports</th></tr></thead>
+        <tbody>
+          <tr><td><code>^[^@\s]+@[^@\s]+\.[^@\s]{2,}$</code></td><td>are exactly one email address</td><td>Dropping “Ada &lt;ada@x.com&gt;” wrappers</td></tr>
+          <tr><td><code>^https?://</code></td><td>start with a URL scheme</td><td>Separating links from titles</td></tr>
+          <tr><td><code>\d{5}$</code></td><td>end in five digits</td><td>ZIP codes at the end of an address line</td></tr>
+          <tr><td><code>^(SKU|ITEM)-</code></td><td>start with a known prefix</td><td>Product codes in a mixed export</td></tr>
+          <tr><td><code>.{20,}</code></td><td>are at least twenty characters</td><td>Removing single-word noise from a keyword list</td></tr>
+          <tr><td><code>^(?!.*(test|demo|admin)).*$</code></td><td>do not contain test, demo or admin</td><td>Combined lookahead instead of the remove field</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:.8rem">If a pattern will not compile, the output pane is left alone and the error appears beside the button — a broken regex should not silently empty your list.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">honest limits</p>
+      <h2>What a text cleaner cannot tell you</h2>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Whether an address exists</h3>
+        <p>Deduplicating a list removes repeats; it does not tell you that gmial.com was meant to be gmail.com, that a mailbox was closed two years ago, or that a role address goes to six people. That needs a mail server to answer, which means a mailing platform, not a text tool.</p>
+      </div>
+      <div class="guide">
+        <h3>Whether you may write to them</h3>
+        <p>A cleaned list is not a consent record. If the addresses were collected somewhere with an opt-in, the proof of that opt-in lives outside the list — keep it, because in most jurisdictions it is the part that matters if someone complains.</p>
+      </div>
+      <div class="guide">
+        <h3>Whether the shape is right</h3>
+        <p>The email filter accepts anything with an at sign and a dot, because the real rules are surprisingly loose. It is a filter for obvious junk, not a validator, and a line it keeps can still be rejected by the receiving server.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required</p>
+      <h2>If the list is the start of a campaign</h2>
+      <p>The cheapest thing on this page is the cleaning. These two are what people buy when the list turns into a job.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">learn the data side</span>
+        <h3>Excel Power Query</h3>
+        <p>When the list is a spreadsheet instead of a text file, Power Query does the same trim/dedupe/filter steps once and repeats them on every new export — no copy-paste at all.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=excel+power+query+book&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">send it properly</span>
+        <h3>Email marketing, explained</h3>
+        <p>Deliverability, consent and list hygiene are the three things that decide whether a clean list actually reaches an inbox — and the order above is the order they matter in.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=email+marketing+book&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices and availability belong to the sellers and change without notice. The Amazon links above are affiliate links: a purchase may earn a commission at no extra cost to you. Nothing listed is needed to clean a list here.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is the list uploaded?</summary>
+        <p>No. The whole clean-up runs in JavaScript in this tab. Nothing is sent to a server, and the page keeps no copy after you close it.</p>
+      </details>
+      <details>
+        <summary>How are duplicates detected?</summary>
+        <p>By comparing the lowercased line, so Ada@Example.com and ada@example.com count as one. The first occurrence is the one kept, which means the input order decides which variant of the address survives — sort first if you want the alphabetically first spelling to win.</p>
+      </details>
+      <details>
+        <summary>What regex can I use in the keep-lines field?</summary>
+        <p>Any JavaScript regular expression, without the slashes: ^[a-z]+@ starts with letters then an at sign, \.co\.uk$ ends with a UK domain, and ^\d{5}$ is exactly five digits. The filter tests each line and keeps it if the pattern matches anywhere unless you anchor it with ^ and $.</p>
+      </details>
+      <details>
+        <summary>Why did my count change after cleaning?</summary>
+        <p>Every step removes or rewrites lines: blanks disappear, duplicates collapse, and the case, sort and filter options each drop something. The counter under the output shows lines before, lines kept and lines removed for the exact settings you used.</p>
+      </details>
+      <details>
+        <summary>Does it find near-duplicates like misspelled emails?</summary>
+        <p>No. It compares whole lines exactly after lowercasing, so gmial.com and gmail.com stay as two different entries. Fuzzy matching, domain typo detection and bounce checking need a mailing platform that validates against a real mail server.</p>
+      </details>
+      <details>
+        <summary>How many lines can it take?</summary>
+        <p>Tens of thousands of short lines are fine — the work is string comparison in memory. A list long enough to make the tab stutter is better handled with sort, uniq and awk on the command line.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The rest of the toolbox</h2>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/csv-json-converter/">CSV ⇄ JSON</a> &mdash; when the list has columns, not just lines</li>
+          <li><a href="/image-compressor/">Image compressor</a> &mdash; the other half of most upload forms</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; for the work the campaign is supposed to bring in</li>
+          <li><a href="/#directory">All 24 tools</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">Ads and a couple of affiliate links. The list is never uploaded, stored or counted, and there is no sign-up wall at twenty lines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Your list is processed locally in your browser and never uploaded. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 16 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function setMsg(t) { $('msg').textContent = t || ''; }
+
+  function inStats() {
+    var v = $('inp').value;
+    var n = v ? v.split(/\r?\n/).length : 0;
+    $('in-stat').textContent = n.toLocaleString('en-US') + ' line' + (n === 1 ? '' : 's');
+  }
+
+  function clean() {
+    setMsg('');
+    var lines = $('inp').value.split(/\r?\n/);
+    var before = lines.length;
+
+    if ($('trim').checked) lines = lines.map(function (l) { return l.trim(); });
+    if ($('blank').checked) lines = lines.filter(function (l) { return l.length; });
+    if ($('lower').checked) lines = lines.map(function (l) { return l.toLowerCase(); });
+
+    var drop = $('dropIn').value.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+    if (drop.length) {
+      lines = lines.filter(function (l) {
+        var low = l.toLowerCase();
+        return !drop.some(function (d) { return low.indexOf(d) !== -1; });
+      });
+    }
+
+    if ($('emailonly').checked) {
+      lines = lines.filter(function (l) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(l); });
+    }
+    if ($('urlonly').checked) {
+      lines = lines.filter(function (l) { return /^https?:\/\/\S+$/i.test(l); });
+    }
+
+    var re = $('keepRe').value.trim();
+    if (re) {
+      try {
+        var rx = new RegExp(re);
+        lines = lines.filter(function (l) { return rx.test(l); });
+      } catch (e) {
+        setMsg('That pattern is not a valid regular expression — nothing was cleaned.');
+        return;
+      }
+    }
+
+    if ($('dedupe').checked) {
+      var seen = Object.create(null);
+      lines = lines.filter(function (l) {
+        var k = l.toLowerCase();
+        if (seen[k]) return false;
+        seen[k] = true;
+        return true;
+      });
+    }
+
+    if ($('uniqsort').checked) lines.sort(function (a, b) { return a.localeCompare(b); });
+
+    $('out').value = lines.join('\n');
+    var removed = before - lines.length;
+    $('stats').innerHTML = before.toLocaleString('en-US') + ' → <b>' + lines.length.toLocaleString('en-US') + '</b> kept · ' + removed.toLocaleString('en-US') + ' removed';
+    $('out-stat').textContent = lines.length.toLocaleString('en-US') + ' line' + (lines.length === 1 ? '' : 's');
+  }
+
+  $('run').addEventListener('click', clean);
+  $('inp').addEventListener('input', inStats);
+
+  $('copy').addEventListener('click', function () {
+    var v = $('out').value;
+    if (!v) { setMsg('Nothing to copy — clean a list first.'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function () { setMsg(''); $('stats').innerHTML = $('stats').innerHTML + ' · copied'; },
+        function () { setMsg('Clipboard blocked — select the output and copy it manually.'); });
+    } else {
+      setMsg('Clipboard unavailable — select the output and copy it manually.');
+    }
+  });
+
+  $('dl').addEventListener('click', function () {
+    var v = $('out').value;
+    if (!v) { setMsg('Nothing to download — clean a list first.'); return; }
+    var blob = new Blob([v], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cleaned.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  $('swap').addEventListener('click', function () {
+    if (!$('out').value) { setMsg('Nothing to send back yet.'); return; }
+    $('inp').value = $('out').value;
+    $('out').value = '';
+    $('out-stat').textContent = '\u00a0';
+    inStats();
+  });
+
+  inStats();
+})();
+</script>
+</body>
+</html>

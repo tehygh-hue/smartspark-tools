@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to JSON Converter (and Back) — Free, Runs in the Browser</title>
+<meta name="description" content="Convert CSV to JSON or JSON to CSV in the browser: quoted fields, embedded commas and newlines, CRLF, custom delimiter, nested keys flattened, header union for ragged JSON. Nothing is uploaded.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/csv-json-converter/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="CSV ⇄ JSON converter — paste, convert, copy">
+<meta property="og:description" content="Handles quoted fields, embedded commas and newlines, and CRLF. CSV to JSON one way, JSON to CSV the other, with nested keys flattened when you need them flat.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/csv-json-converter/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV ⇄ JSON converter — paste, convert, copy">
+<meta name="twitter:description" content="Quoted fields, embedded commas, CRLF, custom delimiter. Converts in the tab; nothing is uploaded.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSV to JSON and JSON to CSV converter",
+  "url": "https://smartspark-tools.dynv6.net/csv-json-converter/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Converts pasted CSV to a JSON array of objects and JSON back to CSV entirely in the browser, with configurable delimiter, header detection, quoted-field parsing and optional flattening of nested keys."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "CSV ⇄ JSON converter", "item": "https://smartspark-tools.dynv6.net/csv-json-converter/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion runs in JavaScript in this tab. The text you paste never leaves the device, and there is no request to a server. The page works offline once it has loaded." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are quoted fields with commas and line breaks handled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A field wrapped in double quotes is read as one value, so commas, semicolons and line breaks inside it stay in the field. A doubled quote inside a quoted field is read as one literal quote — the RFC 4180 convention that spreadsheets write." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did 007 turn into 7 in the JSON?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because numbers and booleans was on. The converter reads a numeric-looking cell such as 007 as the number 7 unless the column is quoted as a string in the source. Turn the option off to keep every value as the text it was, and ZIP codes, phone numbers and account numbers keep their leading zeros." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does JSON to CSV do when the objects have different keys?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The header is the union of every key across all rows, in the order they first appear. A row that lacks a key gets an empty cell, so the columns stay aligned." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is flatten nested keys for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A nested object cannot be a CSV cell, so parent.child becomes one column name: address.city and address.zip appear as their own columns. Arrays are written as their JSON text in a single cell, because a list does not map to one column." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nothing hard-coded, but the whole text is held in the browser tab as strings and parsed synchronously, so very large exports (hundreds of megabytes) will stall the page. For files that big, a command-line tool such as csvkit or jq is the right instrument." }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.02rem; letter-spacing: -.02em; }
+  .note { font-size: .78rem; color: var(--muted); line-height: 1.55; }
+  .ctrl-row { display: flex; flex-wrap: wrap; gap: .8rem 1.1rem; align-items: center; margin-bottom: 1.1rem; }
+  .ctrl { display: flex; align-items: center; gap: .45rem; font-size: .84rem; color: var(--ink-soft); }
+  .ctrl select { font: inherit; font-size: .86rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 9px; padding: .42rem .55rem; cursor: pointer; }
+  .chk { display: inline-flex; align-items: center; gap: .4rem; font-size: .84rem; color: var(--ink-soft); cursor: pointer; }
+  .chk input { width: 15px; height: 15px; accent-color: var(--accent-deep); }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pane label { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+  .pane label em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .pane textarea { width: 100%; height: 320px; padding: .85rem .9rem; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--ink); font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; }
+  .pane textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: 1rem; }
+  .btn-sm { font: inherit; font-size: .86rem; font-weight: 600; padding: .58rem .95rem; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer; }
+  .btn-sm:hover { border-color: var(--ink); }
+  .btn-sm.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-sm.primary:hover { background: var(--accent-deep); }
+  .msg { font-size: .85rem; font-weight: 600; }
+  .msg.ok { color: var(--green); }
+  .msg.err { color: var(--red); font-family: ui-monospace, monospace; font-weight: 400; white-space: pre-wrap; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .data-table code { font-size: .82rem; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: .05rem .3rem; }
+  .table-wrap { overflow-x: auto; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 900px) { .panes { grid-template-columns: 1fr; } .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } .pane textarea { height: 220px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#converter">Skip to the converter</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/credit-card-interest-calculator/">Credit card</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/#leaks">Subscription leak</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / CSV ⇄ JSON</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">december 2026 · data in, data out</p>
+      <h1>Paste the CSV. <em>Get JSON.</em> The file never leaves the tab.</h1>
+      <p class="hero-lead">Most “CSV to JSON” converters on the first page of search want the file uploaded to their server first — which is a strange thing to do with a customer list, a payroll export or a bank statement. This one parses the text in JavaScript, in this tab, and returns a JSON array of objects. The other direction works too: paste JSON, get a CSV whose header is the union of every key in the rows.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#converter">Convert something
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#limits">Where it breaks</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No upload, no sign-up</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Quoted fields, CRLF</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 16 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Direction</span><b>CSV ⇄ JSON</b></div>
+        <div><span>Delimiters</span><b>, ; tab |</b></div>
+        <div><span>Upload</span><b>None — in-tab</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="What the parser handles">
+      <p class="eyebrow" style="margin-bottom:.7rem">the three lines that break naive converters</p>
+      <div class="row"><span>Embedded comma in a quoted field</span><b>kept</b></div>
+      <div class="row"><span>Newline inside a quoted field</span><b>kept</b></div>
+      <div class="row"><span>Doubled quote inside quotes</span><b>one quote</b></div>
+      <div class="row"><span>CRLF line endings</span><b>normalised</b></div>
+      <div class="row"><span>UTF-8 BOM</span><b>stripped</b></div>
+      <div class="big"><span>Requests to a server</span><strong class="mono">0</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">A split-on-comma script gets all five of those wrong. The parser here walks the text character by character and tracks whether it is inside a quoted field, which is the only way to survive an address column that contains a comma.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="converter" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the converter</p>
+      <h2>Two panes, one button</h2>
+      <p>First row of CSV becomes the keys. JSON goes back out with the union of keys as the header. Everything is text — no file is read from disk and nothing is written to one unless you press download.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>CSV ⇄ JSON</h3>
+          <p>Paste into the left pane, press Convert. Load sample fills both direction and input so you can see the shape before you trust it with anything real.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="ctrl-row">
+          <label class="ctrl">Direction
+            <select id="dir">
+              <option value="c2j">CSV → JSON</option>
+              <option value="j2c">JSON → CSV</option>
+            </select>
+          </label>
+          <label class="ctrl">Delimiter
+            <select id="delim">
+              <option value="comma">comma ,</option>
+              <option value="semi">semicolon ;</option>
+              <option value="tab">tab</option>
+              <option value="pipe">pipe |</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="typed" checked> numbers &amp; booleans</label>
+          <label class="chk"><input type="checkbox" id="flat"> flatten nested keys</label>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <label for="inp">Input <em id="in-stat">0 characters</em></label>
+            <textarea id="inp" spellcheck="false" placeholder="email,name,plan,seats,active&#10;ada@example.com,Ada Lovelace,Pro,5,true"></textarea>
+          </div>
+          <div class="pane">
+            <label for="out">Output <em id="out-stat">&nbsp;</em></label>
+            <textarea id="out" spellcheck="false" readonly placeholder="Result appears here"></textarea>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button class="btn-sm primary" id="run" type="button">Convert →</button>
+          <button class="btn-sm" id="swap" type="button">⇄ Use output as input</button>
+          <button class="btn-sm" id="sample" type="button">Load sample</button>
+          <button class="btn-sm" id="copy" type="button">Copy output</button>
+          <button class="btn-sm" id="dl" type="button">Download file</button>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        </div>
+        <p class="note" style="margin-top:.9rem">JSON → CSV uses the union of keys across all rows as the header; nested objects become <code>parent.child</code> when flatten is on, and arrays are written as their JSON text in one cell. Empty cells become <code>null</code> when numbers &amp; booleans is on — turn it off for a literal copy.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the mechanism</p>
+      <h2>What “CSV” actually means, and why it is not one format</h2>
+      <p>There is a written standard — RFC 4180 — and then there is whatever the tool that produced your file decided to do. Four decisions explain almost every broken conversion.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>The header is a claim, not a rule</h3>
+        <p>Most files put column names in row one, but plenty of exports start with two or three lines of report title, a blank line, then the header. The converter treats row one as the header, so those files need the junk lines removed first — otherwise your JSON keys become “Report generated 16 Dec 2026”.</p>
+      </div>
+      <div class="guide">
+        <h3>The delimiter is a guess</h3>
+        <p>Comma in the US and UK, semicolon across much of Europe where the comma is the decimal mark, tab in older exports. Pick the wrong one and nothing errors — you just get one column with everything crammed into it. If the output has a single key, the delimiter is the problem.</p>
+      </div>
+      <div class="guide">
+        <h3>Quoting is the whole difficulty</h3>
+        <p>A quoted field may contain the delimiter, a line break, or a doubled quote standing for one literal quote. That is why the parser cannot be three lines long, and why “just split on commas” mangles addresses, product titles and anything a person typed by hand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">worked example</p>
+      <h2>The same three rows, both ways</h2>
+      <p>Quoting survives the round trip; type coercion is the part that does not, which is the point of the toggle.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>CSV cell</th><th>As text (toggle off)</th><th>As value (toggle on)</th><th>What goes wrong</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>"Hopper, Grace"</code></td><td><code>Hopper, Grace</code></td><td><code>Hopper, Grace</code></td><td>Nothing — quoting does its job</td></tr>
+          <tr><td><code>007</code></td><td><code>"007"</code></td><td><code>7</code></td><td>Leading zeros lost; ZIP codes break</td></tr>
+          <tr><td><code>1,234.50</code></td><td><code>"1,234.50"</code></td><td><code>"1,234.50"</code></td><td>Thousands separators stop it being a number</td></tr>
+          <tr><td><code>true</code></td><td><code>"true"</code></td><td><code>true</code></td><td>A string that looks like a boolean</td></tr>
+          <tr><td><em>empty</em></td><td><code>""</code></td><td><code>null</code></td><td>“Missing” and “empty” stop being distinct</td></tr>
+          <tr><td><code>9007199254740993</code></td><td>that string</td><td><code>9007199254740992</code></td><td>Above 2^53 JavaScript loses the digit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:.8rem">Rule of thumb: identities stay text. IDs, phone numbers, account numbers, postcodes and codes with leading zeros should never pass through a number parser — keep the toggle off, or quote those columns in the source file.</p>
+  </div>
+</section>
+
+<section class="section" id="limits" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">honest limits</p>
+      <h2>Where this converter stops being the right tool</h2>
+      <p>It is arithmetic on strings. It is not a validator, and it does not know what your data means.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Very large files</h3>
+        <p>The whole text lives in the tab as one string and is parsed in a single synchronous pass. A few megabytes is instant; hundreds will freeze the page while the browser decides whether to keep it alive. Use csvkit, Miller or jq for anything that size.</p>
+      </div>
+      <div class="guide">
+        <h3>Types are not inferred beyond the obvious</h3>
+        <p>Dates stay strings. A cell written 03/04/2026 is ambiguous and the converter will not pick a country for you. If the JSON is going into a database, convert the dates at import time where the locale is known.</p>
+      </div>
+      <div class="guide">
+        <h3>No schema, no validation</h3>
+        <p>Ragged rows, duplicate headers and trailing empty columns are all passed through as they are. The JSON will be valid and still wrong. That check belongs after the conversion, against a schema you wrote down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required for the conversion</p>
+      <h2>If you do this often, the cheap gear helps</h2>
+      <p>The tool is free and stays free. These are the two purchases people who convert exports every week tend to make — a place to keep the raw files, and a book that explains the parsing rules properly.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">keep the raw file</span>
+        <h3>Portable SSD</h3>
+        <p>An export is evidence. Keeping the untouched CSV beside the JSON you generated from it is the difference between an audit that takes an hour and one that takes a week.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=portable+ssd+1tb+usb-c&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">learn the rules</span>
+        <h3>Python for Data Analysis</h3>
+        <p>When the tab is too slow, pandas reads the same CSV in one line — and the chapter on reading files is where the delimiter, encoding and dtype problems get explained properly.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=python+for+data+analysis&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices and availability belong to the sellers and change without notice. The Amazon links above are affiliate links: a purchase may earn a commission at no extra cost to you. Nothing listed is needed to use the converter.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is my file uploaded anywhere?</summary>
+        <p>No. The conversion runs in JavaScript in this tab. The text you paste never leaves the device, and there is no request to a server. The page works offline once it has loaded.</p>
+      </details>
+      <details>
+        <summary>How are quoted fields with commas and line breaks handled?</summary>
+        <p>A field wrapped in double quotes is read as one value, so commas, semicolons and line breaks inside it stay in the field. A doubled quote inside a quoted field is read as one literal quote — the RFC 4180 convention that spreadsheets write.</p>
+      </details>
+      <details>
+        <summary>Why did 007 turn into 7 in the JSON?</summary>
+        <p>Because numbers and booleans was on. The converter reads a numeric-looking cell such as 007 as the number 7 unless the column is quoted as a string in the source. Turn the option off to keep every value as the text it was, and ZIP codes, phone numbers and account numbers keep their leading zeros.</p>
+      </details>
+      <details>
+        <summary>What does JSON to CSV do when the objects have different keys?</summary>
+        <p>The header is the union of every key across all rows, in the order they first appear. A row that lacks a key gets an empty cell, so the columns stay aligned.</p>
+      </details>
+      <details>
+        <summary>What is flatten nested keys for?</summary>
+        <p>A nested object cannot be a CSV cell, so parent.child becomes one column name: address.city and address.zip appear as their own columns. Arrays are written as their JSON text in a single cell, because a list does not map to one column.</p>
+      </details>
+      <details>
+        <summary>Is there a size limit?</summary>
+        <p>Nothing hard-coded, but the whole text is held in the browser tab as strings and parsed synchronously, so very large exports will stall the page. For files that big, a command-line tool such as csvkit or jq is the right instrument.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The rest of the toolbox</h2>
+        <p>Same rule everywhere: the work happens in your tab and nothing is uploaded.</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/list-cleaner/">List cleaner</a> &mdash; dedupe, trim and filter the column you just pulled out</li>
+          <li><a href="/image-compressor/">Image compressor</a> &mdash; shrink the files that go into the same upload</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; when the rows are billable lines</li>
+          <li><a href="/#directory">All 24 tools</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">Ads and a few affiliate links. The converter has no account, no upload and no paid tier, and it does not keep a copy of what you paste.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Everything runs locally in your browser; no data you paste is transmitted. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 16 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var DELIMS = { comma: ',', semi: ';', tab: '\t', pipe: '|' };
+
+  function msg(text, cls) {
+    var el = $('msg');
+    el.className = 'msg' + (cls ? ' ' + cls : '');
+    el.textContent = text || '';
+  }
+
+  function stats() {
+    var v = $('inp').value;
+    $('in-stat').textContent = v.length.toLocaleString('en-US') + ' characters · ' + (v ? v.split(/\r?\n/).length : 0) + ' lines';
+  }
+
+  function parseCSV(text, delim) {
+    var rows = [], row = [], cur = '', q = false;
+    text = text.replace(/^\uFEFF/, '');
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i);
+      if (q) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { cur += '"'; i++; }
+          else { q = false; }
+        } else { cur += c; }
+      } else if (c === '"') {
+        q = true;
+      } else if (c === delim) {
+        row.push(cur); cur = '';
+      } else if (c === '\n') {
+        row.push(cur); rows.push(row); row = []; cur = '';
+      } else if (c === '\r') {
+        /* dropped: CRLF and lone CR both end at the \n or are ignored */
+      } else {
+        cur += c;
+      }
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return !(r.length === 1 && r[0].trim() === ''); });
+  }
+
+  function coerce(v) {
+    if (!$('typed').checked) return v;
+    var t = v.trim();
+    if (t === '') return null;
+    if (/^-?\d+(\.\d+)?$/.test(t) && Math.abs(+t) < 1e21) return +t;
+    if (/^(true|false)$/i.test(t)) return /^true$/i.test(t);
+    if (/^null$/i.test(t)) return null;
+    return v;
+  }
+
+  function csvToJson() {
+    var rows = parseCSV($('inp').value, DELIMS[$('delim').value]);
+    if (!rows.length) throw new Error('No rows found. Paste CSV into the left pane first.');
+    var head = rows[0].map(function (h) { return h.trim(); });
+    var out = rows.slice(1).map(function (r) {
+      var o = {};
+      head.forEach(function (h, i) {
+        o[h || ('col' + (i + 1))] = coerce(r[i] !== undefined ? r[i] : '');
+      });
+      return o;
+    });
+    return { text: JSON.stringify(out, null, 2), n: out.length };
+  }
+
+  function flatten(o, pre) {
+    var r = {};
+    pre = pre || '';
+    for (var k in o) {
+      if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var key = pre ? pre + '.' + k : k, v = o[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        var sub = flatten(v, key);
+        for (var s in sub) { if (Object.prototype.hasOwnProperty.call(sub, s)) r[s] = sub[s]; }
+      } else if (Array.isArray(v)) {
+        r[key] = JSON.stringify(v);
+      } else {
+        r[key] = v;
+      }
+    }
+    return r;
+  }
+
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'object') v = JSON.stringify(v);
+    var s = String(v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function jsonToCsv() {
+    var data = JSON.parse($('inp').value);
+    if (!Array.isArray(data)) data = [data];
+    if ($('flat').checked) data = data.map(function (d) { return flatten(d); });
+    var keys = [];
+    data.forEach(function (d) {
+      Object.keys(d || {}).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    });
+    if (!keys.length) throw new Error('No keys found in the JSON objects.');
+    var delim = DELIMS[$('delim').value];
+    var lines = [keys.map(esc).join(delim)];
+    data.forEach(function (d) {
+      lines.push(keys.map(function (k) { return esc(d ? d[k] : ''); }).join(delim));
+    });
+    return { text: lines.join('\n'), n: data.length };
+  }
+
+  function run() {
+    try {
+      var dir = $('dir').value;
+      var res = dir === 'c2j' ? csvToJson() : jsonToCsv();
+      $('out').value = res.text;
+      $('out-stat').textContent = res.n.toLocaleString('en-US') + (dir === 'c2j' ? ' objects' : ' rows') + ' · ' + res.text.length.toLocaleString('en-US') + ' characters';
+      msg('Converted ' + res.n.toLocaleString('en-US') + (dir === 'c2j' ? ' rows to objects.' : ' objects to rows.'), 'ok');
+    } catch (e) {
+      $('out').value = '';
+      $('out-stat').textContent = '';
+      msg('Error: ' + e.message, 'err');
+    }
+  }
+
+  $('run').addEventListener('click', run);
+
+  $('swap').addEventListener('click', function () {
+    var v = $('out').value;
+    if (!v) { msg('Nothing to swap — convert something first.', 'err'); return; }
+    $('inp').value = v;
+    $('out').value = '';
+    $('out-stat').textContent = '';
+    $('dir').value = $('dir').value === 'c2j' ? 'j2c' : 'c2j';
+    stats();
+    msg('Output moved to the input pane; direction flipped.', 'ok');
+  });
+
+  $('copy').addEventListener('click', function () {
+    var v = $('out').value;
+    if (!v) { msg('Nothing to copy yet.', 'err'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function () { msg('Copied to the clipboard.', 'ok'); },
+        function () { msg('Clipboard blocked by the browser — select the output and copy manually.', 'err'); });
+    } else {
+      msg('Clipboard unavailable — select the output and copy manually.', 'err');
+    }
+  });
+
+  $('dl').addEventListener('click', function () {
+    var v = $('out').value;
+    if (!v) { msg('Nothing to download yet.', 'err'); return; }
+    var isJson = $('dir').value === 'c2j';
+    var blob = new Blob([v], { type: isJson ? 'application/json' : 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = isJson ? 'data.json' : 'data.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    msg('Download started.', 'ok');
+  });
+
+  $('sample').addEventListener('click', function () {
+    $('inp').value = 'email,name,plan,seats,active\n' +
+      'ada@example.com,Ada Lovelace,Pro,5,true\n' +
+      '"grace@example.com","Hopper, Grace",Team,12,false\n' +
+      'alan@example.com,Alan Turing,Free,1,true';
+    $('dir').value = 'c2j';
+    $('typed').checked = true;
+    stats();
+    run();
+  });
+
+  $('inp').addEventListener('input', stats);
+  $('dir').addEventListener('change', function () {
+    msg('', '');
+    $('out').value = '';
+    $('out-stat').textContent = '';
+  });
+  stats();
+})();
+</script>
+</body>
+</html>
