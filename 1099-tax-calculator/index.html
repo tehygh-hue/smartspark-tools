@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099 Tax Calculator 2026: Self-Employment Tax on $60,000</title>
+<meta name="description" content="$60,000 of 1099 profit is about $12,037 of federal tax — $8,478 of it self-employment tax before any income tax. Free 2026 calculator: SE tax, QBI, taxable income, what to set aside each quarter, and what is due 15 January 2027.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/1099-tax-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="$60,000 of 1099 profit is $12,037 of federal tax">
+<meta property="og:description" content="Self-employment tax starts on the first dollar of profit. Put your net profit in: SE tax, federal income tax, QBI deduction, and the amount to set aside each quarter.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/1099-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$60,000 of 1099 profit is $12,037 of federal tax">
+<meta name="twitter:description" content="SE tax, federal income tax and the QBI deduction on 1099 profit, with the January 15, 2027 estimated payment.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "1099 Tax Calculator (2026)",
+  "url": "https://smartspark-tools.dynv6.net/1099-tax-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Calculates 2026 federal self-employment tax (15.3% on 92.35% of net profit, Social Security portion capped at $184,500), the deduction for half of that tax, the 20% QBI deduction, federal income tax by filing status, and the quarterly set-aside."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "1099 tax calculator", "item": "https://smartspark-tools.dynv6.net/1099-tax-calculator/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much tax do you pay on $60,000 of 1099 income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About $12,037 of federal tax for a single filer with no other income: $8,478 of self-employment tax plus $3,559 of income tax, which is 20.1% of the profit. The self-employment tax is computed on 92.35% of the profit ($55,410) at 15.3%; the income tax is computed after the standard deduction of $16,100 and a 20% qualified business income deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is self-employment tax 15.3%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the employee and employer halves of Social Security and Medicare paid by one person: 12.4% for Social Security plus 2.9% for Medicare. On a paycheck each half is 6.2% and 1.45%, withheld from the employee and matched by the employer. With 1099 income there is no employer, so both halves are yours — and they start on the first dollar of profit, before any standard deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I deduct against 1099 income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ordinary and necessary business costs: the home office share of rent and utilities on a regular and exclusive space, the business share of phone and internet, software and subscriptions, supplies, mileage at the standard rate, the self-employed health insurance premiums, and half of your self-employment tax. Retirement contributions to a SEP-IRA or solo 401(k) reduce income tax as well. Every one of them needs a record — the deduction is not the problem, the missing receipt is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are the 2026 estimated tax payments due?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027 for income earned September 1 to December 31, 2026. The January payment can be skipped if the 2026 return is filed and the balance paid by February 1, 2027. If a date falls on a weekend or holiday the payment is on time the next business day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I avoid an underpayment penalty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pay in at least 90% of this year's tax or 100% of last year's total tax, whichever is smaller, spread across the four due dates — 110% of last year's tax if last year's adjusted gross income was above $150,000. Most people use the prior-year figure because it is a number they already know. Withholding from a W-2 job counts as paid evenly through the year, which is why a year-end bonus can cover a shortfall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is 2026 federal arithmetic on the number you type: the self-employment tax formula, the standard deduction, the QBI deduction at its 20% rate and the 2026 bracket table. State and local tax, credits, retirement contributions, health insurance and the QBI wage limits are not included, and those can move the answer in either direction."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .field select {
+    width: 100%; font: inherit; font-size: .95rem; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: .62rem .7rem;
+    outline: 0; cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/side-hustle-tax/">Side hustle</a>
+      <a href="/invoice-generator/">Invoice</a>
+      <a href="/bonus-tax-calc/">Bonus tax</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / 1099 tax</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">2026 tax year · 1099 &amp; self-employment</p>
+      <h1>$60,000 of 1099 profit is <em>$8,478 of self-employment tax</em> before a single dollar of income tax.</h1>
+      <p class="hero-lead">Nobody withheld anything from a 1099. The 15.3% starts on the first dollar of profit, the income tax is computed after the standard deduction, and the fourth instalment for the year you are still earning lands on <strong>15 January 2027</strong>. Put your net profit in below: the calculator splits the bill into the two taxes, shows what is left, and gives you a number to set aside each month.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Tax my 1099
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#deadlines">15 January deadline</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 2026 brackets</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 18 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Self-employment tax</span><b class="mono">15.3%</b></div><div><span>Profit subject to it</span><b class="mono">92.35%</b></div><div><span>Set aside per month on $60k</span><b class="mono">$1,003</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="1099 tax at a glance">
+      <p class="eyebrow" style="margin-bottom:.7rem">net profit $60,000 · single · no other income</p>
+      <div class="row"><span>Self-employment tax</span><b>$8,478</b></div><div class="row"><span>Federal income tax</span><b>$3,559</b></div><div class="row"><span>Total federal tax</span><b>$12,037</b></div><div class="row"><span>Effective rate on profit</span><b>20.1%</b></div><div class="row"><span>Left after federal tax</span><b>$47,963</b></div>
+      <div class="big"><span>Set aside each month</span><strong class="mono">$1,003</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">The self-employment tax is 70% of the bill. It is not a rate you can deduct your way out of: the standard deduction applies to income tax only.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Net profit in, two taxes out</h2>
+      <p>Net profit is what is left after business expenses, on Schedule C line 31 — not the total on the 1099. If you also have a W-2 job, put its wages in: they change which bracket the profit lands in, and they count against the $184,500 Social Security cap.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>2026 federal tax on 1099 profit</h3>
+          <p>Federal only. State income tax, local tax and any withholding already made are separate — the note under the result lists what is left out.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="profit">Net self-employment profit<small>Schedule C line 31</small></label>
+            <div class="input"><span class="pre">$</span><input id="profit" type="number" value="60000" min="0" max="2000000" step="500" aria-label="net self-employment profit"></div>
+          </div>
+          <div class="field">
+            <label for="status">Filing status<small>2026</small></label>
+            <select id="status" aria-label="filing status">
+              <option value="single">Single / married filing separately</option>
+              <option value="mfj">Married filing jointly</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wages">Other wages or taxable income<small>W-2, leave 0 if none</small></label>
+            <div class="input"><span class="pre">$</span><input id="wages" type="number" value="0" min="0" max="2000000" step="500" aria-label="other wages or taxable income"></div>
+          </div>
+          <div class="field">
+            <label for="qbi">QBI deduction<small>20% of qualified business income</small></label>
+            <select id="qbi" aria-label="QBI deduction">
+              <option value="1">Include it (default)</option>
+              <option value="0">Leave it out</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">Total federal tax on the 1099 income</span>
+            <span class="val mono" id="t-total">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Self-employment tax<em>15.3% on 92.35% of profit</em></span><span class="mono" id="t-se">&mdash;</span></div>
+            <div><span>&nbsp;&nbsp;Social Security part<em>12.4% up to $184,500</em></span><span class="mono" id="t-ss">&mdash;</span></div>
+            <div><span>&nbsp;&nbsp;Medicare part<em>2.9%, no cap</em></span><span class="mono" id="t-med">&mdash;</span></div>
+            <div><span>&nbsp;&nbsp;Additional Medicare<em>0.9% over $200k / $250k</em></span><span class="mono" id="t-add">&mdash;</span></div>
+            <div><span>Deduction for half of SE tax<em>reduces taxable income</em></span><span class="mono" id="t-half">&mdash;</span></div>
+            <div><span>Adjusted gross income<em>profit + other income − half SE tax</em></span><span class="mono" id="t-agi">&mdash;</span></div>
+            <div><span>QBI deduction<em>20% of business income</em></span><span class="mono" id="t-qbi">&mdash;</span></div>
+            <div><span>Taxable income<em>after the standard deduction</em></span><span class="mono" id="t-taxable">&mdash;</span></div>
+            <div><span>Federal income tax<em>2026 brackets</em></span><span class="mono" id="t-it">&mdash;</span></div>
+            <div><span>Effective rate on net profit</span><span class="mono" id="t-eff">&mdash;</span></div>
+            <div><span>Left after federal tax</span><span class="mono" id="t-net">&mdash;</span></div>
+            <div><span>Set aside per month</span><span class="mono" id="t-month">&mdash;</span></div>
+            <div><span>Each quarterly instalment<em>a quarter of the total</em></span><span class="mono" id="t-quarter">&mdash;</span></div>
+          </div>
+          <div class="callout" id="t-callout">On $60,000 of profit the self-employment tax is <b>$8,478</b> — 15.3% of $55,410 — and it is due whether or not you owe a cent of income tax.</div>
+        </div>
+      </div>
+    </article>
+    <p class="note">The QBI figure is the simple 20% version: 20% of business income, limited to 20% of taxable income before the deduction. Above the top of the phase-in range the wage and capital limits apply and this number overstates the deduction. Retirement contributions, the self-employed health insurance deduction and itemised deductions are not inputs here — they lower the same taxable income, so subtract them before you compare with your return.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the mechanism</p>
+      <h2>Two different taxes, one bill</h2>
+      <p>The part people miss is the order. The 15.3% is not income tax and does not see the standard deduction; the income tax is computed on what is left after deductions that the 15.3% ignores.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>The 92.35%</h3>
+        <p>Schedule SE multiplies net profit by 0.9235 before applying 15.3%. The 7.65% that is not taxed is the employer half of the payroll tax treated as if it were never paid to you — the same 7.65% a W-2 employer pays on top of your wage.</p>
+      </div>
+      <div class="guide">
+        <h3>The $184,500 ceiling</h3>
+        <p>The 12.4% Social Security part applies only to the first $184,500 of combined wages and self-employment earnings in 2026. Medicare's 2.9% has no ceiling, and an extra 0.9% starts above $200,000 of combined earnings ($250,000 filing jointly). A high-earning 1099 year means the marginal rate flattens out at the top — which is why the effective rate grows slower than the bracket.</p>
+      </div>
+      <div class="guide">
+        <h3>The half you get back</h3>
+        <p>Half of the self-employment tax is deductible against income tax, and it comes off before the standard deduction. On $60,000 that is $4,239 of income that is never taxed at 10–22% — worth around $900 depending on the bracket you are in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rates" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">2026 numbers</p>
+      <h2>The whole table, on one screen</h2>
+      <p>These are the 2026 figures from the IRS inflation adjustments (Rev. Proc. 2025-32) and the Social Security Administration. The calculator uses exactly these.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Single, 2026 taxable income</th><th>Rate</th><th>Married filing jointly</th><th>Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>up to $12,400</td><td>10%</td><td>up to $24,800</td><td>10%</td></tr>
+          <tr><td>$12,400 – $50,400</td><td>12%</td><td>$24,800 – $100,800</td><td>12%</td></tr>
+          <tr><td>$50,400 – $105,700</td><td>22%</td><td>$100,800 – $211,400</td><td>22%</td></tr>
+          <tr><td>$105,700 – $201,775</td><td>24%</td><td>$211,400 – $403,550</td><td>24%</td></tr>
+          <tr><td>$201,775 – $256,225</td><td>32%</td><td>$403,550 – $512,450</td><td>32%</td></tr>
+          <tr><td>$256,225 – $640,600</td><td>35%</td><td>$512,450 – $768,700</td><td>35%</td></tr>
+          <tr><td>over $640,600</td><td>37%</td><td>over $768,700</td><td>37%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Item (2026)</th><th>Amount</th><th>Where it applies</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Standard deduction, single</td><td>$16,100</td><td>income tax only</td></tr>
+          <tr><td>Standard deduction, married filing jointly</td><td>$32,200</td><td>income tax only</td></tr>
+          <tr><td>Social Security wage base</td><td>$184,500</td><td>the 12.4% part of SE tax</td></tr>
+          <tr><td>Self-employment tax rate</td><td>15.3% of 92.35% of profit</td><td>every dollar of profit from the first</td></tr>
+          <tr><td>Additional Medicare</td><td>0.9%</td><td>combined earnings above $200,000 / $250,000</td></tr>
+          <tr><td>QBI deduction</td><td>20% of business income</td><td>income tax, subject to limits at higher income</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Sources: IRS Rev. Proc. 2025-32 (tax rate tables and standard deduction for 2026), IRS Self-Employment Tax, and the SSA 2026 COLA fact sheet (taxable maximum $184,500). Rates are for the 2026 tax year, the return filed in 2027.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">what the same profit costs</p>
+      <h2>Four incomes, one pattern</h2>
+      <p>Single filer, no other income, QBI included. The self-employment tax is a fixed 15.3% of 92.35% of profit up to the wage base, so it barely moves with the bracket — the income tax is what makes the effective rate climb.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Net profit</th><th>SE tax</th><th>Income tax</th><th>Total federal</th><th>Effective rate</th><th>Per month</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$30,000</td><td>$4,239</td><td>$942</td><td>$5,181</td><td>17.3%</td><td>$432</td></tr>
+          <tr><td>$60,000</td><td>$8,478</td><td>$3,559</td><td>$12,037</td><td>20.1%</td><td>$1,003</td></tr>
+          <tr><td>$100,000</td><td>$14,130</td><td>$8,235</td><td>$22,365</td><td>22.4%</td><td>$1,864</td></tr>
+          <tr><td>$150,000</td><td>$21,194</td><td>$16,413</td><td>$37,608</td><td>25.1%</td><td>$3,134</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">At $30,000 the self-employment tax is 82% of the bill. A first 1099 year with a small profit feels like a 17% tax and almost none of it is the bracket — which is why "I am barely in the 12% bracket" and "why do I owe this much" are both true.</p>
+  </div>
+</section>
+
+<section class="section" id="deadlines" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">deadlines</p>
+      <h2>15 January 2027 is the last instalment of 2026</h2>
+      <p>Estimated tax is paid during the year, not in April. The fourth payment covers September 1 to December 31 — the quarter you are in now.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Payment</th><th>Income it covers</th><th>Due</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1st</td><td>January 1 – March 31, 2026</td><td>15 April 2026</td></tr>
+          <tr><td>2nd</td><td>April 1 – May 31, 2026</td><td>15 June 2026</td></tr>
+          <tr><td>3rd</td><td>June 1 – August 31, 2026</td><td>15 September 2026</td></tr>
+          <tr><td>4th</td><td>September 1 – December 31, 2026</td><td><strong>15 January 2027</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="guides" style="margin-top:1.4rem">
+      <div class="guide">
+        <h3>Who has to pay</h3>
+        <p>If you expect to owe $1,000 or more when the return is filed, you are expected to have paid through withholding or estimated payments. A 1099 with no withholding almost always crosses that line.</p>
+      </div>
+      <div class="guide">
+        <h3>The safe harbour</h3>
+        <p>Pay at least 90% of this year's tax, or 100% of last year's total tax (110% if last year's AGI was above $150,000). Prior-year tax is the easier number — it is on last year's return, line 24.</p>
+      </div>
+      <div class="guide">
+        <h3>How to send it</h3>
+        <p>IRS Direct Pay from a bank account, or the payment page of your IRS online account. Nothing has to be mailed, and the payment is recorded against the quarter you choose. Filing the return and paying in full by 1 February 2027 also cancels the January instalment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the math works</p>
+      <h2>Where this estimate is wrong</h2>
+      <p>The arithmetic is the IRS's; the omissions are what to check before you trust the number.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>State tax is not in here</h3>
+        <p>A state with an income tax takes its own percentage on top, and there is usually no 92.35% adjustment — the state starts from your federal AGI. Nine states have no income tax at all, which alone can be a 5–9% swing.</p>
+      </div>
+      <div class="guide">
+        <h3>Retirement and health insurance come first</h3>
+        <p>A SEP-IRA or solo 401(k) contribution and the self-employed health insurance deduction lower taxable income before the brackets apply — each dollar reduces income tax, not the 15.3%. A $10,000 SEP contribution at the 22% bracket is about $2,200 less income tax.</p>
+      </div>
+      <div class="guide">
+        <h3>QBI has limits</h3>
+        <p>The 20% deduction phases out for specified service businesses and is capped by wages and capital above the threshold. The calculator applies the simple 20% and flags it; on a high-income consulting or design practice it can be worth less than shown.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required for the math</p>
+      <h2>What makes the difference at filing time is the record</h2>
+      <p>The deduction is not the hard part — the receipt you cannot find is. Three cheap things that keep the paper in order.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges, fees and quiet price increases that eat a self-employed month, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">one folder, one year</span>
+        <h3>Expense tracker notebook</h3>
+        <p>A paper ledger with a mileage column is still the fastest way to have every deduction when the 1099s arrive.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=small+business+expense+tracker+ledger&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the document itself</span>
+        <h3>Free invoice generator</h3>
+        <p>Line items, tax and totals on one page, printed from the browser — the record a client cannot dispute.</p>
+        <span class="price">ours · free · no sign-up</span>
+        <a href="/invoice-generator/">Open the invoice generator &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How much tax do you pay on $60,000 of 1099 income?</summary>
+        <p>About $12,037 of federal tax for a single filer with no other income: $8,478 of self-employment tax plus $3,559 of income tax, which is 20.1% of the profit. The self-employment tax is computed on 92.35% of the profit ($55,410) at 15.3%; the income tax is computed after the standard deduction of $16,100 and a 20% qualified business income deduction.</p>
+      </details><details>
+        <summary>Why is self-employment tax 15.3%?</summary>
+        <p>It is the employee and employer halves of Social Security and Medicare paid by one person: 12.4% for Social Security plus 2.9% for Medicare. On a paycheck each half is 6.2% and 1.45%, withheld from the employee and matched by the employer. With 1099 income there is no employer, so both halves are yours — and they start on the first dollar of profit, before any standard deduction.</p>
+      </details><details>
+        <summary>What can I deduct against 1099 income?</summary>
+        <p>Ordinary and necessary business costs: the home office share of rent and utilities on a regular and exclusive space, the business share of phone and internet, software and subscriptions, supplies, mileage at the standard rate, the self-employed health insurance premiums, and half of your self-employment tax. Retirement contributions to a SEP-IRA or solo 401(k) reduce income tax as well. Every one of them needs a record — the deduction is not the problem, the missing receipt is.</p>
+      </details><details>
+        <summary>When are the 2026 estimated tax payments due?</summary>
+        <p>April 15, 2026, June 15, 2026, September 15, 2026 and January 15, 2027 for income earned September 1 to December 31, 2026. The January payment can be skipped if the 2026 return is filed and the balance paid by February 1, 2027. If a date falls on a weekend or holiday the payment is on time the next business day.</p>
+      </details><details>
+        <summary>How do I avoid an underpayment penalty?</summary>
+        <p>Pay in at least 90% of this year's tax or 100% of last year's total tax, whichever is smaller, spread across the four due dates — 110% of last year's tax if last year's adjusted gross income was above $150,000. Most people use the prior-year figure because it is a number they already know. Withholding from a W-2 job counts as paid evenly through the year, which is why a year-end bonus can cover a shortfall.</p>
+      </details><details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It is 2026 federal arithmetic on the number you type: the self-employment tax formula, the standard deduction, the QBI deduction at its 20% rate and the 2026 bracket table. State and local tax, credits, retirement contributions, health insurance and the QBI wage limits are not included, and those can move the answer in either direction.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The 15.3% is one line of the year</h2>
+        <p>The same profit also decides your retirement ceiling, your quarterly rhythm and what December is worth:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/side-hustle-tax/">The side hustle tax calculator</a> &mdash; a smaller profit, the same two taxes</li>
+          <li><a href="/year-end-tax/">Year-end tax moves</a> &mdash; what is still worth doing before 31 December</li>
+          <li><a href="/invoice-generator/">The invoice generator</a> &mdash; get the document that proves the income and the expense</li>
+          <li><a href="/savings-goal-calculator/">The savings goal calculator</a> &mdash; what a monthly set-aside turns into</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges, fees and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/1099-tax-calculator/">1099 tax</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 18 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function money2(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+
+  var BR = {
+    single: [[12400, .10, 0], [50400, .12, 248], [105700, .22, 5288], [201775, .24, 7402],
+             [256225, .32, 23544], [640600, .35, 31230.75], [Infinity, .37, 44042.75]],
+    mfj:    [[24800, .10, 0], [100800, .12, 496], [211400, .22, 10576], [403550, .24, 14804],
+             [512450, .32, 47088], [768700, .35, 62461.50], [Infinity, .37, 77835.50]]
+  };
+  var STD = { single: 16100, mfj: 32200 };
+  var THR = { single: 200000, mfj: 250000 };
+  var SS_CAP = 184500;
+
+  function bracketTax(taxable, status) {
+    var table = BR[status];
+    for (var i = 0; i < table.length; i++) {
+      if (taxable <= table[i][0]) return Math.max(0, taxable * table[i][1] - table[i][2]);
+    }
+    return 0;
+  }
+
+  function fed(profit, status, other, useQbi) {
+    var base = profit * 0.9235;
+    var ss = 0.124 * Math.min(base, Math.max(0, SS_CAP - other));
+    var med = 0.029 * base;
+    var add = 0.009 * Math.max(0, Math.min(base, profit + other - THR[status]));
+    var se = ss + med + add;
+    var agi = profit + other - se / 2;
+    var before = Math.max(0, agi - STD[status]);
+    var qbi = useQbi ? 0.2 * Math.min(Math.max(0, profit - se / 2), before) : 0;
+    var taxable = Math.max(0, before - qbi);
+    var it = bracketTax(taxable, status);
+    return { se: se, ss: ss, med: med, add: add, half: se / 2, agi: agi, before: before,
+             qbi: qbi, taxable: taxable, it: it };
+  }
+
+  function calc() {
+    var P = num('profit'), status = $('status').value, W = num('wages'), useQbi = $('qbi').value === '1';
+    var a = fed(P, status, W, useQbi);
+    var b = fed(0, status, W, false);
+    var gigIncomeTax = a.it - b.it;
+    var total = a.se + gigIncomeTax;
+
+    $('t-se').textContent = money(a.se);
+    $('t-ss').textContent = money(a.ss);
+    $('t-med').textContent = money(a.med);
+    $('t-add').textContent = money(a.add);
+    $('t-half').textContent = '−' + money(a.half);
+    $('t-agi').textContent = money(a.agi);
+    $('t-qbi').textContent = '−' + money(a.qbi);
+    $('t-taxable').textContent = money(a.taxable);
+    $('t-it').textContent = money(gigIncomeTax);
+    $('t-total').textContent = money(total);
+    $('t-eff').textContent = P > 0 ? (Math.round(total / P * 1000) / 10).toFixed(1) + '%' : '—';
+    $('t-net').textContent = money(Math.max(0, P - total));
+    $('t-month').textContent = money(total / 12);
+    $('t-quarter').textContent = money(total / 4);
+
+    var c = $('t-callout');
+    if (P <= 0) {
+      c.innerHTML = 'Put your net profit from Schedule C in on the left. Everything else is the 2026 formula applied to that number.';
+      return;
+    }
+    var seShare = total > 0 ? Math.round(a.se / total * 100) : 0;
+    if (a.se === 0 && total === 0) {
+      c.innerHTML = 'Below about $400 of self-employment profit there is no self-employment tax and, at this income, no income tax either.';
+      return;
+    }
+    c.innerHTML = 'On <b>' + money(P) + ' of profit</b> the self-employment tax is <b>' + money(a.se) + '</b> — ' +
+      seShare + '% of the federal bill — and it is due whether or not you owe a cent of income tax. ' +
+      'Setting aside <b>' + money(total / 12) + ' a month</b> covers the year, and the fourth instalment of ' +
+      money(total / 4) + ' is due <b>15 January 2027</b>.';
+  }
+
+  ['profit', 'status', 'wages', 'qbi'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
