@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Calculator 2026: Monthly Payment on a $350,000 Home</title>
+<meta name="description" content="A $350,000 home with 20% down at 6.5% costs $2,211 a month — $1,770 principal and interest, $292 property tax and $150 insurance. Free 2026 mortgage calculator: PMI, HOA, 15 vs 30 year, and what an extra $200 a month saves.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/mortgage-calculator/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="A $350,000 home at 6.5% is $2,211 a month">
+<meta property="og:description" content="Principal and interest, property tax, insurance, PMI and HOA in one monthly number — plus the total interest over the life of the loan and what an extra payment does.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/mortgage-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A $350,000 home at 6.5% is $2,211 a month">
+<meta name="twitter:description" content="Monthly payment breakdown, 15 vs 30 year, PMI drop-off and extra-payment savings.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mortgage Calculator (2026)",
+  "url": "https://smartspark-tools.dynv6.net/mortgage-calculator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Calculates a monthly mortgage payment with principal and interest, property tax, home insurance, PMI and HOA; total interest over the life of the loan; payoff time and interest saved with an extra monthly payment."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "Mortgage calculator", "item": "https://smartspark-tools.dynv6.net/mortgage-calculator/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the monthly payment on a $350,000 house with 20% down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At a 6.5% rate on a 30-year loan, a $350,000 home with 20% down ($70,000) borrows $280,000. Principal and interest is $1,770 a month. Adding 1% a year property tax ($292 a month) and $1,800 a year home insurance ($150 a month) gives $2,211 a month. There is no PMI at 20% down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does 10% down cost so much more than 20% down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the same $350,000 home at 6.5% for 30 years, 10% down ($35,000) borrows $315,000: $1,991 of principal and interest, plus PMI of about $131 a month at a 0.5% annual rate, plus the same $292 tax and $150 insurance — $2,564 a month against $2,211. PMI is normally charged while the loan is above 80% loan-to-value. Under the federal Homeowners Protection Act it can be cancelled at the borrower's request at 80% and must be cancelled automatically at 78%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much interest do you pay over 30 years on $280,000 at 6.5%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$357,125 of interest on a $280,000 loan at 6.5% over 30 years — 128% of what was borrowed — for $637,125 in total principal and interest. The same loan at the same rate is $221,025 of interest over 20 years and $159,038 over 15 years, because the payment is higher but the balance is paid down far faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an extra $200 a month save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the $280,000 30-year loan at 6.5%, adding $200 a month to the principal and interest payment pays the loan off in 273 months (22 years 9 months) instead of 360, cutting the interest from $357,125 to $255,841 — a saving of $101,283 and 87 monthly payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the monthly mortgage payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Principal and interest uses the amortisation formula M = P × r(1+r)^n / ((1+r)^n − 1), where P is the loan amount, r is the annual rate divided by 12 and 100, and n is the number of monthly payments. Property tax and insurance are annual amounts divided by 12 (the escrow portion), PMI is a percentage of the loan per year while the loan is above 80% of the home value, and HOA dues are entered as a monthly amount. The calculator adds those four numbers to principal and interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a mortgage quote or financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is arithmetic on the numbers you type and does not include closing costs, prepaid interest, points, lender fees or mortgage insurance rules that differ by lender and state. Your rate depends on the lender, credit, down payment, property type and loan term. Compare actual Loan Estimates from lenders before deciding."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .bcrumb { font-size: .78rem; color: var(--muted); padding-top: 1rem; }
+  .bcrumb a:hover { color: var(--accent-deep); }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.05rem; letter-spacing: -.02em; }
+  .note { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+  .kv div span:first-child em { display: block; font-style: normal; font-size: .72rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin-top: .4rem; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  .data-table th, .data-table td { text-align: right; padding: .42rem .5rem; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .data-table th:first-child, .data-table td:first-child { text-align: left; }
+  .data-table thead th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .picks-note { margin-top: 1rem; max-width: 72ch; }
+  .fine { font-size: .74rem; color: var(--muted); line-height: 1.5; }
+  .playbook-buy { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem; }
+  .playbook-buy .price { display: block; font-family: var(--display); font-size: 2rem; letter-spacing: -.03em; }
+  .playbook-buy small { display: block; font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+  @media (max-width: 960px) { .hero-facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .hero-facts { grid-template-columns: 1fr; } }
+  .field select {
+    width: 100%; font: inherit; font-size: .95rem; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: .62rem .7rem;
+    outline: 0; cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+</style>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/year-end-tax/">Year-end tax</a>
+      <a href="/side-hustle-tax/">Side hustle</a>
+      <a href="/invoice-generator/">Invoice</a>
+      <a href="/auto-loan-calculator/">Auto loan</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / Mortgage</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">2026 mortgage payment · principal, interest, tax, insurance</p>
+      <h1>A $350,000 home at 6.5% is <em>$2,211 a month</em> — only $1,770 of it goes to the bank.</h1>
+      <p class="hero-lead">The principal-and-interest payment is the one every mortgage ad quotes. The other <strong>$442</strong> — property tax, home insurance, and PMI if you put less than 20% down — is what quietly decides whether the house fits. Put your price, down payment and rate in below and see the whole monthly number, the total interest over the life of the loan, and what an extra $200 a month does to the finish line.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calculator">Calculate my payment
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#terms">15 vs 30 years</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Nothing leaves your browser</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Any rate, any term</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Updated 19 Dec 2026</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>Payment on a $280,000 loan</span><b class="mono">$1,770</b></div><div><span>Interest over 30 years</span><b class="mono">$357,125</b></div><div><span>+$200 a month saves</span><b class="mono">$101,283</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Mortgage payment at a glance">
+      <p class="eyebrow" style="margin-bottom:.7rem">$350,000 home · 20% down · 30 years · 6.5%</p>
+      <div class="row"><span>Principal &amp; interest</span><b>$1,770</b></div><div class="row"><span>Property tax (1% a year)</span><b>$292</b></div><div class="row"><span>Home insurance ($1,800 a year)</span><b>$150</b></div><div class="row"><span>PMI (at 20% down)</span><b>$0</b></div><div class="row"><span>HOA</span><b>$0</b></div>
+      <div class="big"><span>All-in monthly payment</span><strong class="mono">$2,211</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">The loan is $280,000 and the interest over 30 years is <b class="mono" style="color:var(--ink)">$357,125</b> — more than the loan itself. At 10% down the same house is $2,564 a month. Your rate is yours to enter: it is the number that moves everything.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="calculator" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the calculator</p>
+      <h2>Price, down payment, rate — the whole payment</h2>
+      <p>Principal and interest is standard amortisation. Property tax and home insurance are the escrow amounts a lender collects monthly (annual ÷ 12). PMI is applied only when the down payment is under 20% of the price, at the annual rate you enter. Change any number and the result follows.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>Monthly mortgage payment calculator</h3>
+          <p>All figures are estimates from the numbers you type. Closing costs, points and lender fees are not included.</p>
+        </div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-inputs">
+          <div class="field">
+            <label for="price">Home price<small>purchase price</small></label>
+            <div class="input"><span class="pre">$</span><input id="price" type="number" value="350000" min="0" max="50000000" step="5000" aria-label="home price"></div>
+          </div>
+          <div class="field">
+            <label for="down">Down payment<small>cash you pay up front</small></label>
+            <div class="input"><span class="pre">$</span><input id="down" type="number" value="70000" min="0" max="50000000" step="1000" aria-label="down payment"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Interest rate (APR)<small>enter the rate your lender offers</small></label>
+            <div class="input"><span class="pre">%</span><input id="rate" type="number" value="6.5" min="0" max="30" step="0.05" aria-label="interest rate"></div>
+          </div>
+          <div class="field">
+            <label for="term">Loan term<small>years</small></label>
+            <select id="term" aria-label="loan term">
+              <option value="30" selected>30 years — 360 payments</option>
+              <option value="20">20 years — 240 payments</option>
+              <option value="15">15 years — 180 payments</option>
+              <option value="10">10 years — 120 payments</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taxpct">Property tax<small>% of home value per year</small></label>
+            <div class="input"><span class="pre">%</span><input id="taxpct" type="number" value="1" min="0" max="10" step="0.05" aria-label="annual property tax percent"></div>
+          </div>
+          <div class="field">
+            <label for="ins">Home insurance<small>$ per year</small></label>
+            <div class="input"><span class="pre">$</span><input id="ins" type="number" value="1800" min="0" max="100000" step="100" aria-label="annual home insurance"></div>
+          </div>
+          <div class="field">
+            <label for="pmi">PMI rate<small>% of loan per year — only if down payment is under 20%</small></label>
+            <div class="input"><span class="pre">%</span><input id="pmi" type="number" value="0.5" min="0" max="5" step="0.05" aria-label="PMI annual rate"></div>
+          </div>
+          <div class="field">
+            <label for="hoa">HOA dues<small>$ per month, 0 if none</small></label>
+            <div class="input"><span class="pre">$</span><input id="hoa" type="number" value="0" min="0" max="10000" step="10" aria-label="monthly HOA dues"></div>
+          </div>
+          <div class="field">
+            <label for="extra">Extra monthly payment<small>optional, straight to principal</small></label>
+            <div class="input"><span class="pre">$</span><input id="extra" type="number" value="0" min="0" max="50000" step="50" aria-label="extra monthly payment"></div>
+          </div>
+        </div>
+        <div class="tool-out">
+          <div class="result-main">
+            <span class="lbl">All-in monthly payment</span>
+            <span class="val mono" id="t-total">&mdash;</span>
+          </div>
+          <div class="kv">
+            <div><span>Principal &amp; interest<em>the amortised loan payment</em></span><span class="mono" id="t-pi">&mdash;</span></div>
+            <div><span>Property tax<em>monthly escrow share</em></span><span class="mono" id="t-tax">&mdash;</span></div>
+            <div><span>Home insurance<em>monthly escrow share</em></span><span class="mono" id="t-ins">&mdash;</span></div>
+            <div><span>PMI<em>only when down payment is under 20%</em></span><span class="mono" id="t-pmi">&mdash;</span></div>
+            <div><span>HOA dues</span><span class="mono" id="t-hoa">&mdash;</span></div>
+            <div><span>Loan amount<em>price − down payment</em></span><span class="mono" id="t-loan">&mdash;</span></div>
+            <div><span>Total interest over the life of the loan</span><span class="mono" id="t-interest">&mdash;</span></div>
+            <div><span>Total cost — down + loan + interest + escrow/HOA<em>excludes closing costs</em></span><span class="mono" id="t-cost">&mdash;</span></div>
+            <div><span>Payoff time</span><span class="mono" id="t-payoff">&mdash;</span></div>
+            <div><span>Interest saved with the extra payment</span><span class="mono" id="t-save">&mdash;</span></div>
+            <div><span>Payments saved with the extra payment</span><span class="mono" id="t-savemon">&mdash;</span></div>
+          </div>
+          <div class="callout" id="t-callout">On a $350,000 home with 20% down, the loan is $280,000 and principal and interest is <b>$1,770</b> a month at 6.5%. Property tax and insurance add $442, so the all-in payment is <b>$2,211</b>. Interest over 30 years is $357,125.</div>
+        </div>
+      </div>
+    </article>
+    <p class="note">The rate is an input, not a quote — this page does not claim today's average rate. Closing costs (typically 2–5% of the price), prepaid interest, points and lender fees are not in the monthly figure. Property tax and insurance are estimates: your county assessor and insurer set the real numbers, and the escrow amount can change every year.</p>
+
+    <div class="table-wrap" style="margin-top:1.4rem">
+      <table class="data-table">
+        <thead>
+          <tr><th>Year</th><th>Balance at year end</th><th>Interest paid so far</th></tr>
+        </thead>
+        <tbody id="sched">
+          <tr><td colspan="3">Enter a loan amount to see the schedule.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" id="sched-note">Balance and cumulative interest at each year end, using the payment and any extra amount above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the mechanism</p>
+      <h2>Where the monthly number comes from</h2>
+      <p>Four different things are added together. Only the first one is the loan.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Principal and interest</h3>
+        <p>The amortisation formula is M = P × r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1): P is the loan, r is the annual rate ÷ 12 ÷ 100, n is the number of payments. Early payments are mostly interest — on the $280,000 loan at 6.5%, the first month costs about $1,517 of interest and only $253 of principal.</p>
+      </div>
+      <div class="guide">
+        <h3>Escrow: tax and insurance</h3>
+        <p>Lenders usually collect property tax and home insurance monthly with the payment and hold them in escrow: annual tax ÷ 12 and annual premium ÷ 12. They are not part of the loan and do not earn any equity — they are the true monthly cost of owning the house. A reassessment after purchase can raise the tax bill in year two.</p>
+      </div>
+      <div class="guide">
+        <h3>PMI: the cost of a small down payment</h3>
+        <p>With less than 20% down, most conventional loans add private mortgage insurance at roughly 0.3–1.5% of the loan per year. It is not equity and not deductible as interest. Under the federal Homeowners Protection Act you can ask the lender to cancel it once the balance reaches 80% loan-to-value, and it must be cancelled automatically at 78% — provided payments are current.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="terms" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">rate and term</p>
+      <h2>Half a point is about $91 a month</h2>
+      <p>On a $280,000 30-year loan, the interest rate changes the payment more than any fee does. These are the same loan at five rates — no tax or insurance, principal and interest only.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Rate (30-year, $280,000)</th><th>Monthly P&amp;I</th><th>Total interest</th><th>Change vs 6.5%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>5.5%</td><td>$1,590</td><td>$292,331</td><td>−$180/mo</td></tr>
+          <tr><td>6.0%</td><td>$1,679</td><td>$324,347</td><td>−$91/mo</td></tr>
+          <tr><td><strong>6.5%</strong></td><td><strong>$1,770</strong></td><td><strong>$357,125</strong></td><td>—</td></tr>
+          <tr><td>7.0%</td><td>$1,863</td><td>$390,625</td><td>+$93/mo</td></tr>
+          <tr><td>7.5%</td><td>$1,958</td><td>$424,808</td><td>+$188/mo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A 0.5-point difference is $91–$93 a month, or $7,800–$7,900 over 30 years if nothing else changes. That is why one lender quote at 6.5% and another at 7.0% are not the same decision. Rates shown are illustrative inputs, not a forecast or an offer.</p>
+
+    <div class="section-head" style="margin-top:2.2rem">
+      <p class="eyebrow">30 vs 20 vs 15</p>
+      <h2>The shorter loan costs less — once you can pay it</h2>
+      <p>Same $280,000 at 6.5%, principal and interest only.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Term</th><th>Monthly P&amp;I</th><th>Total interest</th><th>Interest vs 30-year</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>30 years</td><td>$1,770</td><td>$357,125</td><td>—</td></tr>
+          <tr><td>20 years</td><td>$2,088</td><td>$221,025</td><td>−$136,100</td></tr>
+          <tr><td>15 years</td><td>$2,439</td><td>$159,038</td><td>−$198,087</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A 15-year payment is $669 more a month than the 30-year one and saves $198,087 of interest. If $669 is not comfortable, keeping the 30-year loan and adding $200 a month still cuts $101,283 — the calculator shows it in the extra-payment field.</p>
+
+    <div class="section-head" style="margin-top:2.2rem">
+      <p class="eyebrow">down payment</p>
+      <h2>20% down vs 10% vs 0% on the same $350,000 house</h2>
+      <p>6.5%, 30 years, 1% property tax, $1,800 insurance, PMI at 0.5% a year while the loan is above 80% of the price.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Down payment</th><th>Loan</th><th>P&amp;I</th><th>PMI</th><th>Tax + insurance</th><th>All-in monthly</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>20% — $70,000</td><td>$280,000</td><td>$1,770</td><td>$0</td><td>$442</td><td><strong>$2,211</strong></td></tr>
+          <tr><td>10% — $35,000</td><td>$315,000</td><td>$1,991</td><td>$131</td><td>$442</td><td>$2,564</td></tr>
+          <tr><td>0% — $0</td><td>$350,000</td><td>$2,212</td><td>$146</td><td>$442</td><td>$2,800</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Going from 20% to 10% down costs $353 more a month here — $139 more principal and interest, $131 of PMI, and the rest from rounding — while keeping $35,000 in your pocket. Whether that trade is worth it depends on what else that cash would do; the PMI part is the piece most buyers forget.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">how the estimate goes wrong</p>
+      <h2>Where this calculator is not your lender</h2>
+      <p>The arithmetic is standard; the inputs are yours. These are the things it cannot know.</p>
+    </div>
+    <div class="guides">
+      <div class="guide">
+        <h3>Closing costs and cash to close</h3>
+        <p>Lender fees, appraisal, title insurance, recording fees and prepaid escrow typically add 2–5% of the price on top of the down payment. A $350,000 purchase with 20% down may need $75,000–$85,000 cash at closing, not $70,000. This calculator does not include them in the monthly number or the total cost.</p>
+      </div>
+      <div class="guide">
+        <h3>Taxes change after the sale</h3>
+        <p>Property tax is often reassessed to the purchase price after a sale, so the seller's current bill can be much lower than yours will be. Check the county's assessed value and rate rather than copying the listing's tax line.</p>
+      </div>
+      <div class="guide">
+        <h3>PMI ends at 78–80% loan-to-value, and rates differ</h3>
+        <p>The calculator keeps PMI for the whole term because it does not re-check the balance each month. PMI is typically cancelled when the loan reaches 80% of the original value (request) or 78% (automatic). The 0.5% example is only an example — your lender's actual rate depends on credit, down payment and loan type, and FHA loans use a different mortgage insurance structure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="picks" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">nothing here is required for the math</p>
+      <h2>The fees around the loan are where the month leaks</h2>
+      <p>The payment is fixed for 30 years. The other money leaving the account usually is not.</p>
+    </div>
+    <div class="rec-grid">
+      <article class="rec">
+        <span class="tagline">the playbook</span>
+        <h3>Money Traps — $6.99</h3>
+        <p>The recurring charges, fees and quiet price increases that eat a month, with the order to fix them in.</p>
+        <span class="price">Gumroad · PDF · ours</span>
+        <a href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">See it on Gumroad &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">one folder, one year</span>
+        <h3>Home budget planner</h3>
+        <p>A paper planner that keeps the mortgage, tax and insurance bills in one place still beats an app you stop opening.</p>
+        <span class="price">Amazon search · prices vary</span>
+        <a href="https://www.amazon.com/s?k=home+budget+planner+notebook&tag=smartspark20-20" target="_blank" rel="sponsored noopener">Search on Amazon &nearr;</a>
+      </article>
+      <article class="rec">
+        <span class="tagline">the other payment</span>
+        <h3>Credit card interest calculator</h3>
+        <p>What a carried balance costs this month, and the payment that ends it — the debt that competes with a mortgage.</p>
+        <span class="price">ours · free · no sign-up</span>
+        <a href="/credit-card-interest-calculator/">Open the calculator &nearr;</a>
+      </article>
+    </div>
+    <p class="fine picks-note">Prices, ratings and availability are the sellers' and change without notice. The Amazon and Gumroad links marked above are affiliate or own-product links: a purchase may earn a commission at no extra cost to you, and the price you pay is unchanged. Nothing listed here is needed for the calculator above.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">faq</p>
+      <h2>Reasonable questions</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What is the monthly payment on a $350,000 house with 20% down?</summary>
+        <p>At a 6.5% rate on a 30-year loan, a $350,000 home with 20% down ($70,000) borrows $280,000. Principal and interest is $1,770 a month. Adding 1% a year property tax ($292 a month) and $1,800 a year home insurance ($150 a month) gives $2,211 a month. There is no PMI at 20% down.</p>
+      </details><details>
+        <summary>Why does 10% down cost so much more than 20% down?</summary>
+        <p>On the same $350,000 home at 6.5% for 30 years, 10% down ($35,000) borrows $315,000: $1,991 of principal and interest, plus PMI of about $131 a month at a 0.5% annual rate, plus the same $292 tax and $150 insurance — $2,564 a month against $2,211. PMI is normally charged while the loan is above 80% loan-to-value. Under the federal Homeowners Protection Act it can be cancelled at the borrower's request at 80% and must be cancelled automatically at 78%.</p>
+      </details><details>
+        <summary>How much interest do you pay over 30 years on $280,000 at 6.5%?</summary>
+        <p>$357,125 of interest on a $280,000 loan at 6.5% over 30 years — 128% of what was borrowed — for $637,125 in total principal and interest. The same loan at the same rate is $221,025 of interest over 20 years and $159,038 over 15 years, because the payment is higher but the balance is paid down far faster.</p>
+      </details><details>
+        <summary>How much does an extra $200 a month save?</summary>
+        <p>On the $280,000 30-year loan at 6.5%, adding $200 a month to the principal and interest payment pays the loan off in 273 months (22 years 9 months) instead of 360, cutting the interest from $357,125 to $255,841 — a saving of $101,283 and 87 monthly payments.</p>
+      </details><details>
+        <summary>How is the monthly mortgage payment calculated?</summary>
+        <p>Principal and interest uses the amortisation formula M = P × r(1+r)^n / ((1+r)^n − 1), where P is the loan amount, r is the annual rate divided by 12 and 100, and n is the number of monthly payments. Property tax and insurance are annual amounts divided by 12 (the escrow portion), PMI is a percentage of the loan per year while the loan is above 80% of the home value, and HOA dues are entered as a monthly amount. The calculator adds those four numbers to principal and interest.</p>
+      </details><details>
+        <summary>Is this a mortgage quote or financial advice?</summary>
+        <p>No. It is arithmetic on the numbers you type and does not include closing costs, prepaid interest, points, lender fees or mortgage insurance rules that differ by lender and state. Your rate depends on the lender, credit, down payment, property type and loan term. Compare actual Loan Estimates from lenders before deciding.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>The house payment is one line of the month</h2>
+        <p>The same budget also decides how fast the other debt goes, and what an extra payment is worth:</p>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/auto-loan-calculator/">The auto loan calculator</a> &mdash; the other five-year payment people shop by the month</li>
+          <li><a href="/debt-consolidation-calculator/">Debt consolidation calculator</a> &mdash; a card balance against a fixed loan offer</li>
+          <li><a href="/annual-fee-worth-it/">Is the annual fee worth it?</a> &mdash; the card perks that only pay if you use them</li>
+          <li><a href="/emergency-fund-calculator/">Emergency fund calculator</a> &mdash; months of mortgage cover before you need it</li>
+        </ul>
+      </div>
+      <div class="playbook-buy">
+        <span class="eyebrow">the playbook</span>
+        <span class="price">$6.99</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 .8rem">Money Traps: the recurring charges, fees and quiet price increases, with the order to fix them in.</p>
+        <a class="btn btn-primary" href="https://tehygh2.gumroad.com/l/money-traps-playbook" target="_blank" rel="sponsored noopener">Get it on Gumroad &nearr;</a>
+        <small>Instant download &middot; PDF &middot; sold on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free money calculators for people who would rather see the number than read a 40-page personal finance book. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/mortgage-calculator/">Mortgage</a><a href="/auto-loan-calculator/">Auto loan</a><a href="/1099-tax-calculator/">1099 tax</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a>
+        <a href="https://www.instagram.com/smartspark.daily/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@smartspark_daily" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@smartspark.daily" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Educational estimates only, not financial, tax or investment advice. The inputs are yours; rates, rules and prices belong to the institutions and sellers that set them. Some links are affiliate links.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 19 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+  function num(id) { var el = $(id); if (!el) return 0; var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function money0(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function pmt(P, r, n) {
+    if (n <= 0) return 0;
+    if (r === 0) return P / n;
+    var f = Math.pow(1 + r, n);
+    return P * r * f / (f - 1);
+  }
+
+  function run(P, r, n, base, extra) {
+    var bal = P, totalInt = 0, months = 0, marks = {};
+    while (bal > 0.005 && months < Math.max(n, 1) * 2 + 600) {
+      var interest = bal * r;
+      var principal = base + extra - interest;
+      if (principal <= 0) break;
+      if (principal > bal) principal = bal;
+      bal -= principal;
+      totalInt += interest;
+      months++;
+      if ([12, 60, 120, 180, 240, 300, 360].indexOf(months) >= 0) {
+        marks[months] = { bal: bal, int: totalInt };
+      }
+      if (months >= n && extra === 0) break;
+    }
+    return { months: months, totalInt: totalInt, marks: marks };
+  }
+
+  function fmtMonths(m) {
+    var y = Math.floor(m / 12), mo = m % 12;
+    if (y === 0) return mo + (mo === 1 ? ' month' : ' months');
+    return y + (y === 1 ? ' yr' : ' yrs') + (mo ? ' ' + mo + ' mo' : '');
+  }
+
+  function calc() {
+    var price = num('price'), down = num('down'), rate = num('rate'), term = parseInt($('term').value, 10) || 30;
+    var taxpct = num('taxpct'), insYr = num('ins'), pmiRate = num('pmi'), hoa = num('hoa'), extra = num('extra');
+    var loan = Math.max(0, price - down);
+    if (down > price) loan = 0;
+    var r = rate / 100 / 12, n = term * 12;
+    var pi = pmt(loan, r, n);
+    var taxM = price * taxpct / 100 / 12;
+    var insM = insYr / 12;
+    var pmiM = (price > 0 && down / price < 0.2) ? loan * pmiRate / 100 / 12 : 0;
+    var total = pi + taxM + insM + pmiM + hoa;
+    var baseInt = pi * n - loan;
+    var res = run(loan, r, n, pi, extra);
+    var extraInt = extra > 0 ? res.totalInt : baseInt;
+    var payoffMonths = extra > 0 ? res.months : n;
+    var cost = down + (extra > 0 ? res.totalInt + loan : baseInt + loan) + (taxM + insM + pmiM + hoa) * payoffMonths;
+
+    $('t-total').textContent = money0(total);
+    $('t-pi').textContent = money0(pi);
+    $('t-tax').textContent = money0(taxM);
+    $('t-ins').textContent = money0(insM);
+    $('t-pmi').textContent = pmiM > 0 ? money0(pmiM) : '$0';
+    $('t-hoa').textContent = money0(hoa);
+    $('t-loan').textContent = money0(loan);
+    $('t-interest').textContent = money0(extraInt);
+    $('t-cost').textContent = money0(cost);
+    $('t-payoff').textContent = fmtMonths(payoffMonths);
+
+    if (extra > 0) {
+      $('t-save').textContent = money0(Math.max(0, baseInt - res.totalInt));
+      $('t-savemon').textContent = Math.max(0, n - res.months) + ' payments';
+    } else {
+      $('t-save').textContent = '—';
+      $('t-savemon').textContent = '—';
+    }
+
+    // schedule table
+    var tb = $('sched');
+    var rows = [];
+    var checkpoints = [12, 60, 120, 180, 240, 300, 360].filter(function (m) { return m <= n; });
+    if (checkpoints.indexOf(n) < 0) checkpoints.push(n);
+    for (var i = 0; i < checkpoints.length; i++) {
+      var m = checkpoints[i];
+      if (m > payoffMonths || (m === payoffMonths && res.marks[m] === undefined && extra > 0)) {
+        rows.push('<tr><td>Year ' + (m / 12) + '</td><td colspan="2">Paid off in ' + fmtMonths(payoffMonths) + '</td></tr>');
+      } else {
+        var mk = res.marks[m];
+        if (!mk) {
+          // compute mark for the final month when payoff is exact
+          if (m === payoffMonths) { rows.push('<tr><td>Year ' + (m / 12) + '</td><td>$0</td><td>' + money0(res.totalInt) + '</td></tr>'); }
+          continue;
+        }
+        rows.push('<tr><td>Year ' + (m / 12) + '</td><td>' + money0(Math.max(0, mk.bal)) + '</td><td>' + money0(mk.int) + '</td></tr>');
+      }
+    }
+    tb.innerHTML = rows.join('');
+
+    var c = $('t-callout');
+    if (loan <= 0 && price > 0) {
+      c.innerHTML = 'With that down payment there is no loan — the monthly figure is the property tax and insurance only.';
+      return;
+    }
+    if (price <= 0 || loan <= 0) {
+      c.innerHTML = 'Enter a home price and a down payment smaller than the price to see the payment.';
+      return;
+    }
+    var extraTxt = '';
+    if (extra > 0) {
+      extraTxt = ' Adding <b>' + money0(extra) + ' a month</b> pays the loan off in <b>' + fmtMonths(res.months) +
+        '</b> instead of ' + fmtMonths(n) + ' and saves <b>' + money0(Math.max(0, baseInt - res.totalInt)) + '</b> of interest.';
+    }
+    c.innerHTML = 'On a <b>' + money0(price) + ' home</b> with ' + money0(down) + ' down, the loan is <b>' + money0(loan) +
+      '</b> and principal and interest is <b>' + money0(pi) + '</b> a month at ' + (Math.round(rate * 100) / 100) + '%.' +
+      (pmiM > 0 ? ' PMI adds ' + money0(pmiM) + ' a month because the down payment is under 20%.' : '') +
+      ' All-in, that is <b>' + money0(total) + ' a month</b>. Interest over ' + term + ' years is <b>' + money0(baseInt) + '</b>.' + extraTxt;
+  }
+
+  ['price', 'down', 'rate', 'term', 'taxpct', 'ins', 'pmi', 'hoa', 'extra'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
