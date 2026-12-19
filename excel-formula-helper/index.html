@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 수식 생성기 — 사장님·직장인 필수 수식·자동화 무료 도구 | SmartSpark Tools</title>
+<meta name="description" content="조건 합계 SUMIFS, 값 찾기 XLOOKUP, 중복 제거 UNIQUE, 이번 달 합계, 부가세 분리, 근무일수까지 — 상황을 고르면 쓸 수 있는 엑셀 수식을 만들어 원클릭으로 복사하는 무료 도구. 가입 없음, 브라우저에서만 동작.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/excel-formula-helper/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="엑셀 수식 생성기 — 골라서 복사하는 필수 수식 14종">
+<meta property="og:description" content="상황을 고르고 범위만 넣으면 SUMIFS·XLOOKUP·UNIQUE·NETWORKDAYS·부가세 분리 수식이 완성됩니다. 복사해서 엑셀에 붙여넣기만 하세요.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/excel-formula-helper/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엑셀 수식 생성기 — 골라서 복사하는 필수 수식 14종">
+<meta name="twitter:description" content="조건 합계, 값 찾기, 중복 제거, 이번 달 합계, 부가세 분리까지. 상황을 고르면 수식이 완성됩니다. 무료, 가입 없음.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "엑셀 수식 생성기",
+  "url": "https://smartspark-tools.dynv6.net/excel-formula-helper/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "사장님과 직장인이 자주 쓰는 엑셀 수식(SUMIFS, COUNTIFS, XLOOKUP, UNIQUE, TEXTJOIN, NETWORKDAYS, DATEDIF, EOMONTH, 부가세 분리 등)을 범위만 넣어 만들고 복사하는 무료 한국어 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "SmartSpark Tools", "item": "https://smartspark-tools.dynv6.net/" },
+    { "@type": "ListItem", "position": 2, "name": "엑셀 수식 생성기", "item": "https://smartspark-tools.dynv6.net/excel-formula-helper/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한국어 엑셀에서도 SUMIFS, XLOOKUP 같은 영문 함수가 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 한국어 엑셀도 내부적으로는 영문 함수 이름을 쓰기 때문에 SUMIFS, XLOOKUP처럼 영문으로 입력하고 Enter를 누르면 수식이 그대로 인식됩니다. 한글 함수 이름이 편하면 수식 입력줄에서 자동완성으로 바꿔 써도 결과는 같습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "XLOOKUP이 내 엑셀에서 #NAME? 오류가 나요.",
+      "acceptedAnswer": { "@type": "Answer", "text": "XLOOKUP은 Excel 365와 2021 이상에서만 동작합니다. 2019 이하 버전이나 오래된 한컴오피스 셀에서는 VLOOKUP으로 바꿔야 합니다. 이 페이지의 값 찾기 항목 아래에 있는 VLOOKUP 대체 수식을 그대로 쓰면 됩니다. VLOOKUP은 찾는 값이 표의 첫 열에 있고, 반환 열 번호를 직접 세어 넣어야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "범위는 어떻게 적어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A2:D100처럼 시작 셀과 끝 셀을 콜론(:)으로 잇습니다. 다른 시트를 가리킬 때는 거래처!C2:C100처럼 시트 이름 뒤에 느낌표를 붙입니다. 시트 이름에 공백이 있으면 '매출 장부'!C2:C100처럼 작은따옴표로 감싸세요. 칸 전체를 잡으려면 C:C처럼 열 전체를 적어도 되지만, 계산이 느려질 수 있어 실제 데이터가 있는 범위로 잡는 편이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "조건에 글자를 넣을 때 따옴표가 필요한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "조건 칸에 글자(예: 김철수)를 넣으면 도구가 자동으로 큰따옴표를 붙여 줍니다. 셀에 들어 있는 값을 그대로 조건으로 쓰고 싶으면 A2처럼 셀 주소를 적으세요. 부등호 조건은 \">=1000\"처럼 따옴표 안에 부등호를 넣고, 날짜를 이번 달과 비교할 때는 \">=\"&EOMONTH(TODAY(),-1)+1처럼 &로 이어 붙입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "복사한 수식을 붙여넣었더니 계산되지 않고 글자로 남아요.",
+      "acceptedAnswer": { "@type": "Answer", "text": "셀 서식이 텍스트로 되어 있거나 수식 앞에 공백이 붙었을 때 생기는 일입니다. 셀 서식을 일반으로 바꾸고, 수식이 =로 시작하는지 확인한 뒤 셀을 두 번 클릭해 Enter로 다시 확정하세요. 또는 붙여넣기 옵션에서 수식으로 붙여넣기를 고르면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내용이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 수식은 이 브라우저 탭 안에서만 만들어지고, 범위나 조건으로 적은 값은 어디에도 저장되거나 전송되지 않습니다. 새로고침하면 입력 칸은 비워집니다." }
+    }
+  ]
+}
+</script>
+<style>
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.4rem; }
+  .hero-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; }
+  .hero-facts span { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .hero-facts b { font-family: var(--display); font-size: 1.02rem; letter-spacing: -.02em; }
+  .ex-wrap { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1.2rem; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+  .ex-chip { padding: .55rem .9rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; text-align: left; }
+  .ex-chip:hover { border-color: var(--accent); }
+  .ex-chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .ex-chip small { display: block; font-weight: 400; font-size: .7rem; opacity: .75; }
+  .ex-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+  .ex-field { margin: 0; }
+  .ex-field label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); margin-bottom: .3rem; }
+  .ex-field input { width: 100%; min-width: 0; font: inherit; font-size: .92rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .65rem; }
+  .ex-field input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .ex-field.ex-wide { grid-column: 1 / -1; }
+  .ex-out { margin-top: 1.1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card-2); overflow: hidden; }
+  .ex-out-head { display: flex; justify-content: space-between; align-items: center; gap: .7rem; padding: .6rem .9rem; border-bottom: 1px solid var(--line); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .ex-formula { margin: 0; padding: .9rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.65; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .ex-formula + .ex-formula { border-top: 1px dashed var(--line); }
+  .ex-copy { flex: 0 0 auto; }
+  .ex-note { margin: .7rem 0 0; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+  .ex-alt { margin: .5rem 0 0; font-size: .8rem; color: var(--muted); }
+  .ex-alt code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+  .ex-msg { margin-left: .5rem; font-size: .8rem; color: var(--accent-deep); }
+  .ex-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+  .ex-step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; }
+  .ex-step b { display: block; font-family: var(--display); font-size: 1.02rem; margin-bottom: .3rem; }
+  .ex-step p { font-size: .86rem; color: var(--muted); margin: 0; line-height: 1.6; }
+  .ex-step code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; color: var(--ink); }
+  .ex-faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: .9rem 1.1rem; margin-bottom: .6rem; }
+  .ex-faq summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
+  .ex-faq details p { margin: .6rem 0 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.7; }
+  @media (max-width: 760px) {
+    .ex-wrap { grid-template-columns: 1fr; }
+    .ex-chips { gap: .4rem; }
+    .ex-chip { font-size: .8rem; padding: .5rem .75rem; }
+    .ex-fields { grid-template-columns: 1fr; }
+    .ex-steps { grid-template-columns: 1fr; }
+    .hero-facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">수식 만들기로 바로 가기</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/image-compressor/">Image compressor</a>
+      <a href="/invoice-generator/">Invoice</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / 엑셀 수식 생성기</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">excel · 사장님·직장인 필수 수식</p>
+      <h1>엑셀 수식, 이제 검색하지 말고 <em>골라서 복사</em>하세요.</h1>
+      <p class="hero-lead">합계 하나 구하려고 검색하고, 괄호 위치 틀려서 다시 찾고 — 그 시간이 아까워서 만들었습니다. 매출 정리, 거래처별 합계, 이번 달 매출, 부가세 분리, 근무일수, 이름 궁합까지 상황을 고르고 범위만 적으면 쓸 수 있는 수식이 완성됩니다. 복사 버튼 한 번으로 끝.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">수식 만들기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#faq">자주 묻는 질문</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 14가지 실무 수식</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 원클릭 복사</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 한국어 엑셀 기준</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>조건 합계</span><b>SUMIFS</b></div>
+        <div><span>값 찾기</span><b>XLOOKUP</b></div>
+        <div><span>중복 정리</span><b>UNIQUE</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="이 도구로 만드는 수식">
+      <p class="eyebrow" style="margin-bottom:.7rem">이런 수식이 바로 나옵니다</p>
+      <div class="row"><span>거래처별 합계</span><b>SUMIFS</b></div>
+      <div class="row"><span>다른 시트에서 단가 찾기</span><b>XLOOKUP</b></div>
+      <div class="row"><span>이번 달 매출만</span><b>EOMONTH</b></div>
+      <div class="row"><span>명단에 있는지 확인</span><b>COUNTIF</b></div>
+      <div class="row"><span>부가세 분리</span><b>ROUND / 1.1</b></div>
+      <div class="big"><span>복사 버튼</span><strong class="mono">한 번에</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">범위와 조건으로 적은 값은 이 브라우저 탭 밖으로 나가지 않습니다. 수식만 복사해서 엑셀이나 한셀에 붙여넣으면 됩니다.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the generator</p>
+      <h2>상황을 고르고 범위만 적으세요</h2>
+      <p>수식이 들어갈 셀 위치에 맞춰 범위를 적으면 아래 수식이 실시간으로 바뀝니다. 회색 예시처럼 적혀 있으니 내 표에 맞게 고치기만 하면 됩니다.</p>
+    </div>
+
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9671;</span>
+        <div>
+          <h3>엑셀 수식 생성기</h3>
+          <p>자주 쓰는 업무 수식 14가지. 항목을 고르고, 범위와 조건을 바꾸면 수식이 바로 완성됩니다.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="ex-chips" id="ex-chips" role="tablist" aria-label="수식 항목"></div>
+        <div class="ex-fields" id="ex-fields"></div>
+        <div class="ex-out" aria-live="polite">
+          <div class="ex-out-head">
+            <span>완성된 수식</span>
+            <button class="btn-sm primary ex-copy" id="ex-copy" type="button">복사</button>
+            <span class="ex-msg" id="ex-msg" role="status"></span>
+          </div>
+          <pre class="ex-formula" id="ex-formula"></pre>
+          <pre class="ex-formula" id="ex-formula2" hidden></pre>
+        </div>
+        <p class="ex-note" id="ex-note"></p>
+        <p class="ex-alt" id="ex-alt" hidden></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이렇게 쓰세요</p>
+      <h2>세 단계면 수식이 저절로 들어갑니다</h2>
+    </div>
+    <div class="ex-steps">
+      <div class="ex-step">
+        <b>1. 결과가 나올 셀을 클릭</b>
+        <p>합계를 보여주고 싶은 빈 칸에 커서를 둔 채로 <code>=</code>부터 시작하면 실수가 줄어듭니다.</p>
+      </div>
+      <div class="ex-step">
+        <b>2. 여기서 수식을 만들고 복사</b>
+        <p>범위(<code>D2:D100</code>)와 조건(<code>김철수</code>)을 넣고 복사 버튼을 누릅니다.</p>
+      </div>
+      <div class="ex-step">
+        <b>3. 엑셀에 붙여넣고 Enter</b>
+        <p>셀 서식이 텍스트가 아닌 일반 상태인지 확인하세요. 붙여넣은 뒤 Enter를 눌러야 계산됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">수식 읽는 법</p>
+      <h2>자주 틀리는 부분만 짚어 드립니다</h2>
+      <p>수식을 외울 필요는 없지만, 오류가 났을 때 어디를 봐야 하는지는 알아 두면 좋습니다.</p>
+    </div>
+    <div class="ex-faq">
+      <details open>
+        <summary>범위와 조건은 쉼표(,)로 나눕니다</summary>
+        <p>SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2 …) 순서입니다. 합계 범위가 항상 맨 앞이고, 그 뒤로 조건 범위와 조건이 한 쌍씩 이어집니다. 순서를 바꾸면 엉뚱한 숫자가 나옵니다.</p>
+      </details>
+      <details>
+        <summary>글자 조건은 큰따옴표, 셀 조건은 그대로</summary>
+        <p>"김철수"처럼 글자를 조건으로 쓸 때는 따옴표가 필요합니다. 이 도구는 입력한 글자에 따옴표를 자동으로 붙여 줍니다. A2처럼 셀 주소를 넣으면 그 칸의 값을 조건으로 씁니다.</p>
+      </details>
+      <details>
+        <summary>다른 시트는 시트이름!범위로 적습니다</summary>
+        <p>거래처 시트의 C열이면 거래처!C2:C100입니다. 시트 이름에 띄어쓰기가 있으면 '매출 장부'!C2:C100처럼 작은따옴표로 감싸세요.</p>
+      </details>
+      <details>
+        <summary>#NAME?, #N/A, #VALUE! 세 가지만 기억하세요</summary>
+        <p>#NAME?은 함수 이름이나 버전 문제(XLOOKUP은 Excel 365·2021 이상), #N/A는 찾는 값이 표에 없을 때, #VALUE!는 숫자 칸에 글자가 섞였을 때 주로 납니다. 찾기 수식은 IFERROR로 감싸면 오류 대신 빈칸이나 0을 보여줄 수 있습니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">사장님 엑셀 자동화</p>
+        <h2>수식 하나하나 찾는 시간을 아끼고 싶다면</h2>
+        <p>매출 정리, 거래처별 집계, 급여·부가세 계산처럼 매달 반복하는 시트를 템플릿으로 만들어 두면 수식을 다시 만들 일이 줄어듭니다. SmartSpark 스토어에서 실무용 문서와 자동화 팩을 받아볼 수 있습니다.</p>
+        <ul>
+          <li>매달 반복하는 표 정리 — 한 번 만들어 두고 복사해서 쓰는 방식</li>
+          <li>조건 합계·찾기·부가세 분리처럼 이 페이지의 수식을 조합한 예제</li>
+          <li>엑셀을 잘 몰라도 칸만 바꿔 쓰는 초보자용 구성</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">Gumroad에서 즉시 다운로드 · 가격과 환불은 Gumroad 정책을 따릅니다.</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">스마트스파크 스토어</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh2.gumroad.com/" target="_blank" rel="sponsored noopener">엑셀 자동화 팩 보기 &nearr;</a>
+        <small>Instant download on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ex-faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details>
+      <summary>한국어 엑셀에서도 SUMIFS, XLOOKUP 같은 영문 함수가 되나요?</summary>
+      <p>됩니다. 한국어 엑셀도 내부적으로는 영문 함수 이름을 쓰기 때문에 SUMIFS, XLOOKUP처럼 영문으로 입력하고 Enter를 누르면 수식이 그대로 인식됩니다. 한글 함수 이름이 편하면 수식 입력줄에서 자동완성으로 바꿔 써도 결과는 같습니다.</p>
+    </details>
+    <details>
+      <summary>XLOOKUP이 내 엑셀에서 #NAME? 오류가 나요.</summary>
+      <p>XLOOKUP은 Excel 365와 2021 이상에서만 동작합니다. 2019 이하 버전에서는 VLOOKUP으로 바꿔야 합니다. 이 페이지의 값 찾기 항목 아래에 있는 VLOOKUP 대체 수식을 그대로 쓰면 됩니다. VLOOKUP은 찾는 값이 표의 첫 열에 있고, 반환 열 번호를 직접 세어 넣어야 합니다.</p>
+    </details>
+    <details>
+      <summary>범위는 어떻게 적어야 하나요?</summary>
+      <p>A2:D100처럼 시작 셀과 끝 셀을 콜론(:)으로 잇습니다. 다른 시트를 가리킬 때는 거래처!C2:C100처럼 시트 이름 뒤에 느낌표를 붙입니다. 시트 이름에 공백이 있으면 '매출 장부'!C2:C100처럼 작은따옴표로 감싸세요. 열 전체(C:C)도 되지만 계산이 느려질 수 있어 실제 데이터 범위로 잡는 편이 좋습니다.</p>
+    </details>
+    <details>
+      <summary>조건에 글자를 넣을 때 따옴표가 필요한가요?</summary>
+      <p>조건 칸에 글자(예: 김철수)를 넣으면 도구가 자동으로 큰따옴표를 붙여 줍니다. 셀에 들어 있는 값을 그대로 조건으로 쓰고 싶으면 A2처럼 셀 주소를 적으세요. 부등호 조건은 &quot;&gt;=1000&quot;처럼 따옴표 안에 부등호를 넣고, 날짜를 이번 달과 비교할 때는 &quot;&gt;=&quot;&amp;EOMONTH(TODAY(),-1)+1처럼 &amp;로 이어 붙입니다.</p>
+    </details>
+    <details>
+      <summary>복사한 수식을 붙여넣었더니 계산되지 않고 글자로 남아요.</summary>
+      <p>셀 서식이 텍스트로 되어 있거나 수식 앞에 공백이 붙었을 때 생기는 일입니다. 셀 서식을 일반으로 바꾸고, 수식이 =로 시작하는지 확인한 뒤 셀을 두 번 클릭해 Enter로 다시 확정하세요. 또는 붙여넣기 옵션에서 수식으로 붙여넣기를 고르면 됩니다.</p>
+    </details>
+    <details>
+      <summary>입력한 내용이 서버로 전송되나요?</summary>
+      <p>아니요. 수식은 이 브라우저 탭 안에서만 만들어지고, 범위나 조건으로 적은 값은 어디에도 저장되거나 전송되지 않습니다. 새로고침하면 입력 칸은 비워집니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>함께 쓰면 좋은 도구</h2>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/csv-json-converter/">CSV ⇄ JSON</a> &mdash; 엑셀에서 내보낸 CSV를 다른 프로그램에 넘길 때</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; 계산서·견적서를 바로 PDF로</li>
+          <li><a href="/list-cleaner/">List cleaner</a> &mdash; 거래처 명단의 중복과 공백을 정리할 때</li>
+          <li><a href="/#directory">전체 도구 목록</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">광고와 몇 개의 제휴 링크로 운영합니다. 적은 범위와 조건은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/excel-formula-helper/">엑셀 수식 생성기</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a><a href="/mortgage-calculator/">Mortgage</a><a href="/auto-loan-calculator/">Auto loan</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>수식은 참고용이며, 회계·세무 처리는 거래처와 세무사의 확인을 받으세요. 일부 링크는 제휴 링크입니다.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 19 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  function trim(s) { return String(s == null ? '' : s).trim(); }
+  function q(s) {
+    s = trim(s);
+    if (!s) return '""';
+    if (s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') return s;
+    // 셀 주소(예: A2, 거래처!A2)나 숫자·수식은 따옴표 없이 그대로
+    if (/^[A-Za-z0-9_가-힣' ]+![A-Z]+\d+$/.test(s)) return s;
+    if (/^\$?[A-Z]{1,3}\$?\d+$/.test(s)) return s;
+    if (/^-?\d+(\.\d+)?$/.test(s)) return s;
+    if (s.charAt(0) === '=' || s.charAt(0) === '<' || s.charAt(0) === '>') return '"' + s.replace(/"/g, '""') + '"';
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function cell(s, def) { s = trim(s); return s || def; }
+
+  var RECIPES = [
+    {
+      id: 'sumifs', name: '조건 합계', tag: 'SUMIFS',
+      desc: '거래처, 담당자, 품목처럼 특정 조건에 맞는 행의 금액만 더할 때 씁니다.',
+      fields: [
+        { k: 'sum', label: '합계 범위 (더할 금액 열)', def: 'D2:D100' },
+        { k: 'range', label: '조건 범위 (거래처 등)', def: 'B2:B100' },
+        { k: 'crit', label: '조건 (글자 또는 셀 주소)', def: '김철수' }
+      ],
+      build: function (v) {
+        return {
+          f: '=SUMIFS(' + cell(v.sum, 'D2:D100') + ', ' + cell(v.range, 'B2:B100') + ', ' + q(v.crit) + ')',
+          note: '조건이 두 개면 범위와 조건을 쉼표로 이어 붙이세요. 예: =SUMIFS(D2:D100, B2:B100, "김철수", C2:C100, "완료"). 합계 범위가 항상 맨 앞입니다.',
+          alt: '조건이 하나뿐이면 =SUMIF(B2:B100, "김철수", D2:D100) 도 같은 결과입니다.'
+        };
+      }
+    },
+    {
+      id: 'countifs', name: '조건 개수', tag: 'COUNTIFS',
+      desc: '조건에 맞는 행이 몇 개인지 셉니다. 거래 건수, 완료 건수, 미납 개수 확인에 쓰세요.',
+      fields: [
+        { k: 'range', label: '조건 범위', def: 'B2:B100' },
+        { k: 'crit', label: '조건 (글자 또는 셀 주소)', def: '김철수' }
+      ],
+      build: function (v) {
+        return {
+          f: '=COUNTIFS(' + cell(v.range, 'B2:B100') + ', ' + q(v.crit) + ')',
+          note: '빈칸이 아닌 행의 개수를 세려면 조건에 "<>"를 넣으세요: =COUNTIFS(B2:B100, "<>").',
+          alt: '조건이 숫자 범위라면 =COUNTIFS(D2:D100, ">=100000") 처럼 부등호를 따옴표 안에 씁니다.'
+        };
+      }
+    },
+    {
+      id: 'xlookup', name: '값 찾아오기', tag: 'XLOOKUP',
+      desc: '품목 코드나 거래처 이름으로 다른 표(또는 다른 시트)에서 단가·담당자를 가져옵니다.',
+      fields: [
+        { k: 'val', label: '찾는 값 (셀 주소)', def: 'A2' },
+        { k: 'lookup', label: '찾을 범위 (코드가 있는 열)', def: '품목!A2:A200' },
+        { k: 'ret', label: '가져올 범위 (단가가 있는 열)', def: '품목!C2:C200' },
+        { k: 'nf', label: '없을 때 표시할 값', def: '""' }
+      ],
+      build: function (v) {
+        var nf = trim(v.nf) || '""';
+        if (nf !== '""' && !/^".*"$/.test(nf) && !/^-?\d+(\.\d+)?$/.test(nf)) nf = '"' + nf.replace(/"/g, '""') + '"';
+        return {
+          f: '=XLOOKUP(' + cell(v.val, 'A2') + ', ' + cell(v.lookup, '품목!A2:A200') + ', ' + cell(v.ret, '품목!C2:C200') + ', ' + nf + ')',
+          note: 'XLOOKUP은 Excel 365 · 2021 이상에서만 됩니다. 찾는 값이 없을 때 #N/A 대신 빈칸("")이나 "없음"을 보여주도록 마지막 인자를 넣었습니다.',
+          alt: '구버전 엑셀은 VLOOKUP을 쓰세요. 찾는 값이 표의 첫 열에 있고 가져올 열이 3번째라면: =VLOOKUP(A2, 품목!A:C, 3, FALSE)'
+        };
+      }
+    },
+    {
+      id: 'iferror', name: '오류 숨기기', tag: 'IFERROR',
+      desc: '0으로 나누기(#DIV/0!), 없는 값 찾기(#N/A) 같은 오류가 났을 때 빈칸이나 0으로 바꿔 줍니다.',
+      fields: [
+        { k: 'f', label: '감쌀 수식 (= 없이)', def: 'XLOOKUP(A2, 품목!A2:A200, 품목!C2:C200)' },
+        { k: 'v', label: '오류일 때 표시할 값', def: '""' }
+      ],
+      build: function (v) {
+        var inner = trim(v.f) || 'XLOOKUP(A2, 품목!A2:A200, 품목!C2:C200)';
+        if (inner.charAt(0) === '=') inner = inner.slice(1);
+        var nv = trim(v.v) || '""';
+        if (nv !== '""' && !/^".*"$/.test(nv) && !/^-?\d+(\.\d+)?$/.test(nv)) nv = '"' + nv.replace(/"/g, '""') + '"';
+        return {
+          f: '=IFERROR(' + inner + ', ' + nv + ')',
+          note: '원래 수식은 그대로 두고 앞뒤로 IFERROR( 와 , "") 만 씌우면 됩니다. 오류를 숨기기 전에 왜 오류가 났는지는 한 번 확인하세요.',
+          alt: ''
+        };
+      }
+    },
+    {
+      id: 'unique', name: '중복 제거 목록', tag: 'UNIQUE',
+      desc: '거래처 명단에서 중복을 빼고 고유한 값만 뽑아 새 목록을 만듭니다.',
+      fields: [
+        { k: 'range', label: '목록 범위', def: 'B2:B200' }
+      ],
+      build: function (v) {
+        return {
+          f: '=UNIQUE(' + cell(v.range, 'B2:B200') + ')',
+          note: 'Excel 365 · 2021 이상의 동적 배열 함수입니다. 결과가 아래로 저절로 채워지므로 결과 칸 아래에는 다른 내용을 넣지 마세요. 정렬까지 하려면 =SORT(UNIQUE(B2:B200)) 로 감싸면 됩니다.',
+          alt: '구버전은 데이터 탭 → 중복된 항목 제거를 쓰거나, =IF(COUNTIF($B$2:B2, B2)=1, B2, "") 로 표시하세요.'
+        };
+      }
+    },
+    {
+      id: 'textjoin', name: '목록 합치기', tag: 'TEXTJOIN',
+      desc: '여러 칸의 이름이나 품목을 구분자 하나로 이어 한 칸에 붙입니다. 카톡에 보낼 목록을 만들 때 유용합니다.',
+      fields: [
+        { k: 'd', label: '구분자', def: ', ' },
+        { k: 'range', label: '합칠 범위', def: 'A2:A10' }
+      ],
+      build: function (v) {
+        var d = trim(v.d);
+        if (d === '') d = ', ';
+        var dq = '"' + d.replace(/"/g, '""') + '"';
+        return {
+          f: '=TEXTJOIN(' + dq + ', TRUE, ' + cell(v.range, 'A2:A10') + ')',
+          note: 'TRUE는 빈칸을 건너뛴다는 뜻입니다. 구분자를 줄바꿈으로 하고 싶으면 CHAR(10)을 넣으세요: =TEXTJOIN(CHAR(10), TRUE, A2:A10) 그리고 셀에서 "텍스트 줄 바꿈"을 켜면 됩니다.',
+          alt: ''
+        };
+      }
+    },
+    {
+      id: 'weekday', name: '날짜에서 요일', tag: 'TEXT',
+      desc: '날짜 옆 칸에 무슨 요일인지 한글로 표시합니다. 주말 근무나 마감일 확인에 쓰세요.',
+      fields: [
+        { k: 'cell', label: '날짜가 있는 셀', def: 'A2' }
+      ],
+      build: function (v) {
+        return {
+          f: '=TEXT(' + cell(v.cell, 'A2') + ', "aaaa")',
+          note: '한국어 엑셀에서는 "aaaa"가 일요일·월요일처럼 요일 전체를, "aaa"가 일~토 한 글자를 보여줍니다. 영문 엑셀이면 "dddd" / "ddd"를 쓰세요.',
+          alt: '' 
+        };
+      }
+    },
+    {
+      id: 'networkdays', name: '영업일수 계산', tag: 'NETWORKDAYS',
+      desc: '시작일과 종료일 사이에서 주말을 뺀 평일이 며칠인지 셉니다. 납기, 작업 기간, 급여 일수 계산에 쓰세요.',
+      fields: [
+        { k: 'start', label: '시작일 셀', def: 'A2' },
+        { k: 'end', label: '종료일 셀', def: 'B2' },
+        { k: 'hol', label: '공휴일 범위 (없으면 비워 두세요)', def: '' }
+      ],
+      build: function (v) {
+        var s = cell(v.start, 'A2'), e = cell(v.end, 'B2'), h = trim(v.hol);
+        return {
+          f: '=NETWORKDAYS(' + s + ', ' + e + (h ? ', ' + h : '') + ')',
+          note: h ? '공휴일 범위를 넣으면 그 날짜도 빼고 셉니다. 공휴일 목록은 따로 한 열에 적어 두세요.' : '시작일과 종료일을 모두 포함해서 셉니다. 공휴일도 빼려면 공휴일 목록이 있는 범위를 세 번째 인자로 넣으세요.',
+          alt: ''
+        };
+      }
+    },
+    {
+      id: 'datedif', name: '근속연수·나이', tag: 'DATEDIF',
+      desc: '입사일이나 생년월일부터 오늘까지 몇 년·몇 개월 지났는지 계산합니다.',
+      fields: [
+        { k: 'cell', label: '시작 날짜 셀', def: 'A2' },
+        { k: 'unit', label: '단위 (Y=년, M=월, D=일)', def: 'Y' }
+      ],
+      build: function (v) {
+        var u = (trim(v.unit) || 'Y').toUpperCase();
+        if (u !== 'Y' && u !== 'M' && u !== 'D') u = 'Y';
+        return {
+          f: '=DATEDIF(' + cell(v.cell, 'A2') + ', TODAY(), "' + u + '")',
+          note: 'TODAY()를 다른 날짜 셀로 바꾸면 그 날 기준으로 계산합니다. "Y"는 만 나이·만 근속연수, "M"은 개월 수, "D"는 일수입니다.',
+          alt: '만 나이를 한 줄로: =DATEDIF(A2, TODAY(), "Y")&"세"'
+        };
+      }
+    },
+    {
+      id: 'thismonth', name: '이번 달 합계', tag: 'EOMONTH',
+      desc: '날짜 열에서 이번 달에 해당하는 금액만 골라 더합니다. 월 매출 마감 때 쓰는 수식입니다.',
+      fields: [
+        { k: 'sum', label: '합계 범위 (금액 열)', def: 'D2:D500' },
+        { k: 'date', label: '날짜 범위', def: 'A2:A500' }
+      ],
+      build: function (v) {
+        var sum = cell(v.sum, 'D2:D500'), dt = cell(v.date, 'A2:A500');
+        return {
+          f: '=SUMIFS(' + sum + ', ' + dt + ', ">="&EOMONTH(TODAY(),-1)+1, ' + dt + ', "<="&EOMONTH(TODAY(),0))',
+          note: 'EOMONTH(TODAY(),-1)+1 이 이번 달 1일, EOMONTH(TODAY(),0) 이 이번 달 마지막 날입니다. 지난달 합계를 보려면 -1과 0을 각각 -2와 -1로 바꾸세요.',
+          alt: '이번 달이 아니라 특정 월(2026년 12월)이라면: =SUMIFS(D2:D500, A2:A500, ">="&DATE(2026,12,1), A2:A500, "<="&EOMONTH(DATE(2026,12,1),0))'
+        };
+      }
+    },
+    {
+      id: 'countif', name: '두 목록 대조', tag: 'COUNTIF',
+      desc: 'A 목록의 이름이 B 명단에 있는지 한 줄씩 확인합니다. 거래처 대조, 입금 확인, 불참자 찾기에 쓰세요.',
+      fields: [
+        { k: 'cell', label: '확인할 값 (셀)', def: 'A2' },
+        { k: 'range', label: '대조할 명단 범위', def: '명단!A2:A200' }
+      ],
+      build: function (v) {
+        var c = cell(v.cell, 'A2'), r = cell(v.range, '명단!A2:A200');
+        return {
+          f: '=IF(COUNTIF(' + r + ', ' + c + ')>0, "있음", "없음")',
+          note: 'COUNTIF로 명단에서 몇 번 나오는지 센 다음, 0보다 크면 "있음"을 보여줍니다. 명단에 있는 건수 자체가 궁금하면 =COUNTIF(명단!A2:A200, A2) 만 쓰세요.',
+          alt: ''
+        };
+      }
+    },
+    {
+      id: 'vat', name: '부가세 분리', tag: 'ROUND',
+      desc: '부가세가 포함된 금액에서 공급가액과 부가세를 나눕니다. 세금계산서 금액 맞출 때 쓰세요.',
+      fields: [
+        { k: 'total', label: '총액(부가세 포함)이 있는 셀', def: 'C2' }
+      ],
+      build: function (v) {
+        var t = cell(v.total, 'C2');
+        return {
+          f: '=ROUND(' + t + '/1.1, 0)',
+          f2: '=' + t + '-ROUND(' + t + '/1.1, 0)',
+          f2label: '부가세',
+          note: '첫 줄이 공급가액(부가세 제외), 둘째 줄이 부가세입니다. 부가세율이 10%가 아니면 1.1을 1+세율로 바꾸세요. 둘째 줄의 C2는 총액이 있는 셀 주소로 바꿔 주세요.',
+          alt: '부가세가 포함된 금액인지 헷갈리면 원금에 10%를 더한 값인지 확인하세요. 공급가액 100,000원이면 총액은 110,000원입니다.'
+        };
+      }
+    },
+    {
+      id: 'sequence', name: '순번 매기기', tag: 'SEQUENCE',
+      desc: '행이 늘어나도 자동으로 1, 2, 3 … 번호가 이어지게 합니다.',
+      fields: [
+        { k: 'n', label: '번호를 매길 개수', def: '20' },
+        { k: 'start', label: '시작 숫자', def: '1' }
+      ],
+      build: function (v) {
+        var n = parseInt(trim(v.n), 10); if (!(n > 0)) n = 20;
+        var s = parseInt(trim(v.start), 10); if (isNaN(s)) s = 1;
+        return {
+          f: '=SEQUENCE(' + n + ', 1, ' + s + ', 1)',
+          note: 'Excel 365 · 2021 이상에서 동작합니다. 표의 행 번호를 그대로 쓰고 싶다면 =ROW()-1 처럼 머리글 행 수만큼 빼는 방법이 어떤 버전에서도 됩니다.',
+          alt: '=ROW()-1 을 2행에 넣고 아래로 복사하면 1, 2, 3 … 이 됩니다.'
+        };
+      }
+    },
+    {
+      id: 'topn', name: '상위 N개 합계', tag: 'LARGE',
+      desc: '매출 상위 3건, 최고 단가 5개처럼 큰 값 몇 개만 더합니다.',
+      fields: [
+        { k: 'range', label: '값 범위', def: 'D2:D100' },
+        { k: 'n', label: '상위 몇 개?', def: '3' }
+      ],
+      build: function (v) {
+        var n = parseInt(trim(v.n), 10); if (!(n > 0)) n = 3; if (n > 100) n = 100;
+        var arr = []; for (var i = 1; i <= n; i++) arr.push(i);
+        return {
+          f: '=SUM(LARGE(' + cell(v.range, 'D2:D100') + ', {' + arr.join(',') + '}))',
+          note: '중괄호 안의 {1,2,3} 이 1위부터 N위까지라는 뜻입니다. Excel 365에서는 이대로 동적 배열로 계산되고, 구버전에서는 Ctrl+Shift+Enter로 배열 수식 확정이 필요할 수 있습니다.',
+          alt: '조건 안에서 상위 N개를 구하려면 =SUM(LARGE(IF(B2:B100="김철수", D2:D100), {1,2,3})) 를 배열 수식으로 넣습니다.'
+        };
+      }
+    }
+  ];
+
+  var cur = 0;
+  var chipsEl = $('ex-chips');
+  var fieldsEl = $('ex-fields');
+  var state = {};
+
+  RECIPES.forEach(function (r, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ex-chip';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('data-i', String(i));
+    b.innerHTML = '<span>' + r.name + '</span><small>' + r.tag + '</small>';
+    b.addEventListener('click', function () { select(i); });
+    chipsEl.appendChild(b);
+  });
+
+  function select(i) {
+    cur = i;
+    state = {};
+    chipsEl.querySelectorAll('.ex-chip').forEach(function (el) {
+      var on = Number(el.getAttribute('data-i')) === i;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var r = RECIPES[i];
+    fieldsEl.innerHTML = '';
+    r.fields.forEach(function (f) {
+      state[f.k] = f.def;
+      var wrap = document.createElement('div');
+      wrap.className = 'ex-field';
+      var id = 'exf-' + f.k;
+      var lab = document.createElement('label');
+      lab.setAttribute('for', id);
+      lab.textContent = f.label;
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.id = id;
+      inp.value = f.def;
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('spellcheck', 'false');
+      inp.addEventListener('input', function () { state[f.k] = inp.value; render(); });
+      wrap.appendChild(lab);
+      wrap.appendChild(inp);
+      fieldsEl.appendChild(wrap);
+    });
+    render();
+    $('ex-msg').textContent = '';
+  }
+
+  function render() {
+    var r = RECIPES[cur];
+    var out = r.build(state);
+    $('ex-formula').textContent = out.f;
+    var f2 = $('ex-formula2');
+    if (out.f2) { f2.hidden = false; f2.textContent = (out.f2label ? '부가세: ' : '') + out.f2; }
+    else { f2.hidden = true; f2.textContent = ''; }
+    $('ex-note').textContent = out.note || '';
+    var alt = $('ex-alt');
+    if (out.alt) { alt.hidden = false; alt.innerHTML = ''; alt.appendChild(document.createTextNode(out.alt)); }
+    else { alt.hidden = true; alt.textContent = ''; }
+    window.__exFormula = out.f2 ? out.f + '\n' + out.f2 : out.f;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  $('ex-copy').addEventListener('click', function () {
+    var txt = window.__exFormula || $('ex-formula').textContent;
+    copyText(txt).then(function () {
+      $('ex-msg').textContent = '복사됨! 엑셀에 붙여넣으세요.';
+      setTimeout(function () { if ($('ex-msg').textContent.indexOf('복사됨') === 0) $('ex-msg').textContent = ''; }, 2500);
+    }).catch(function () {
+      $('ex-msg').textContent = '복사가 막혔어요. 수식을 길게 눌러 직접 복사하세요.';
+    });
+  });
+
+  select(0);
+})();
+</script>
+</body>
+</html>
