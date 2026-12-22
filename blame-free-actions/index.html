@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회의록 → 책임 회피 없는 액션아이템 추출기 — 누가·언제·무엇을 | SmartSpark Tools</title>
+<meta name="description" content="지저분한 회의록을 붙여넣으면 결정사항·담당·기한·블로커·미결 질문을 나눠 정리하고, “누군가·추후” 같은 책임 회피 표현을 짚어 주며, 상대방 기분 안 상하는 팔로업 메일·슬랙 문구를 국문·영문으로 만들어 줍니다. 가입 없음, 브라우저에서만 동작.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/blame-free-actions/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="회의록 → 책임 회피 없는 액션아이템 추출기 — 누가·언제·무엇을">
+<meta property="og:description" content="회의록을 붙여넣으면 결정·할 일·블로커·미결 질문으로 나누고, 담당·기한 누락과 책임 회피 표현을 짚어 주며 팔로업 문구를 만들어 줍니다. 무료, 가입 없음.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/blame-free-actions/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="회의록 → 책임 회피 없는 액션아이템 추출기 — 누가·언제·무엇을">
+<meta name="twitter:description" content="회의록을 붙여넣으면 결정·할 일·블로커·미결 질문으로 나누고, 담당·기한 누락과 책임 회피 표현을 짚어 주며 팔로업 문구를 만들어 줍니다. 무료, 가입 없음.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "회의록 → 책임 회피 없는 액션아이템 추출기",
+  "url": "https://smartspark-tools.dynv6.net/blame-free-actions/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "회의록에서 결정사항·할 일·블로커·미결 질문을 나눠 정리하고 팔로업 문구를 만들어 주는 무료 한국어 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "회의록 → 책임 회피 없는 액션아이템 추출기",
+      "item": "https://smartspark-tools.dynv6.net/blame-free-actions/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "회의록이 없고 메모만 있어도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 대략 적은 메모나 채팅 로그도 괜찮습니다. 한 줄에 한 항목씩 적으면 가장 정확하게 나눠집니다. “결정:”, “할 일:”, “블로커:” 같은 머리말을 붙이면 더 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "담당자와 기한은 어떻게 찾나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "“@이름”, “김민수: …”, “김민수 대리”, “담당: …” 같은 표시와 “12월 30일까지”, “12/26”, “내일”, “다음 주 월요일”, “by Friday” 같은 날짜 표현을 찾아 날짜로 바꿉니다. 찾지 못한 항목은 ‘미정’으로 표시하니 직접 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 날짜를 기준으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력한 ‘기준일’을 기준으로 “내일·다음 주 월요일” 같은 상대 날짜를 계산합니다. 기본값은 오늘이며, 회의가 열린 날로 바꿔도 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI가 회의록을 읽는 건가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 서버로 보내지 않고 이 브라우저 안에서 문장 규칙으로만 처리합니다. 회의록 내용이 밖으로 나가지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "팔로업 문구는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국문·영문 메일과 슬랙 메시지 4가지를 만들어 줍니다. 복사 버튼으로 붙여넣고 이름·인사말만 다듬어 보내세요. 담당·기한이 비어 있는 항목은 ‘확인 부탁드립니다’ 톤으로 적혀 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과를 인쇄하거나 저장할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. ‘결과 인쇄·PDF’ 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 ‘PDF로 저장’을 고르면 정리 결과가 저장됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .lf-input textarea { width: 100%; min-height: 230px; font: inherit; font-size: .95rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: .8rem .9rem; resize: vertical; }
+  .lf-input textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .lf-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .lf-summary { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card-2); padding: .9rem 1rem; display: none; }
+  .lf-summary.show { display: block; }
+  .lf-summary .verdict { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .lf-summary .verdict strong { font-family: var(--display); font-size: 1.25rem; letter-spacing: -.02em; }
+  .lf-summary .counts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .lf-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--line-strong); }
+  .lf-chip.high { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, var(--card)); }
+  .lf-chip.mid { color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); background: var(--accent-wash); }
+  .lf-chip.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--line)); background: var(--green-wash); }
+  .lf-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+  .lf-card { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+  .lf-card.high { border-left: 4px solid var(--red); }
+  .lf-card.mid { border-left: 4px solid var(--accent); }
+  .lf-card .lf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .45rem; }
+  .lf-card .lf-sev { font-size: .7rem; font-weight: 700; letter-spacing: .08em; padding: .16rem .5rem; border-radius: 6px; }
+  .lf-card.high .lf-sev { color: #fff; background: var(--red); }
+  .lf-card.mid .lf-sev { color: var(--accent-ink); background: var(--accent); }
+  .lf-card .lf-label { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+  .lf-clause { font-size: .92rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; white-space: pre-wrap; word-break: break-word; }
+  .lf-clause mark { background: color-mix(in srgb, var(--red) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 .12em; }
+  .lf-card.mid .lf-clause mark { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .lf-why { margin-top: .55rem; font-size: .86rem; color: var(--ink-soft); line-height: 1.65; }
+  .lf-fix { margin-top: .55rem; border: 1px dashed var(--line-strong); border-radius: 10px; padding: .55rem .7rem; background: var(--card-2); }
+  .lf-fix .lf-fix-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: .3rem; }
+  .lf-fix p { font-size: .88rem; color: var(--ink); line-height: 1.65; }
+  .lf-copy { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 8px; padding: .25rem .55rem; font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
+  .lf-copy:hover { border-color: var(--accent); }
+  .lf-empty { margin-top: .8rem; font-size: .88rem; color: var(--muted); }
+  .ck-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .9rem; }
+  .ck-item { display: flex; gap: .55rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); font-size: .87rem; line-height: 1.55; color: var(--ink-soft); }
+  .ck-item input { margin-top: .2rem; accent-color: var(--accent); }
+  .lf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .lf-step { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 1rem 1.1rem; }
+  .lf-step b { display: block; font-family: var(--display); font-size: 1rem; margin-bottom: .3rem; }
+  .lf-step p { font-size: .87rem; color: var(--muted); }
+  .lf-note { font-size: .8rem; color: var(--muted); margin-top: .6rem; line-height: 1.6; }
+  .lf-reply { display: flex; flex-direction: column; gap: .55rem; }
+  .lf-reply-row { display: flex; justify-content: space-between; align-items: flex-start; gap: .7rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); }
+  .lf-reply-row p { font-size: .87rem; line-height: 1.6; }
+  .lf-danger { background: color-mix(in srgb, var(--red) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); border-radius: 12px; padding: .7rem .85rem; font-size: .87rem; line-height: 1.65; color: var(--ink-soft); }
+  @media (max-width: 760px) {
+    .lf-steps, .ck-list { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .head, .skip, .lf-actions, .foot, .bcrumb, .lf-copy, .btn, #theme-toggle { display: none !important; }
+    .lf-summary, .lf-card, .lf-fix { break-inside: avoid; }
+    body { background: #fff; }
+  }
+
+  #bf-result { margin-top: 1.1rem; }
+  .bf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .bf-grid .field { margin-bottom: 0; }
+  .bf-grid .span2 { grid-column: 1 / -1; }
+  .bf-input textarea { width: 100%; min-height: 220px; font: inherit; font-size: .93rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: .8rem .9rem; resize: vertical; }
+  .bf-input textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .bf-in { width: 100%; font: inherit; font-size: .92rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .65rem; }
+  .bf-in:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .bf-chip-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: .2rem 0 .4rem; }
+  .bf-warn { margin-top: .6rem; border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); background: color-mix(in srgb, var(--red) 7%, var(--card)); border-radius: 12px; padding: .65rem .8rem; font-size: .85rem; line-height: 1.6; }
+  .bf-warn b { color: var(--ink); }
+  .bf-block { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+  .bf-block h4 { font-family: var(--display); font-size: .96rem; margin: 0 0 .35rem; display: flex; align-items: center; gap: .45rem; }
+  .bf-n { font-family: var(--sans); font-size: .72rem; font-weight: 700; color: var(--accent-deep); background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 999px; padding: .05rem .5rem; }
+  .bf-scroll { overflow-x: auto; }
+  .bf-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .4rem; }
+  .bf-table th, .bf-table td { border: 1px solid var(--line); padding: .42rem .55rem; vertical-align: top; text-align: left; line-height: 1.5; }
+  .bf-table th { background: var(--card-2); font-size: .74rem; color: var(--muted); white-space: nowrap; }
+  .bf-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
+  .bf-table td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bf-miss { color: var(--muted); font-weight: 400; }
+  .bf-list { margin: .3rem 0 0; padding-left: 1.15rem; font-size: .86rem; line-height: 1.65; color: var(--ink-soft); }
+  .bf-hedge { border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card-2); margin-top: .5rem; }
+  .bf-hedge-line { font-size: .86rem; line-height: 1.55; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+  .bf-hedge p { font-size: .8rem; color: var(--muted); line-height: 1.55; margin-top: .25rem; }
+  .bf-hedge p b { color: var(--red); }
+  .bf-msg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+  .bf-msg { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: .7rem .8rem; }
+  .bf-msg-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .bf-msg-head b { font-size: .78rem; color: var(--ink-soft); }
+  .bf-msg pre { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .75rem; line-height: 1.55; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .65rem; max-height: 360px; overflow: auto; margin: .45rem 0 0; }
+  .bf-btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  @media (max-width: 760px) {
+    .bf-grid, .bf-msg-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .head, .skip, .foot, .bcrumb, .hero, .no-print, .playbook, .ex-faq, .related-sec, .howto-sec, .check-sec { display: none !important; }
+    .section { padding: 0 !important; }
+    .tool { border: 0 !important; box-shadow: none !important; background: #fff !important; }
+    .tool-head { display: none !important; }
+    .tool-inputs { padding: 0 !important; }
+    .bf-block { break-inside: avoid; }
+    body { background: #fff !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">바로 검사하기</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/excel-formula-helper/">엑셀 수식</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/invoice-generator/">Invoice</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / 회의록 → 책임 회피 없는 액션아이템 추출기</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">meeting notes · 액션아이템 추출</p>
+      <h1>회의록은 엉망인데, <em>누가·언제·무엇을</em>은 남아야 합니다.</h1>
+      <p class="hero-lead">지저분한 회의록을 그대로 붙여넣으면 결정사항·담당·기한·블로커·미결 질문을 나눠 정리하고, “누군가·추후에” 같은 책임 회피 표현을 짚어 주며, 상대방 기분 안 상하는 팔로업 메일·슬랙 문구를 국문·영문으로 만들어 드립니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">회의록 정리하기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#faq">자주 묻는 질문</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 결정·할 일·블로커 자동 분리</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 책임 회피 표현 경고</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 팔로업 메일·슬랙 국문·영문</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>담당·기한 누락</span><b>자동 표시</b></div>
+        <div><span>기한 날짜</span><b>날짜로 변환</b></div>
+        <div><span>팔로업 문구</span><b>복사 4종</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="이 도구가 하는 일">
+      <p class="eyebrow" style="margin-bottom:.7rem">무엇이 나오나요</p>
+      <div class="row"><span>결정사항</span><b>분리</b></div>
+      <div class="row"><span>할 일 (담당·기한)</span><b>표로 정리</b></div>
+      <div class="row"><span>블로커 · 미결 질문</span><b>분리</b></div>
+      <div class="row"><span>책임 회피 표현</span><b>짚어 주기</b></div>
+      <div class="row"><span>팔로업 메일·슬랙</span><b>국문·영문 4종</b></div>
+      <div class="big"><span>결과</span><strong class="mono">정리 + 팔로업 문구</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">붙여넣은 회의록은 이 브라우저 탭 밖으로 나가지 않습니다. 결과는 참고용이며 중요한 결정은 원문과 대조하세요.</p>
+    </aside>
+  </div>
+</section>
+
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head no-print">
+      <p class="eyebrow">the extractor</p>
+      <h2>회의록을 그대로 붙여넣으세요 — 누가·언제·무엇을만 남겨 드립니다</h2>
+      <p>지저분하게 적은 회의록도 괜찮습니다. 결정사항·할 일·블로커·미결 질문을 나눠 정리하고, “누군가·추후·가능하면” 같은 책임 회피 표현을 짚어 주며, 상대방 기분 안 상하는 팔로업 문구를 만들어 드립니다.</p>
+    </div>
+    <article class="tool">
+      <div class="tool-head no-print">
+        <span class="tool-num">&#128221;</span>
+        <div>
+          <h3>회의록 → 책임 회피 없는 액션아이템 추출기</h3>
+          <p>결정·할 일·블로커·미결 질문 분리 · 담당·기한 누락 경고 · 책임 회피 표현 점검 · 팔로업 메일·슬랙 문구 4종 · 입력은 브라우저 밖으로 나가지 않습니다.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="bf-form no-print">
+          <div class="bf-grid">
+            <div class="field span2 bf-input">
+              <label for="bf-input">회의록·메모 <small>지저분해도 괜찮습니다 · 한 줄에 한 항목이면 가장 정확해요</small></label>
+              <textarea id="bf-input" rows="12" placeholder="예) 2. 출시일은 1월 15일로 확정함&#10;3. 김민수: 랜딩 페이지 카피 수정 12/26까지&#10;4. 이도윤: 결제 모듈 테스트는 승인 대기 중이라 막혀 있음&#10;5. 누군가 이용약관 페이지 정리하기로 함"></textarea>
+            </div>
+            <div class="field">
+              <label for="bf-title">회의 제목 <small>선택 · 팔로업 문구에 들어 갑니다</small></label>
+              <input class="bf-in" id="bf-title" type="text" value="주간 팀 미팅" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="bf-to">받는 사람·팀 이름 <small>선택 · 예) 팀원 여러분</small></label>
+              <input class="bf-in" id="bf-to" type="text" placeholder="예) 팀원 여러분 / Alex" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="bf-refdate">기준일 <small>“내일·다음 주 월요일”을 계산할 날</small></label>
+              <input class="bf-in" id="bf-refdate" type="date">
+            </div>
+          </div>
+          <div class="lf-actions">
+            <button class="btn btn-primary" id="bf-build" type="button">정리하기</button>
+            <button class="btn btn-ghost" id="bf-sample" type="button">예시 회의록 넣어 보기</button>
+            <button class="btn btn-ghost" id="bf-clear" type="button">지우기</button>
+            <button class="btn btn-ghost" id="bf-print" type="button">결과 인쇄·PDF</button>
+          </div>
+        </div>
+        <div id="bf-result" aria-live="polite"></div>
+        <p class="lf-note no-print">이 도구는 회의록 문장을 규칙으로 정리하는 참고용 도구입니다. 담당·기한을 잘못 읽었을 수 있으니 중요한 결정은 원문과 대조하세요.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section howto-sec no-print" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이렇게 쓰세요</p>
+      <h2>세 단계면 회의록이 할 일 목록이 됩니다</h2>
+    </div>
+    <div class="lf-steps">
+      <div class="lf-step">
+        <b>1. 회의록을 그대로 붙여넣기</b>
+        <p>메모, 채팅 로그, 받아 적은 노트 모두 괜찮습니다. 기준일만 오늘로 맞춰 두면 “내일·다음 주 월요일”도 날짜로 바뀝니다.</p>
+      </div>
+      <div class="lf-step">
+        <b>2. 비어 있는 담당·기한 확인</b>
+        <p>표에서 담당·기한이 ‘미정’인 항목과 “누군가·추후·가능하면” 같은 흐릿한 표현을 확인합니다.</p>
+      </div>
+      <div class="lf-step">
+        <b>3. 팔로업 문구 복사·발송</b>
+        <p>국문·영문 메일과 슬랙 메시지를 복사해 보내고, 담당·기한이 비어 있는 항목은 ‘확인 부탁’으로 부드럽게 요청합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section check-sec no-print" id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">흐릿한 표현 바꾸기</p>
+      <h2>책임 회피 표현 → 누가·언제·무엇을</h2>
+    </div>
+    <div class="ck-list">
+      <div class="ck-item"><span><b>누군가 정리하기로 함</b><br>→ 김민수님이 12월 30일까지 약관 페이지를 정리한다</span></div>
+      <div class="ck-item"><span><b>팀에서 알아서 조정</b><br>→ 박지영님이 12월 26일까지 QA 일정표를 공유한다</span></div>
+      <div class="ck-item"><span><b>추후에 검토해 보기로</b><br>→ 이도윤님이 1월 3일까지 검토 결과를 한 장으로 보고한다</span></div>
+      <div class="ck-item"><span><b>가능하면 해 주세요</b><br>→ 12월 29일까지 초안을 보내 주세요. 어려우면 미리 알려 주세요</span></div>
+      <div class="ck-item"><span><b>기한 미정</b><br>→ 언제까지 정할지(예: 12월 24일)를 먼저 정하고, 그날 담당을 확정한다</span></div>
+      <div class="ck-item"><span><b>노력하겠습니다</b><br>→ 완료 기준(무엇을 언제까지)을 숫자나 날짜로 적는다</span></div>
+    </div>
+    <p class="lf-note">좋은 액션아이템은 “누가 · 무엇을 · 언제까지 · 완료 기준”이 한 줄에 다 들어갑니다.</p>
+  </div>
+</section>
+
+<section class="section related-sec no-print" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이어서 쓰면 좋은 것</p>
+      <h2>회의 전후에 함께 보세요</h2>
+    </div>
+    <div class="rec-grid four">
+      <article class="rec">
+        <span class="tagline">무료 · 가입 없음</span>
+        <h3><a href="/refund-evidence-packager/">환불·차지백 증빙 패키저</a></h3>
+        <p>결제 분쟁 때 낼 증빙 시트와 이의신청 문구를 만듭니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">무료 · 가입 없음</span>
+        <h3><a href="/lease-redflag-scanner/">전세·월세 특약 스캐너</a></h3>
+        <p>계약서 특약에서 위험 문장을 찾아 대안 문구를 보여 줍니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">무료 · 가입 없음</span>
+        <h3><a href="/korea-clinic-cards/">한국 병원·약국 지시 카드</a></h3>
+        <p>외국인 환자가 병원·약국에서 보여줄 큰 글씨 카드를 만듭니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">free · no sign-up</span>
+        <h3><a href="/#directory">전체 도구 목록</a></h3>
+        <p>SmartSpark Tools의 무료 도구를 한 곳에서.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">SmartSpark 스토어</p>
+        <h2>이런 확인을 매번 반복하지 않으려면</h2>
+        <p>계약서·거래 대화를 정리해 두는 실무 체크리스트와 템플릿을 SmartSpark 스토어에서 받아 볼 수 있습니다. 이 페이지의 무료 도구와 함께 쓰면 확인할 항목을 놓치지 않습니다.</p>
+        <ul>
+          <li>확인 항목을 한 장으로 정리해 두고 반복 사용</li>
+          <li>계약·거래 전에 빠르게 훑는 체크리스트 형식</li>
+          <li>영문 디지털 상품 · 즉시 다운로드</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">Gumroad에서 즉시 다운로드 · 가격과 환불은 Gumroad 정책을 따릅니다.</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">스마트스파크 스토어</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh2.gumroad.com/" target="_blank" rel="sponsored noopener">스토어 보기 &nearr;</a>
+        <small>Instant download on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ex-faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details open>
+      <summary>회의록이 없고 메모만 있어도 되나요?</summary>
+      <p>네. 대략 적은 메모나 채팅 로그도 괜찮습니다. 한 줄에 한 항목씩 적으면 가장 정확하게 나눠집니다. “결정:”, “할 일:”, “블로커:” 같은 머리말을 붙이면 더 정확합니다.</p>
+    </details>
+    <details>
+      <summary>담당자와 기한은 어떻게 찾나요?</summary>
+      <p>“@이름”, “김민수: …”, “김민수 대리”, “담당: …” 같은 표시와 “12월 30일까지”, “12/26”, “내일”, “다음 주 월요일”, “by Friday” 같은 날짜 표현을 찾아 날짜로 바꿉니다. 찾지 못한 항목은 ‘미정’으로 표시하니 직접 확인하세요.</p>
+    </details>
+    <details>
+      <summary>어떤 날짜를 기준으로 계산하나요?</summary>
+      <p>입력한 ‘기준일’을 기준으로 “내일·다음 주 월요일” 같은 상대 날짜를 계산합니다. 기본값은 오늘이며, 회의가 열린 날로 바꿔도 됩니다.</p>
+    </details>
+    <details>
+      <summary>AI가 회의록을 읽는 건가요?</summary>
+      <p>아니요. 서버로 보내지 않고 이 브라우저 안에서 문장 규칙으로만 처리합니다. 회의록 내용이 밖으로 나가지 않습니다.</p>
+    </details>
+    <details>
+      <summary>팔로업 문구는 어떻게 쓰나요?</summary>
+      <p>국문·영문 메일과 슬랙 메시지 4가지를 만들어 줍니다. 복사 버튼으로 붙여넣고 이름·인사말만 다듬어 보내세요. 담당·기한이 비어 있는 항목은 ‘확인 부탁드립니다’ 톤으로 적혀 있습니다.</p>
+    </details>
+    <details>
+      <summary>결과를 인쇄하거나 저장할 수 있나요?</summary>
+      <p>네. ‘결과 인쇄·PDF’ 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 ‘PDF로 저장’을 고르면 정리 결과가 저장됩니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>함께 쓰면 좋은 도구</h2>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/lease-redflag-scanner/">전세·월세 특약 레드플래그 스캐너</a> &mdash; 계약서 특약에서 위험 문구 찾기</li>
+          <li><a href="/used-market-scam-check/">중고거래 사기·네고 대화 검진기</a> &mdash; 당근·중고나라 대화 속 위험 신호</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; 환불·분쟁 때 첨부할 내역서 만들기</li>
+          <li><a href="/#directory">전체 도구 목록</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">광고와 몇 개의 제휴 링크, 그리고 <a href="https://ko-fi.com/kstarsaju" target="_blank" rel="noopener">Ko-fi</a> 후원으로 운영합니다. 붙여넣은 내용은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/lease-redflag-scanner/">전세·월세 특약 스캐너</a><a href="/used-market-scam-check/">중고거래 사기 검진기</a><a href="/refund-evidence-packager/">환불·차지백 증빙 패키저</a><a href="/blame-free-actions/">회의록 액션아이템 추출기</a><a href="/korea-clinic-cards/">한국 병원·약국 지시 카드</a><a href="/excel-formula-helper/">엑셀 수식 생성기</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a><a href="/mortgage-calculator/">Mortgage</a><a href="/auto-loan-calculator/">Auto loan</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>이 도구는 회의록 문장을 규칙으로 정리해 주는 참고용 도구입니다. 중요한 결정은 원문과 대조하세요. 일부 링크는 제휴 링크입니다.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 23 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var WEEKDAY_KO = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
+  var MONTH_EN = { jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12 };
+  var EN_DOW = { mon: 1, tue: 2, tues: 2, wed: 3, thu: 4, thur: 4, thurs: 4, fri: 5, sat: 6, sun: 0 };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function parseISODate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); }
+  function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+  function dowOffset(dow) { return (dow + 6) % 7; }
+  function nextWeekday(ref, dow) { return addDays(ref, (dow - ref.getDay() + 7) % 7); }
+  function mkDate(ref, mo, day, yr) {
+    if (mo < 1 || mo > 12 || day < 1 || day > 31) return null;
+    var y = yr || ref.getFullYear();
+    var d = new Date(y, mo - 1, day);
+    if (d.getMonth() !== mo - 1 || d.getDate() !== day) return null;
+    if (!yr && d.getTime() < addDays(ref, -45).getTime()) d = new Date(y + 1, mo - 1, day);
+    return d;
+  }
+  function lastDayOfMonth(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+
+  function resolveDate(text, ref) {
+    var m, cand;
+    m = /(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(text);
+    if (m) { cand = mkDate(ref, +m[2], +m[3], +m[1]); if (cand) return { date: cand, text: m[0] }; }
+    m = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(text);
+    if (m) { cand = mkDate(ref, +m[1], +m[2]); if (cand) return { date: cand, text: m[0] }; }
+    m = /(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?!\d)/.exec(text);
+    if (m) { cand = mkDate(ref, +m[1], +m[2]); if (cand) return { date: cand, text: m[1] + '/' + m[2] }; }
+    if (/오늘|금일/.test(text)) return { date: ref, text: '오늘' };
+    if (/내일/.test(text)) return { date: addDays(ref, 1), text: '내일' };
+    if (/모레/.test(text)) return { date: addDays(ref, 2), text: '모레' };
+    if (/월말/.test(text)) return { date: lastDayOfMonth(ref), text: '월말' };
+    if (/주말/.test(text)) return { date: nextWeekday(ref, 6), text: '주말' };
+    m = /(다음\s*주|다음주|차주)[^0-9]{0,6}([월화수목금토일])요일/.exec(text);
+    if (m) { return { date: addDays(mondayOf(ref), 7 + dowOffset(WEEKDAY_KO[m[2]])), text: m[0] }; }
+    m = /(이번\s*주|이번주|금주)[^0-9]{0,6}([월화수목금토일])요일/.exec(text);
+    if (m) { return { date: addDays(mondayOf(ref), dowOffset(WEEKDAY_KO[m[2]])), text: m[0] }; }
+    m = /([월화수목금토일])요일/.exec(text);
+    if (m) { return { date: nextWeekday(ref, WEEKDAY_KO[m[1]]), text: m[0] }; }
+    m = /(\d+)\s*일\s*(?:이내|안에|까지|후|뒤)/.exec(text);
+    if (m) return { date: addDays(ref, +m[1]), text: m[0] };
+    m = /(\d+)\s*주\s*(?:이내|안에|후|뒤)/.exec(text);
+    if (m) return { date: addDays(ref, 7 * +m[1]), text: m[0] };
+    m = /(\d+)\s*개월\s*(?:이내|안에|후|뒤)/.exec(text);
+    if (m) return { date: addMonths(ref, +m[1]), text: m[0] };
+    m = /(?:by\s+)?(next\s+week|this\s+week)\b/i.exec(text);
+    if (m) return { date: addDays(ref, /next/i.test(m[1]) ? 7 : 0), text: m[0] };
+    if (/\b(eod|end\s+of\s+day)\b/i.test(text)) return { date: ref, text: 'EOD' };
+    if (/\btonight\b/i.test(text)) return { date: ref, text: 'tonight' };
+    if (/\btomorrow\b/i.test(text)) return { date: addDays(ref, 1), text: 'tomorrow' };
+    m = /\bin\s+(\d+)\s+(days?|weeks?|months?)\b/i.exec(text);
+    if (m) {
+      var n = +m[1];
+      if (/week/i.test(m[2])) return { date: addDays(ref, 7 * n), text: m[0] };
+      if (/month/i.test(m[2])) return { date: addMonths(ref, n), text: m[0] };
+      return { date: addDays(ref, n), text: m[0] };
+    }
+    m = /\b(?:by\s+)?(mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun)(?:day)?\b/i.exec(text);
+    if (m) { var dow = EN_DOW[m[1].toLowerCase()]; return { date: nextWeekday(ref, dow), text: m[0] }; }
+    m = /\b(?:by\s+)?(jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\.?\s+(\d{1,2})\b/i.exec(text);
+    if (m) { var mo = MONTH_EN[m[1].toLowerCase()]; cand = mkDate(ref, mo, +m[2]); if (cand) return { date: cand, text: m[0] }; }
+    return null;
+  }
+
+  var OWNER_STOP = { '결정사항': 1, '할일': 1, '액션': 1, '액션아이템': 1, '블로커': 1, '질문': 1, '미결': 1, '참석': 1, '회의록': 1, '결정': 1, '메모': 1, '안건': 1, '요약': 1, '이슈': 1, '기한': 1, '담당': 1, '날짜': 1, '일시': 1, '장소': 1, '목표': 1, '논의': 1, '회의': 1, '주간': 1, '다음': 1 };
+  var EN_OWNER_STOP = { someone: 1, somebody: 1, anyone: 1, everyone: 1, nobody: 1, team: 1, we: 1, you: 1, they: 1, who: 1, please: 1, qa: 1 };
+  function extractOwner(line) {
+    var m;
+    m = /@([A-Za-z0-9가-힣._-]{1,20})/.exec(line);
+    if (m) return { name: m[1], index: m.index, len: m[0].length, kind: 'mention' };
+    m = /(?:담당자?|owner|assignee|책임자)\s*[:：]?\s*([A-Za-z가-힣][A-Za-z0-9가-힣._-]{1,15})/i.exec(line);
+    if (m) return { name: m[1], index: m.index, len: m[0].length, kind: 'label' };
+    m = /(?:^|\s)(내가|제가)\s/.exec(line);
+    if (m) return { name: '나', index: m.index + m[0].indexOf(m[1]), len: m[1].length, kind: 'pronoun' };
+    m = /^([가-힣]{2,4}|[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*[:：]/.exec(line);
+    if (m && !OWNER_STOP[m[1]]) return { name: m[1], index: 0, len: m[0].length, kind: 'prefix' };
+    m = /([가-힣]{2,4})\s*(?:님|씨|팀장|부장|차장|과장|대리|사원|주임|매니저|담당자|담당|개발자|디자이너|엔지니어|리드)/.exec(line);
+    if (m && !OWNER_STOP[m[1]]) return { name: m[1], index: m.index, len: m[0].length, kind: 'title' };
+    m = /\b([A-Z][a-z]{1,15})\s+(?:will|is going to|should|owns|handles|takes|updates|fixes|sends|prepares|reviews|checks|shares|schedules|writes|deploys|books|calls|emails)\b/.exec(line);
+    if (m && !EN_OWNER_STOP[m[1].toLowerCase()]) return { name: m[1], index: m.index, len: m[1].length, kind: 'en' };
+    m = /([가-힣A-Za-z]{1,10}(?:팀|파트))/.exec(line);
+    if (m) return { name: m[1], index: m.index, len: m[0].length, kind: 'team' };
+    return null;
+  }
+
+  var ACTION_RE = /(할\s*것|할것|하기로|하기|진행|준비|작성|수정|확인|검토|공유|발송|제출|예약|연락|정리|테스트|배포|구현|업로드|세팅|셋업|조정|체크|초안|리뷰|fix|update|send|prepare|review|check|share|schedule|deploy|write|draft|create|build|test|book|call|email|follow.?up|todo|action)/i;
+  var DECISION_RE = /(결정|확정|채택|승인\s*(?:함|했|하기로|됨)|합의|하기로\s*(?:함|했다|했음|결정)|agreed|decided|approved|finali[sz]ed|will\s+go\s+with)/i;
+  var BLOCKER_RE = /(막힘|막혀|막혔|blocked|블로커|대기\s*중|대기중|승인\s*대기|승인\s*필요|확인\s*대기|의존|waiting\s*(?:on|for)|pending|지연|없으면\s*(?:안|못)|cannot|can't)/i;
+
+  var HEDGES = [
+    { re: /(누군가|누군|아무나|적당한\s*사람|적당히|아무\s*사람|someone|somebody|anyone|whoever)/i,
+      label: '담당이 불명확한 표현', tip: '“누군가” 대신 실제 이름을 적으세요. 예) “김민수: …”' },
+    { re: /(팀에서|관련\s*팀|각자\s*알아서|알아서|팀\s*차원|the\s+team|everyone\s+should)/i,
+      label: '주체가 뭉뚱그려진 표현', tip: '“팀에서” 대신 “OO팀 김OO님이 …”처럼 한 사람을 적으세요.' },
+    { re: /(가능하면|시간\s*되면|여유\s*있으면|되면\s*해|if\s+possible|when\s+you\s+have\s+time)/i,
+      label: '조건부 약속', tip: '“가능하면”은 굳이 안 해도 된다는 뜻으로 읽힙니다. 날짜나 마감을 정해 주세요.' },
+    { re: /(추후|나중에|조만간|가까운\s*시일|\bsoon\b|\blater\b|eventually)/i,
+      label: '시점이 흐릿한 표현', tip: '“추후”는 날짜를 정해야 합니다. 예) “12월 30일까지”' },
+    { re: /(검토해\s*보|검토\s*해\s*보|고려해\s*보|생각해\s*보|살펴보|look\s+into|consider)/i,
+      label: '검토만 하겠다는 표현', tip: '“검토해 보기로”는 끝나지 않습니다. 결과물과 보고 시점을 정하세요.' },
+    { re: /(노력|최대한|try\s+to|do\s+my\s+best)/i,
+      label: '결과가 흐릿한 표현', tip: '“노력” 대신 완료 기준(무엇을 언제까지)을 적으세요.' },
+    { re: /(등등|기타\s*사항|(?:^|[\s,])등(?:[\s,]|$)|etc\.?)/i,
+      label: '범위가 넓은 표현', tip: '“등”은 빠진 일을 만듭니다. 항목을 나열해 주세요.' },
+    { re: /(미정|미확정|TBD|논의\s*예정|정해지면)/i,
+      label: '미확정', tip: '“미정”이면 누가 언제까지 정할지라도 함께 적으세요. 예) “기한: 12/26, 담당: …”' }
+  ];
+
+  function cleanLine(s) {
+    return String(s || '').replace(/\u00a0/g, ' ').replace(/^\s*(?:[-*•·▪◦]+|\d+[.)]|\[[ xX]?\])\s*/, '').replace(/\s+/g, ' ').trim();
+  }
+  function splitSentences(line) {
+    var out = [], cur = '', i, ch;
+    for (i = 0; i < line.length; i++) {
+      ch = line.charAt(i);
+      cur += ch;
+      if (ch === '.' || ch === '?' || ch === '!' || ch === '。' || ch === '？' || ch === '！') {
+        if (i + 1 >= line.length || /\s/.test(line.charAt(i + 1))) { out.push(cur.trim()); cur = ''; }
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out.filter(function (x) { return x.length > 1; });
+  }
+  function tagOf(line) {
+    var m = /^(결정(?:사항)?|decision|할\s*일|할일|액션(?:아이템)?|action(?:\s*item)?|todo|to-do|블로커|blocker|이슈|issue|질문|미결(?:\s*사항)?|open(?:\s*question)?)\s*[:：]\s*/i.exec(line);
+    if (!m) return { tag: '', text: line };
+    var t = m[1].toLowerCase();
+    var cat = /결정|decision/.test(t) ? 'decision' : /블로커|blocker|이슈|issue/.test(t) ? 'blocker' : /질문|미결|open/.test(t) ? 'question' : 'action';
+    return { tag: cat, text: line.slice(m[0].length).trim() };
+  }
+  function classify(line, owner, due, tag) {
+    if (tag) return tag;
+    if (BLOCKER_RE.test(line)) return 'blocker';
+    if (/\?|？/.test(line) || /(논의\s*필요|정해야\s*(?:함|한다|합니다)|질문|open\s*question)/i.test(line)) return 'question';
+    if (ACTION_RE.test(line)) return 'action';
+    if (owner && due) return 'action';
+    if (DECISION_RE.test(line)) return 'decision';
+    if (/(미정|TBD|확인\s*필요)/i.test(line)) return 'question';
+    return '';
+  }
+
+  function buildMailKo(title, to, items) {
+    var L = [];
+    L.push('제목: [' + title + '] 정리 — 확인 부탁드립니다');
+    L.push('');
+    var greet = to ? (/(님|분|여러분)$/.test(to) ? to : to + '님') : '팀원 여러분';
+    L.push(greet + ', 안녕하세요.');
+    L.push('');
+    L.push('오늘 ' + title + ' 내용을 아래와 같이 정리했습니다. 제가 잘못 이해한 부분이 있으면 편하게 알려 주세요.');
+    L.push('');
+    if (items.decisions.length) { L.push('■ 결정사항'); items.decisions.forEach(function (d) { L.push('- ' + d); }); L.push(''); }
+    if (items.actions.length) {
+      L.push('■ 할 일');
+      items.actions.forEach(function (a) {
+        var suf = a.due ? ' (기한 ' + ymd(a.due) + ')' : (/미정|TBD/.test(a.text) ? '' : ' (기한 미정)');
+        L.push('- ' + (a.owner ? a.owner : '(담당 미정)') + ': ' + a.text + suf);
+      });
+      L.push('');
+    }
+    if (items.blockers.length) { L.push('■ 블로커'); items.blockers.forEach(function (b) { L.push('- ' + b); }); L.push(''); }
+    if (items.questions.length) { L.push('■ 확인이 필요한 것'); items.questions.forEach(function (q) { L.push('- ' + q); }); L.push(''); }
+    L.push('담당이나 기한이 비어 있는 항목은 위에 표시해 두었습니다. 일정이나 역할이 어려우면 말씀 주세요 — 조정하겠습니다.');
+    L.push('감사합니다.');
+    return L.join('\n');
+  }
+  function buildMailEn(title, to, items) {
+    var L = [];
+    L.push('Subject: [' + title + '] Recap and action items');
+    L.push('');
+    L.push('Hi ' + (to || 'team') + ',');
+    L.push('');
+    L.push('Here is a quick recap of ' + title + '. If I misunderstood anything, please let me know — happy to correct it.');
+    L.push('');
+    if (items.decisions.length) { L.push('Decisions'); items.decisions.forEach(function (d) { L.push('- ' + d); }); L.push(''); }
+    if (items.actions.length) {
+      L.push('Action items');
+      items.actions.forEach(function (a) {
+        var suf = a.due ? ' (due ' + ymd(a.due) + ')' : (/미정|TBD|기한/.test(a.text) ? '' : ' (due TBD)');
+        L.push('- ' + (a.owner ? a.owner : '(owner TBD)') + ': ' + a.text + suf);
+      });
+      L.push('');
+    }
+    if (items.blockers.length) { L.push('Blockers'); items.blockers.forEach(function (b) { L.push('- ' + b); }); L.push(''); }
+    if (items.questions.length) { L.push('Open questions'); items.questions.forEach(function (q) { L.push('- ' + q); }); L.push(''); }
+    L.push('Items missing an owner or a due date are marked above. If timing or ownership is hard to meet, just let me know and we can adjust.');
+    L.push('Thanks,');
+    return L.join('\n');
+  }
+  function buildSlackKo(title, items) {
+    var L = ['[' + title + '] 정리 공유드립니다.'];
+    if (items.decisions.length) L.push('• 결정: ' + items.decisions.join(' / '));
+    if (items.actions.length) {
+      L.push('• 할 일:');
+      items.actions.forEach(function (a) { L.push('  - ' + (a.owner || '담당 미정') + ': ' + a.text + ' (~' + (a.due ? ymd(a.due).slice(5) : '기한 미정') + ')'); });
+    }
+    if (items.blockers.length) L.push('• 블로커: ' + items.blockers.join(' / '));
+    if (items.questions.length) L.push('• 확인 필요: ' + items.questions.join(' / '));
+    L.push('담당·기한이 비어 있는 항목은 알려 주시면 채워 넣겠습니다. 감사합니다.');
+    return L.join('\n');
+  }
+  function buildSlackEn(title, items) {
+    var L = ['Quick recap from ' + title + '.'];
+    if (items.decisions.length) L.push('• Decisions: ' + items.decisions.join(' / '));
+    if (items.actions.length) {
+      L.push('• Action items:');
+      items.actions.forEach(function (a) { L.push('  - ' + (a.owner || 'owner TBD') + ': ' + a.text + ' (~' + (a.due ? ymd(a.due).slice(5) : 'TBD') + ')'); });
+    }
+    if (items.blockers.length) L.push('• Blockers: ' + items.blockers.join(' / '));
+    if (items.questions.length) L.push('• Open: ' + items.questions.join(' / '));
+    L.push('If anything is missing an owner or a date, just reply and I will fill it in. Thanks!');
+    return L.join('\n');
+  }
+
+  function build() {
+    var out = $('bf-result');
+    var raw = $('bf-input').value || '';
+    if (raw.replace(/\s/g, '').length < 8) {
+      out.innerHTML = '<p class="lf-empty">위 칸에 회의록을 붙여넣고 <b>정리하기</b>를 누르면 결정사항·할 일·블로커·미결 질문과 팔로업 문구가 여기에 나옵니다. <b>예시 회의록</b>으로 먼저 모양을 볼 수 있습니다.</p>';
+      return;
+    }
+    var refDate = parseISODate($('bf-refdate').value) || today();
+    var title = ($('bf-title').value || '').trim() || '팀 회의';
+    var to = ($('bf-to').value || '').trim();
+    var lines = [];
+    raw.split(/\r?\n/).forEach(function (l) {
+      var c = cleanLine(l);
+      if (!c) return;
+      splitSentences(c).forEach(function (x) { lines.push(x); });
+    });
+    var items = { actions: [], decisions: [], blockers: [], questions: [] };
+    var hedges = [];
+    var seen = {};
+
+    lines.forEach(function (line) {
+      var tagInfo = tagOf(line);
+      var base = tagInfo.text || line;
+      if (!base) return;
+      var owner = extractOwner(base);
+      var dueInfo = resolveDate(base, refDate);
+      var cat = classify(base, owner, dueInfo, tagInfo.tag);
+      if (!cat) return;
+      var text = base;
+      if (owner) {
+        text = base.slice(0, owner.index) + base.slice(owner.index + owner.len);
+        if (owner.kind === 'mention') text = text.replace(/^[가-힣]{2,4}\s*[-–—:]\s*/, '');
+        text = text.replace(/^[\s:：,\-–—]+/, '').replace(/\s{2,}/g, ' ').replace(/[\s,;]+$/, '').trim();
+      }
+      if (!text) return;
+      var key = cat + '|' + text;
+      if (seen[key]) return;
+      seen[key] = true;
+      if (cat === 'action') {
+        items.actions.push({ text: text, owner: owner ? owner.name : '', due: dueInfo ? dueInfo.date : null, dueText: dueInfo ? dueInfo.text : '' });
+      } else if (cat === 'decision') {
+        items.decisions.push(text);
+      } else if (cat === 'blocker') {
+        items.blockers.push(text);
+      } else if (cat === 'question') {
+        items.questions.push(text);
+      }
+      HEDGES.forEach(function (h) {
+        if (!h.re.test(base)) return;
+        var found = null, i;
+        for (i = 0; i < hedges.length; i++) { if (hedges[i].line === base) { found = hedges[i]; break; } }
+        if (!found) { found = { line: base, labels: [], tips: [] }; hedges.push(found); }
+        if (found.labels.indexOf(h.label) < 0) { found.labels.push(h.label); found.tips.push(h.tip); }
+      });
+    });
+
+    var noOwner = items.actions.filter(function (a) { return !a.owner; }).length;
+    var noDue = items.actions.filter(function (a) { return !a.due; }).length;
+    var verdict;
+    if (!items.actions.length) verdict = '액션아이템이 뚜렷하게 잡히지 않았습니다.';
+    else if (noOwner || noDue) verdict = '할 일 ' + items.actions.length + '개 중 담당 ' + noOwner + '개·기한 ' + noDue + '개가 비어 있습니다.';
+    else verdict = '할 일 ' + items.actions.length + '개의 담당과 기한이 모두 채워져 있습니다.';
+
+    var html = '<div class="bf-chip-row">'
+      + '<span class="lf-chip">할 일 ' + items.actions.length + '</span>'
+      + '<span class="lf-chip">결정 ' + items.decisions.length + '</span>'
+      + '<span class="lf-chip">블로커 ' + items.blockers.length + '</span>'
+      + '<span class="lf-chip">미결 질문 ' + items.questions.length + '</span>'
+      + '<span class="lf-chip ' + (hedges.length ? 'mid' : 'ok') + '">흐릿한 표현 ' + hedges.length + '</span>'
+      + '</div>';
+    html += '<div class="lf-summary show"><div class="verdict"><strong>' + esc(verdict) + '</strong>'
+      + '<span class="lf-chip ' + ((noOwner || noDue) ? 'mid' : 'ok') + '">' + ((noOwner || noDue) ? '확인 필요' : '정리됨') + '</span></div>';
+    var warns = [];
+    if (noOwner) warns.push('담당자가 없는 할 일이 ' + noOwner + '개 있습니다.');
+    if (noDue) warns.push('기한이 없는 할 일이 ' + noDue + '개 있습니다.');
+    if (hedges.length) warns.push('책임이 흐려지는 표현이 ' + hedges.length + '곳 있습니다.');
+    if (warns.length) html += '<div class="bf-warn"><b>확인해 주세요</b><br>' + warns.map(esc).join('<br>') + '</div>';
+    html += '</div>';
+
+    html += '<div class="bf-block"><h4>할 일 · 액션아이템 <span class="bf-n">' + items.actions.length + '</span></h4>';
+    if (!items.actions.length) {
+      html += '<p class="lf-empty">액션아이템으로 볼 만한 줄이 없습니다. “누가 · 무엇을 · 언제까지” 형식으로 한 줄씩 적어 다시 시도해 보세요.</p>';
+    } else {
+      html += '<div class="bf-scroll"><table class="bf-table"><thead><tr><th>담당</th><th>기한</th><th>할 일</th><th>확인</th></tr></thead><tbody>';
+      items.actions.forEach(function (a) {
+        var flags = '';
+        if (!a.owner) flags += '<span class="lf-chip high">담당 미정</span> ';
+        if (!a.due) flags += '<span class="lf-chip mid">기한 없음</span>';
+        if (!flags) flags = '<span class="lf-chip ok">OK</span>';
+        html += '<tr><td>' + (a.owner ? esc(a.owner) : '<span class="bf-miss">미정</span>') + '</td>'
+          + '<td>' + (a.due ? esc(ymd(a.due)) : '<span class="bf-miss">미정</span>') + '</td>'
+          + '<td>' + esc(a.text) + '</td><td>' + flags + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="bf-block"><h4>결정사항 <span class="bf-n">' + items.decisions.length + '</span></h4>'
+      + (items.decisions.length ? '<ul class="bf-list">' + items.decisions.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>'
+        : '<p class="lf-empty">뚜렷한 결정사항이 없습니다.</p>') + '</div>';
+
+    html += '<div class="bf-block"><h4>블로커 <span class="bf-n">' + items.blockers.length + '</span></h4>'
+      + (items.blockers.length ? '<ul class="bf-list">' + items.blockers.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+        : '<p class="lf-empty">블로커로 적힌 줄이 없습니다.</p>') + '</div>';
+
+    html += '<div class="bf-block"><h4>미결 질문 <span class="bf-n">' + items.questions.length + '</span></h4>'
+      + (items.questions.length ? '<ul class="bf-list">' + items.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>'
+        : '<p class="lf-empty">미결 질문이 없습니다.</p>') + '</div>';
+
+    html += '<div class="bf-block"><h4>책임 회피 표현 <span class="bf-n">' + hedges.length + '</span></h4>';
+    if (!hedges.length) html += '<p class="lf-empty">“누군가·추후·가능하면” 같은 흐릿한 표현은 찾지 못했습니다.</p>';
+    else {
+      hedges.forEach(function (h) {
+        html += '<div class="bf-hedge"><div class="bf-hedge-line">' + esc(h.line) + '</div><p><b>' + esc(h.labels.join(' · ')) + '</b> — ' + esc(h.tips.join(' ')) + '</p></div>';
+      });
+    }
+    html += '</div>';
+
+    var mailKo = buildMailKo(title, to, items);
+    var mailEn = buildMailEn(title, to, items);
+    var slackKo = buildSlackKo(title, items);
+    var slackEn = buildSlackEn(title, items);
+    function msgCard(label, id, text) {
+      return '<div class="bf-msg"><div class="bf-msg-head"><b>' + label + '</b><button class="lf-copy" type="button" data-copy="' + id + '">복사</button></div><pre id="' + id + '">' + esc(text) + '</pre></div>';
+    }
+    html += '<div class="bf-block"><h4>상대방 기분 안 상하는 팔로업 문구</h4><div class="bf-msg-grid">'
+      + msgCard('국문 팔로업 메일', 'bf-mail-ko', mailKo)
+      + msgCard('English follow-up email', 'bf-mail-en', mailEn)
+      + msgCard('국문 슬랙 메시지', 'bf-slack-ko', slackKo)
+      + msgCard('English Slack message', 'bf-slack-en', slackEn)
+      + '</div></div>';
+
+    out.innerHTML = html;
+  }
+
+  var SAMPLE = [
+    '12/22 (월) 주간 팀 미팅 - 참석: 김민수, 박지영, 이도윤, 최서연',
+    '1. 안건: 랜딩 페이지 리뉴얼 현황',
+    '2. 출시일은 1월 15일로 확정함',
+    '3. 김민수: 랜딩 페이지 카피 수정 12/26까지',
+    '4. 박지영 @지영 - 신규 배너 시안 3종 제작, 12월 30일까지 공유',
+    '5. 이도윤: 결제 모듈 연동 테스트는 PG사 승인 대기 중이라 막혀 있음',
+    '6. 누군가가 이용약관 페이지를 정리해 주기로 함',
+    '7. 개인정보 처리방침 업데이트는 추후에 검토해 보기로',
+    '8. 다음 회의에서 가격 정책 논의 필요?',
+    '9. 최서연: 앱스토어 스크린샷 준비 (기한 미정)',
+    '10. QA 일정은 팀에서 알아서 조정',
+    '11. 마케팅팀: 인스타그램 캠페인 초안 다음 주 월요일까지',
+    '12. 회의록은 내가 직접 작성하고, 결정사항은 슬랙에 공유'
+  ].join('\n');
+
+  function fillSample() {
+    $('bf-input').value = SAMPLE;
+    $('bf-title').value = '주간 팀 미팅';
+    $('bf-to').value = '팀원 여러분';
+    $('bf-refdate').value = '2026-12-23';
+  }
+  function clearAll() {
+    $('bf-input').value = '';
+    $('bf-title').value = '';
+    $('bf-to').value = '';
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.lf-copy') : null;
+    if (!btn) return;
+    var el = $(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent || el.innerText || '';
+    function done() { var old = btn.textContent; btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = old; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  if (!$('bf-refdate').value) $('bf-refdate').value = ymd(today());
+  $('bf-input').addEventListener('input', function () { clearTimeout(window.__bfT); window.__bfT = setTimeout(build, 350); });
+  ['bf-title', 'bf-to', 'bf-refdate'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { clearTimeout(window.__bfT); window.__bfT = setTimeout(build, 350); });
+  });
+  $('bf-build').addEventListener('click', build);
+  $('bf-sample').addEventListener('click', function () { fillSample(); build(); });
+  $('bf-clear').addEventListener('click', function () { clearAll(); build(); });
+  $('bf-print').addEventListener('click', function () { build(); window.print(); });
+
+  build();
+
+})();
+</script>
+</body>
+</html>

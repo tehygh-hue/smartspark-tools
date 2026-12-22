@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>환불·차지백 증빙 패키저 — 분쟁 제출용 1장 증빙과 이의신청 문구 | SmartSpark Tools</title>
+<meta name="description" content="결제일·금액·상점·사유와 타임라인을 적으면 카드사·PG·PayPal·플랫폼에 낼 수 있는 구조화된 증빙 시트(인쇄·PDF)와 국문·영문 이의신청 문구를 자동으로 만들어 줍니다. 가입 없음, 브라우저에서만 동작.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/refund-evidence-packager/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="환불·차지백 증빙 패키저 — 분쟁 제출용 1장 증빙과 이의신청 문구">
+<meta property="og:description" content="결제 정보와 타임라인을 적으면 증빙 시트 1장과 국문·영문 이의신청 문구를 만들어 줍니다. 무료, 가입 없음, 입력은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/refund-evidence-packager/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="환불·차지백 증빙 패키저 — 분쟁 제출용 1장 증빙과 이의신청 문구">
+<meta name="twitter:description" content="결제 정보와 타임라인을 적으면 증빙 시트 1장과 국문·영문 이의신청 문구를 만들어 줍니다. 무료, 가입 없음, 입력은 브라우저 밖으로 나가지 않습니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "환불·차지백 증빙 패키저",
+  "url": "https://smartspark-tools.dynv6.net/refund-evidence-packager/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "결제 정보와 타임라인을 적으면 증빙 시트와 국문·영문 이의신청 문구를 만들어 주는 무료 한국어 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "환불·차지백 증빙 패키저",
+      "item": "https://smartspark-tools.dynv6.net/refund-evidence-packager/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 도구가 대신 이의제기를 접수해 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 도구는 증빙 시트와 이의신청 문구를 만들어 주는 도구이며, 실제 접수는 카드사·PG·PayPal·플랫폼의 앱이나 고객센터에서 본인이 하셔야 합니다. 만든 문구를 접수 화면에 붙여넣고, 증빙 시트를 PDF로 첨부하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 증빙을 준비해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결제 영수증·카드 승인 내역, 주문 확인서, 배송 조회 기록, 상점과의 대화 캡처가 기본입니다. 파손·설명 불일치라면 상품 사진이나 개봉 영상, 환불을 거절당했다면 상점의 거절 답변 캡처를 함께 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제출 기한은 정확한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구는 일반적으로 안내되는 기준(카드사·PG는 결제일부터 120일, PayPal은 거래일부터 180일)으로 계산해 남은 날을 보여 줍니다. 카드 상품·계약·플랫폼마다 다르니 접수 전에 카드사·결제사의 최신 기준을 꼭 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증빙에 개인정보가 들어가도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필요한 정보만 넣고 주민등록번호 전체, 카드번호 전체, 비밀번호는 가리세요. 입력한 내용은 이 브라우저 탭 안에서만 처리되며 서버로 전송·저장되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국문과 영문 문구를 둘 다 만들어 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 국내 카드사·플랫폼에는 국문을, PayPal·해외 카드사·해외 판매자에게는 영문 문구를 쓰시면 됩니다. 둘 다 복사 버튼으로 한 번에 복사할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인쇄·PDF는 어떻게 저장하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘증빙 시트 인쇄·PDF’ 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 대상을 ‘PDF로 저장’으로 고르면 증빙 시트 한 장이 PDF 파일로 저장됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .lf-input textarea { width: 100%; min-height: 230px; font: inherit; font-size: .95rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: .8rem .9rem; resize: vertical; }
+  .lf-input textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .lf-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .lf-summary { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card-2); padding: .9rem 1rem; display: none; }
+  .lf-summary.show { display: block; }
+  .lf-summary .verdict { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .lf-summary .verdict strong { font-family: var(--display); font-size: 1.25rem; letter-spacing: -.02em; }
+  .lf-summary .counts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .lf-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--line-strong); }
+  .lf-chip.high { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, var(--card)); }
+  .lf-chip.mid { color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); background: var(--accent-wash); }
+  .lf-chip.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--line)); background: var(--green-wash); }
+  .lf-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+  .lf-card { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+  .lf-card.high { border-left: 4px solid var(--red); }
+  .lf-card.mid { border-left: 4px solid var(--accent); }
+  .lf-card .lf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .45rem; }
+  .lf-card .lf-sev { font-size: .7rem; font-weight: 700; letter-spacing: .08em; padding: .16rem .5rem; border-radius: 6px; }
+  .lf-card.high .lf-sev { color: #fff; background: var(--red); }
+  .lf-card.mid .lf-sev { color: var(--accent-ink); background: var(--accent); }
+  .lf-card .lf-label { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+  .lf-clause { font-size: .92rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; white-space: pre-wrap; word-break: break-word; }
+  .lf-clause mark { background: color-mix(in srgb, var(--red) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 .12em; }
+  .lf-card.mid .lf-clause mark { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .lf-why { margin-top: .55rem; font-size: .86rem; color: var(--ink-soft); line-height: 1.65; }
+  .lf-fix { margin-top: .55rem; border: 1px dashed var(--line-strong); border-radius: 10px; padding: .55rem .7rem; background: var(--card-2); }
+  .lf-fix .lf-fix-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: .3rem; }
+  .lf-fix p { font-size: .88rem; color: var(--ink); line-height: 1.65; }
+  .lf-copy { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 8px; padding: .25rem .55rem; font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
+  .lf-copy:hover { border-color: var(--accent); }
+  .lf-empty { margin-top: .8rem; font-size: .88rem; color: var(--muted); }
+  .ck-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .9rem; }
+  .ck-item { display: flex; gap: .55rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); font-size: .87rem; line-height: 1.55; color: var(--ink-soft); }
+  .ck-item input { margin-top: .2rem; accent-color: var(--accent); }
+  .lf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .lf-step { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 1rem 1.1rem; }
+  .lf-step b { display: block; font-family: var(--display); font-size: 1rem; margin-bottom: .3rem; }
+  .lf-step p { font-size: .87rem; color: var(--muted); }
+  .lf-note { font-size: .8rem; color: var(--muted); margin-top: .6rem; line-height: 1.6; }
+  .lf-reply { display: flex; flex-direction: column; gap: .55rem; }
+  .lf-reply-row { display: flex; justify-content: space-between; align-items: flex-start; gap: .7rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); }
+  .lf-reply-row p { font-size: .87rem; line-height: 1.6; }
+  .lf-danger { background: color-mix(in srgb, var(--red) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); border-radius: 12px; padding: .7rem .85rem; font-size: .87rem; line-height: 1.65; color: var(--ink-soft); }
+  @media (max-width: 760px) {
+    .lf-steps, .ck-list { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .head, .skip, .lf-actions, .foot, .bcrumb, .lf-copy, .btn, #theme-toggle { display: none !important; }
+    .lf-summary, .lf-card, .lf-fix { break-inside: avoid; }
+    body { background: #fff; }
+  }
+
+  #rf-result { margin-top: 1.2rem; }
+  .rf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .rf-grid .field { margin-bottom: 0; }
+  .rf-grid .span2 { grid-column: 1 / -1; }
+  .rf-input, .rf-select { width: 100%; font: inherit; font-size: .92rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .65rem; }
+  .rf-input:focus, .rf-select:focus, textarea.rf-ta:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  textarea.rf-ta { width: 100%; font: inherit; font-size: .9rem; line-height: 1.6; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: .55rem .65rem; resize: vertical; }
+  .rf-ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .8rem; }
+  .rf-ev { display: flex; gap: .45rem; align-items: flex-start; font-size: .85rem; color: var(--ink-soft); line-height: 1.45; }
+  .rf-ev input { margin-top: .15rem; accent-color: var(--accent); }
+  .field label.rf-ev { justify-content: flex-start; gap: .45rem; margin-bottom: 0; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .rf-chip-row { display: flex; flex-wrap: wrap; gap: .45rem; margin: .6rem 0 .2rem; }
+  .rf-warn { margin-top: .7rem; border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); background: color-mix(in srgb, var(--red) 7%, var(--card)); border-radius: 12px; padding: .65rem .8rem; font-size: .85rem; line-height: 1.6; }
+  .rf-warn b { color: var(--ink); }
+  .rf-sheet { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: 1.1rem 1.2rem; }
+  .rf-sheet h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
+  .rf-sheet h4 { font-family: var(--display); font-size: .86rem; letter-spacing: .02em; margin: .85rem 0 .35rem; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
+  .rf-sheet-top { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: .6rem; }
+  .rf-sheet-kicker { font-size: .68rem; letter-spacing: .14em; color: var(--muted); font-weight: 700; margin-bottom: .15rem; }
+  .rf-sheet-meta { font-size: .72rem; color: var(--muted); text-align: right; line-height: 1.5; }
+  .rf-sheet-meta b { color: var(--ink); font-weight: 600; }
+  .rf-table { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.5; }
+  .rf-table th, .rf-table td { border: 1px solid var(--line); padding: .38rem .5rem; text-align: left; vertical-align: top; }
+  .rf-table th { background: var(--card-2); font-weight: 600; color: var(--ink-soft); white-space: nowrap; width: 19%; }
+  .rf-text { white-space: pre-wrap; word-break: break-word; font-size: .82rem; line-height: 1.6; margin: .25rem 0 0; }
+  .rf-ev-list { margin: .25rem 0 0; padding-left: 1.2rem; font-size: .8rem; line-height: 1.6; }
+  .rf-cert { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .5rem; font-size: .78rem; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .rf-texts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .rf-text-card { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+  .rf-text-card pre { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; line-height: 1.55; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; max-height: 420px; overflow: auto; margin: .5rem 0 0; }
+  .rf-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+  .rf-head b { font-size: .8rem; color: var(--ink-soft); letter-spacing: .02em; }
+  @media (max-width: 760px) {
+    .rf-grid, .rf-ev-grid, .rf-texts { grid-template-columns: 1fr; }
+    .rf-sheet-top { flex-direction: column; }
+    .rf-sheet-meta { text-align: left; }
+  }
+  @media print {
+    .head, .skip, .foot, .bcrumb, .hero, .no-print, .playbook, .ex-faq, .related-sec, .howto-sec, .check-sec { display: none !important; }
+    .section { padding: 0 !important; }
+    .tool { border: 0 !important; box-shadow: none !important; background: #fff !important; }
+    .tool-head { display: none !important; }
+    .tool-inputs { padding: 0 !important; }
+    .rf-sheet { border: 0; border-radius: 0; padding: 0; margin: 0; }
+    .rf-texts { display: none !important; }
+    body { background: #fff !important; }
+    .rf-sheet, .rf-table tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">바로 검사하기</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/excel-formula-helper/">엑셀 수식</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/invoice-generator/">Invoice</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / 환불·차지백 증빙 패키저</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">refund · chargeback · 증빙 정리</p>
+      <h1>환불 거부당했을 때, <em>증빙 한 장</em>으로 정리해 드립니다.</h1>
+      <p class="hero-lead">결제일·금액·상점·사유와 타임라인만 적으면 카드사·PG·PayPal·플랫폼에 낼 수 있는 구조화된 증빙 시트와 국문·영문 이의신청 문구를 만들어 드립니다. 인쇄해서 PDF로 저장하고 그대로 제출하세요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">증빙 만들기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#faq">자주 묻는 질문</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 증빙 시트 인쇄·PDF</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 국문·영문 이의신청 문구</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 입력은 브라우저 밖으로 안 나감</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>분쟁 대상</span><b>카드사·PG·PayPal</b></div>
+        <div><span>제출 기한</span><b>자동 계산</b></div>
+        <div><span>증빙 목록</span><b>8가지 체크</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="이 도구가 만드는 것">
+      <p class="eyebrow" style="margin-bottom:.7rem">무엇이 나오나요</p>
+      <div class="row"><span>구조화된 증빙 시트</span><b>1장 · 인쇄</b></div>
+      <div class="row"><span>타임라인 표</span><b>자동 정리</b></div>
+      <div class="row"><span>국문 이의신청 문구</span><b>복사</b></div>
+      <div class="row"><span>English dispute statement</span><b>복사</b></div>
+      <div class="row"><span>제출 기한 계산</span><b>D-day</b></div>
+      <div class="big"><span>결과</span><strong class="mono">PDF 1장 + 문구 2종</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">적은 내용은 이 브라우저 탭 밖으로 나가지 않습니다. 실제 제출 전 카드사·플랫폼의 최신 기준을 확인하세요.</p>
+    </aside>
+  </div>
+</section>
+
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head no-print">
+      <p class="eyebrow">the packager</p>
+      <h2>결제 정보와 상황을 적으면 증빙 시트와 이의신청 문구가 나옵니다</h2>
+      <p>카드사·PG·PayPal·플랫폼에 낼 수 있도록 거래 정보·타임라인·증빙 목록을 한 장의 증빙 시트로 정리하고, 국문·영문 이의신청 문구를 함께 만들어 드립니다. 입력하는 대로 결과가 바뀝니다.</p>
+    </div>
+    <article class="tool">
+      <div class="tool-head no-print">
+        <span class="tool-num">&#128179;</span>
+        <div>
+          <h3>환불·차지백 증빙 패키저</h3>
+          <p>증빙 시트 1장(인쇄·PDF) · 국문/영문 이의신청 문구 · 제출 기한 자동 계산 · 입력은 브라우저 밖으로 나가지 않습니다.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="rf-form no-print">
+          <div class="rf-grid">
+            <div class="field">
+              <label for="rf-target">분쟁 대상 <small>어디에 이의를 제기하나요</small></label>
+              <select class="rf-select" id="rf-target">
+                <option value="card">신용카드사 이의제기 (차지백)</option>
+                <option value="pg">PG·결제대행사</option>
+                <option value="paypal">PayPal 분쟁 (Resolution Center)</option>
+                <option value="platform">쇼핑 플랫폼 고객센터 (쿠팡 등)</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rf-issuer">카드사·결제사 이름 <small>선택 · 예) 신한카드</small></label>
+              <input class="rf-input" id="rf-issuer" type="text" placeholder="예) 신한카드, PayPal, 쿠팡" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rf-date">결제일 <small>카드 승인·결제가 찍힌 날</small></label>
+              <input class="rf-input" id="rf-date" type="date">
+            </div>
+            <div class="field">
+              <label for="rf-amount">결제 금액 <small>숫자만 적어도 됩니다</small></label>
+              <div style="display:flex;gap:.5rem">
+                <input class="rf-input" id="rf-amount" type="text" inputmode="decimal" placeholder="예) 129000" autocomplete="off">
+                <select class="rf-select" id="rf-currency" style="width:7.5rem;flex:0 0 auto">
+                  <option value="KRW">원 (KRW)</option>
+                  <option value="USD">$ (USD)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rf-merchant">상점·판매자명 <small>결제 내역에 찍힌 이름</small></label>
+              <input class="rf-input" id="rf-merchant" type="text" placeholder="예) 문구온라인몰" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rf-order">주문번호·거래 ID <small>선택</small></label>
+              <input class="rf-input" id="rf-order" type="text" placeholder="예) ORD-20261120-8842" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rf-method">결제수단 <small>선택 · 카드 끝 4자리 등</small></label>
+              <input class="rf-input" id="rf-method" type="text" placeholder="예) 신한카드 ****1234" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rf-reason">분쟁 사유 <small>가장 가까운 것 하나</small></label>
+              <select class="rf-select" id="rf-reason">
+                <option value="">선택하세요</option>
+                <option value="not-delivered">상품 미배송</option>
+                <option value="not-as-described">상품이 설명과 다름</option>
+                <option value="damaged">상품 파손·하자</option>
+                <option value="canceled">취소했는데 결제됨</option>
+                <option value="duplicate">중복 결제</option>
+                <option value="not-rendered">서비스 미제공</option>
+                <option value="refused">환불 요청 거절</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rf-request">요구 사항 <small>무엇을 원하나요</small></label>
+              <select class="rf-select" id="rf-request">
+                <option value="full-refund">전액 환불</option>
+                <option value="partial-refund">부분 환불</option>
+                <option value="chargeback">청구 취소·차지백</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rf-name">신청인 이름 <small>선택</small></label>
+              <input class="rf-input" id="rf-name" type="text" placeholder="예) 홍길동" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rf-contact">연락처·이메일 <small>선택</small></label>
+              <input class="rf-input" id="rf-contact" type="text" placeholder="예) 010-0000-0000" autocomplete="off">
+            </div>
+            <div class="field span2">
+              <label for="rf-summary">무슨 일이 있었나요 <small>사실관계 요약 — 날짜와 한 일을 담백하게</small></label>
+              <textarea class="rf-ta" id="rf-summary" rows="3" placeholder="예) 11월 20일 주문·결제했지만 2주가 지나도 배송되지 않았습니다. 세 번 문의했으나 &quot;확인 중&quot; 답변만 받았고, 환불 요청 후 답이 없습니다."></textarea>
+            </div>
+            <div class="field span2">
+              <label for="rf-timeline">타임라인 <small>한 줄에 하나: 날짜 내용</small></label>
+              <textarea class="rf-ta" id="rf-timeline" rows="4" placeholder="2026-11-20 상품 주문 및 129,000원 결제&#10;2026-11-27 판매자에게 배송 문의&#10;2026-12-12 환불 요청"></textarea>
+            </div>
+            <div class="field span2">
+              <label for="rf-chat">상점과 주고받은 대화 메모 <small>선택 · 캡처에 적힌 날짜와 말을 옮겨 적기</small></label>
+              <textarea class="rf-ta" id="rf-chat" rows="3" placeholder="11/27 판매자: 확인 중입니다&#10;12/12 나: 환불 요청합니다."></textarea>
+            </div>
+          </div>
+          <div class="field" style="margin-top:.9rem">
+            <label>첨부할 증빙 <small>체크한 항목이 증빙 시트 목록에 들어갑니다</small></label>
+            <div class="rf-ev-grid">
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-receipt"> <span>결제 영수증·카드 승인 내역</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-order"> <span>주문 확인서·주문 내역 화면</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-delivery"> <span>배송 조회 기록·운송장</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-chat"> <span>상점과의 대화·문자 캡처</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-photo"> <span>상품 사진·개봉 영상</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-cancel"> <span>취소·환불 요청 기록</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-refusal"> <span>상점의 거절 답변</span></label>
+            <label class="rf-ev"><input type="checkbox" id="rf-ev-ad"> <span>상품 페이지·광고 캡처</span></label>
+            </div>
+          </div>
+          <div class="lf-actions">
+            <button class="btn btn-primary" id="rf-build" type="button">증빙 만들기</button>
+            <button class="btn btn-ghost" id="rf-sample" type="button">예시 채우기</button>
+            <button class="btn btn-ghost" id="rf-clear" type="button">지우기</button>
+            <button class="btn btn-ghost" id="rf-print" type="button">증빙 시트 인쇄·PDF</button>
+          </div>
+        </div>
+        <div id="rf-result" aria-live="polite"></div>
+        <p class="lf-note no-print">이 도구는 서식·정리를 돕는 참고용 도구이며 법률 자문이 아닙니다. 실제 접수와 결과는 카드사·PG·PayPal·플랫폼의 기준에 따릅니다. 주민등록번호·카드번호 전체는 가리고 넣으세요.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section howto-sec no-print" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이렇게 쓰세요</p>
+      <h2>세 단계면 제출용 증빙이 됩니다</h2>
+    </div>
+    <div class="lf-steps">
+      <div class="lf-step">
+        <b>1. 결제 정보와 상황을 적기</b>
+        <p>결제일·금액·상점·사유를 고르고, 무슨 일이 있었는지와 타임라인을 한 줄에 하나씩 적습니다.</p>
+      </div>
+      <div class="lf-step">
+        <b>2. 증빙 체크하고 기한 확인</b>
+        <p>가진 증빙을 체크하면 목록에 들어가고, 결제일 기준 제출 기한을 계산해 남은 날을 보여 줍니다.</p>
+      </div>
+      <div class="lf-step">
+        <b>3. 인쇄·PDF + 문구 복사</b>
+        <p>‘증빙 시트 인쇄·PDF’로 한 장을 저장하고, 국문·영문 이의신청 문구를 복사해 접수 화면에 붙여넣습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section check-sec no-print" id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">제출 전 체크리스트</p>
+      <h2>이것만은 먼저 확인하세요</h2>
+    </div>
+    <div class="ck-list">
+      <label class="ck-item"><input type="checkbox"> <span>결제일을 카드 명세서·승인 문자에서 확인했다 (주문일이 아니라 결제일 기준)</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>가맹점명이 명세서에 찍힌 이름과 같다 (쇼핑몰 이름과 다를 수 있음)</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>주민등록번호·카드번호 전체·비밀번호는 가렸다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>상점에 먼저 환불·취소를 요청했고 그 기록이 있다 (플랫폼·카드사 접수 전 필수인 경우 많음)</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>상점의 답변 거절·무응답 화면을 캡처해 두었다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>배송 조회 기록·운송장 번호를 저장했다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>상품 사진·개봉 영상·상품 페이지 캡처가 있다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>결제일로부터 남은 기한을 카드사·결제사 앱에서 확인했다</span></label>
+    </div>
+    <p class="lf-note">제출 기한 안내는 일반적인 기준입니다. 카드 상품·계약·플랫폼마다 다르니 접수 전에 카드사·결제사에 꼭 확인하세요.</p>
+  </div>
+</section>
+
+<section class="section related-sec no-print" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이어서 쓰면 좋은 것</p>
+      <h2>환불·분쟁을 준비할 때 함께 보세요</h2>
+    </div>
+    <div class="rec-grid four">
+      <article class="rec">
+        <span class="tagline">무료 · 가입 없음</span>
+        <h3><a href="/lease-redflag-scanner/">전세·월세 특약 스캐너</a></h3>
+        <p>계약서 특약에서 위험 문장을 찾아 대안 문구를 보여 줍니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">무료 · 가입 없음</span>
+        <h3><a href="/used-market-scam-check/">중고거래 사기 검진기</a><a href="/refund-evidence-packager/">환불·차지백 증빙 패키저</a><a href="/blame-free-actions/">회의록 액션아이템 추출기</a><a href="/korea-clinic-cards/">한국 병원·약국 지시 카드</a></h3>
+        <p>거래 대화에서 계좌 변경·선입금 유도 패턴을 짚어 줍니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">free · no sign-up</span>
+        <h3><a href="/invoice-generator/">Invoice generator</a></h3>
+        <p>내역서·청구서를 브라우저에서 PDF로 만듭니다.</p>
+      </article>
+      <article class="rec">
+        <span class="tagline">free · no sign-up</span>
+        <h3><a href="/#directory">전체 도구 목록</a></h3>
+        <p>SmartSpark Tools의 무료 도구를 한 곳에서.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">SmartSpark 스토어</p>
+        <h2>이런 확인을 매번 반복하지 않으려면</h2>
+        <p>계약서·거래 대화를 정리해 두는 실무 체크리스트와 템플릿을 SmartSpark 스토어에서 받아 볼 수 있습니다. 이 페이지의 무료 도구와 함께 쓰면 확인할 항목을 놓치지 않습니다.</p>
+        <ul>
+          <li>확인 항목을 한 장으로 정리해 두고 반복 사용</li>
+          <li>계약·거래 전에 빠르게 훑는 체크리스트 형식</li>
+          <li>영문 디지털 상품 · 즉시 다운로드</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">Gumroad에서 즉시 다운로드 · 가격과 환불은 Gumroad 정책을 따릅니다.</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">스마트스파크 스토어</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh2.gumroad.com/" target="_blank" rel="sponsored noopener">스토어 보기 &nearr;</a>
+        <small>Instant download on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ex-faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details open>
+      <summary>이 도구가 대신 이의제기를 접수해 주나요?</summary>
+      <p>아니요. 이 도구는 증빙 시트와 이의신청 문구를 만들어 주는 도구이며, 실제 접수는 카드사·PG·PayPal·플랫폼의 앱이나 고객센터에서 본인이 하셔야 합니다. 만든 문구를 접수 화면에 붙여넣고, 증빙 시트를 PDF로 첨부하세요.</p>
+    </details>
+    <details>
+      <summary>어떤 증빙을 준비해야 하나요?</summary>
+      <p>결제 영수증·카드 승인 내역, 주문 확인서, 배송 조회 기록, 상점과의 대화 캡처가 기본입니다. 파손·설명 불일치라면 상품 사진이나 개봉 영상, 환불을 거절당했다면 상점의 거절 답변 캡처를 함께 넣으세요.</p>
+    </details>
+    <details>
+      <summary>제출 기한은 정확한가요?</summary>
+      <p>이 도구는 일반적으로 안내되는 기준(카드사·PG는 결제일부터 120일, PayPal은 거래일부터 180일)으로 계산해 남은 날을 보여 줍니다. 카드 상품·계약·플랫폼마다 다르니 접수 전에 카드사·결제사의 최신 기준을 꼭 확인하세요.</p>
+    </details>
+    <details>
+      <summary>증빙에 개인정보가 들어가도 되나요?</summary>
+      <p>필요한 정보만 넣고 주민등록번호 전체, 카드번호 전체, 비밀번호는 가리세요. 입력한 내용은 이 브라우저 탭 안에서만 처리되며 서버로 전송·저장되지 않습니다.</p>
+    </details>
+    <details>
+      <summary>국문과 영문 문구를 둘 다 만들어 주나요?</summary>
+      <p>네. 국내 카드사·플랫폼에는 국문을, PayPal·해외 카드사·해외 판매자에게는 영문 문구를 쓰시면 됩니다. 둘 다 복사 버튼으로 한 번에 복사할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>인쇄·PDF는 어떻게 저장하나요?</summary>
+      <p>‘증빙 시트 인쇄·PDF’ 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 대상을 ‘PDF로 저장’으로 고르면 증빙 시트 한 장이 PDF 파일로 저장됩니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>함께 쓰면 좋은 도구</h2>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/lease-redflag-scanner/">전세·월세 특약 레드플래그 스캐너</a> &mdash; 계약서 특약에서 위험 문구 찾기</li>
+          <li><a href="/used-market-scam-check/">중고거래 사기·네고 대화 검진기</a> &mdash; 당근·중고나라 대화 속 위험 신호</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; 환불·분쟁 때 첨부할 내역서 만들기</li>
+          <li><a href="/#directory">전체 도구 목록</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">광고와 몇 개의 제휴 링크, 그리고 <a href="https://ko-fi.com/kstarsaju" target="_blank" rel="noopener">Ko-fi</a> 후원으로 운영합니다. 붙여넣은 내용은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/lease-redflag-scanner/">전세·월세 특약 스캐너</a><a href="/used-market-scam-check/">중고거래 사기 검진기</a><a href="/excel-formula-helper/">엑셀 수식 생성기</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a><a href="/mortgage-calculator/">Mortgage</a><a href="/auto-loan-calculator/">Auto loan</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>이 도구는 참고용 서식·정리 도구이며 법률 자문이 아닙니다. 실제 분쟁의 결과는 카드사·PG·PayPal·플랫폼의 기준에 따릅니다. 일부 링크는 제휴 링크입니다.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 23 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var TARGETS = {
+    card: { ko: '신용카드사 이의제기', en: 'Credit card issuer', days: 120, note: '통상 결제일로부터 120일 이내 (카드사·카드 상품별 기준 확인)' },
+    pg:   { ko: 'PG·결제대행사', en: 'Payment gateway', days: 120, note: 'PG·카드사 기준에 따라 다릅니다. 통상 120일 이내로 안내됩니다' },
+    paypal: { ko: 'PayPal 분쟁', en: 'PayPal dispute', days: 180, note: 'PayPal 분쟁 접수는 거래일로부터 180일 이내 (계정·거래 유형별 기준 확인)' },
+    platform: { ko: '쇼핑 플랫폼 고객센터', en: 'Shopping platform support', days: 0, note: '플랫폼 약관·고객센터 기준을 확인하세요' },
+    other: { ko: '기타', en: 'Other', days: 0, note: '받는 곳의 기준을 확인하세요' }
+  };
+  var REASONS = {
+    'not-delivered': { ko: '상품 미배송', en: 'Item not delivered' },
+    'not-as-described': { ko: '상품이 설명과 다름', en: 'Item not as described' },
+    'damaged': { ko: '상품 파손·하자', en: 'Item arrived damaged or defective' },
+    'canceled': { ko: '취소했는데 결제됨', en: 'Charged after cancellation' },
+    'duplicate': { ko: '중복 결제', en: 'Duplicate charge' },
+    'not-rendered': { ko: '서비스 미제공', en: 'Service not provided' },
+    'refused': { ko: '환불 요청 거절', en: 'Refund request refused' },
+    'other': { ko: '기타', en: 'Other' }
+  };
+  var EVIDENCE = [
+    { id: 'receipt', ko: '결제 영수증·카드 승인 내역', en: 'Payment receipt / card approval record' },
+    { id: 'order', ko: '주문 확인서·주문 내역 화면', en: 'Order confirmation / order details screen' },
+    { id: 'delivery', ko: '배송 조회 기록·운송장', en: 'Delivery tracking record' },
+    { id: 'chat', ko: '상점과의 대화·문자 캡처', en: 'Chat / message screenshots with the merchant' },
+    { id: 'photo', ko: '상품 사진·개봉 영상', en: 'Photos or unboxing video of the item' },
+    { id: 'cancel', ko: '취소·환불 요청 기록', en: 'Cancellation / refund request record' },
+    { id: 'refusal', ko: '상점의 거절 답변', en: 'Merchant refusal reply' },
+    { id: 'ad', ko: '상품 페이지·광고 캡처', en: 'Product page / advertisement screenshot' }
+  ];
+  var REQUESTS = {
+    'full-refund': { ko: '결제 금액 전액을 환불(결제 취소)해 주시기 바랍니다.', en: 'Please refund the full amount and reverse the charge.' },
+    'partial-refund': { ko: '결제 금액 중 일부를 환불해 주시기 바랍니다.', en: 'Please issue a partial refund of the amount.' },
+    'chargeback': { ko: '해당 결제에 대한 청구 취소(차지백)를 요청합니다.', en: 'Please process a chargeback / reverse the charge.' }
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function parseISODate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function commas(n) {
+    var s = String(n), neg = s.charAt(0) === '-', out = '', i, dot, ip, dp;
+    if (neg) s = s.slice(1);
+    dot = s.indexOf('.');
+    ip = dot >= 0 ? s.slice(0, dot) : s;
+    dp = dot >= 0 ? s.slice(dot) : '';
+    for (i = 0; i < ip.length; i++) {
+      if (i > 0 && (ip.length - i) % 3 === 0) out += ',';
+      out += ip.charAt(i);
+    }
+    return (neg ? '-' : '') + out + dp;
+  }
+  function toAmount(v) {
+    var s = String(v || '').replace(/,/g, '').replace(/[^0-9.]/g, '');
+    if (!s) return NaN;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function money(v, cur) {
+    if (!isFinite(v)) return '';
+    if (cur === 'USD') return '$' + commas(v.toFixed(2));
+    return commas(Math.round(v)) + '원';
+  }
+  function moneyEn(v, cur) {
+    if (!isFinite(v)) return '';
+    if (cur === 'USD') return 'USD ' + commas(v.toFixed(2));
+    return 'KRW ' + commas(Math.round(v));
+  }
+  function parseTimeline(txt) {
+    var rows = [];
+    String(txt || '').split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t) return;
+      var m = /^(\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}|\d{1,2}[.\-\/]\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일)\s*[:,|\-]?\s*(.+)$/.exec(t);
+      if (m) rows.push({ date: m[1], event: m[2] });
+      else rows.push({ date: '', event: t });
+    });
+    return rows;
+  }
+  function quoteBlock(s) {
+    return String(s || '').split(/\r?\n/).map(function (l) { return '   ' + l; }).join('\n');
+  }
+
+  function build() {
+    var out = $('rf-result');
+    var targetKey = $('rf-target').value || 'card';
+    var tgt = TARGETS[targetKey] || TARGETS.card;
+    var date = parseISODate($('rf-date').value);
+    var amt = toAmount($('rf-amount').value);
+    var cur = $('rf-currency').value || 'KRW';
+    var merchant = ($('rf-merchant').value || '').trim();
+    var issuer = ($('rf-issuer').value || '').trim();
+    var order = ($('rf-order').value || '').trim();
+    var method = ($('rf-method').value || '').trim();
+    var reasonKey = $('rf-reason').value || '';
+    var reason = REASONS[reasonKey] || null;
+    var summary = ($('rf-summary').value || '').trim();
+    var chat = ($('rf-chat').value || '').trim();
+    var tl = parseTimeline($('rf-timeline').value);
+    var reqKey = $('rf-request').value || 'full-refund';
+    var req = REQUESTS[reqKey] || REQUESTS['full-refund'];
+    var name = ($('rf-name').value || '').trim();
+    var contact = ($('rf-contact').value || '').trim();
+    var ev = [];
+    EVIDENCE.forEach(function (e) { var c = $('rf-ev-' + e.id); if (c && c.checked) ev.push(e); });
+
+    var filled = (date ? 1 : 0) + (isFinite(amt) && amt > 0 ? 1 : 0) + (merchant ? 1 : 0) + (reason ? 1 : 0) + (summary ? 1 : 0) + (tl.length ? 1 : 0) + (ev.length ? 1 : 0);
+    if (filled === 0) {
+      out.innerHTML = '<p class="lf-empty">위 칸에 결제 정보와 상황을 적고 <b>증빙 만들기</b>를 누르면 증빙 시트와 이의신청 문구가 여기에 나옵니다. <b>예시 채우기</b>로 먼저 모양을 볼 수 있습니다.</p>';
+      return;
+    }
+
+    var missing = [];
+    if (!date) missing.push('결제일');
+    if (!(isFinite(amt) && amt > 0)) missing.push('결제 금액');
+    if (!merchant) missing.push('상점·판매자명');
+    if (!reasonKey) missing.push('분쟁 사유');
+    if (!summary) missing.push('사실관계 요약');
+    if (!tl.length) missing.push('타임라인');
+    if (!ev.length) missing.push('첨부 증빙');
+    var warnings = [];
+    if (missing.length) warnings.push('아직 비어 있는 항목이 있습니다: ' + missing.join(', ') + '. 비어 있는 채로 제출하면 분쟁에서 불리할 수 있습니다.');
+    var deadline = null, left = null;
+    if (date && tgt.days) {
+      deadline = addDays(date, tgt.days);
+      left = Math.round((deadline.getTime() - today().getTime()) / 86400000);
+      if (left < 0) warnings.push('결제일 기준 제출 기한(' + ymd(deadline) + ')이 지난 것으로 계산됩니다. 카드사·결제사에 예외 규정이 있는지 바로 확인하세요.');
+      else if (left <= 7) warnings.push('제출 기한(' + ymd(deadline) + ')까지 ' + left + '일 남았습니다. 지금 제출을 준비하세요.');
+    }
+    if (ev.length && ev.length < 3) warnings.push('첨부 증빙이 ' + ev.length + '개뿐입니다. 영수증·주문 내역·대화 캡처를 함께 넣으면 설득력이 높아집니다.');
+
+    var html = '';
+    html += '<div class="rf-chip-row">'
+      + '<span class="lf-chip">' + esc(tgt.ko) + '</span>'
+      + (reason ? '<span class="lf-chip mid">' + esc(reason.ko) + '</span>' : '')
+      + (isFinite(amt) ? '<span class="lf-chip">' + esc(money(amt, cur)) + '</span>' : '')
+      + (deadline ? '<span class="lf-chip ' + (left < 0 ? 'high' : (left <= 7 ? 'mid' : 'ok')) + '">제출 기한 ' + esc(ymd(deadline)) + (left >= 0 ? ' · D-' + left : ' · 기한 지남') + '</span>' : '')
+      + '<span class="lf-chip">증빙 ' + ev.length + '/' + EVIDENCE.length + '</span>'
+      + '</div>';
+    if (warnings.length) html += '<div class="rf-warn"><b>확인해 주세요</b><br>' + warnings.map(esc).join('<br>') + '</div>';
+
+    function row(a, b, c, d) { return '<tr><th>' + a + '</th><td>' + b + '</td><th>' + c + '</th><td>' + d + '</td></tr>'; }
+    var sheet = '<div class="rf-sheet" id="rf-sheet">';
+    sheet += '<div class="rf-sheet-top"><div><p class="rf-sheet-kicker">REFUND · CHARGEBACK EVIDENCE SHEET</p><h3>환불·차지백 증빙 시트</h3></div>'
+      + '<div class="rf-sheet-meta">작성일 <b>' + esc(ymd(today())) + '</b><br>제출 대상 <b>' + esc(tgt.ko) + '</b>' + (deadline ? '<br>제출 기한 <b>' + esc(ymd(deadline)) + '</b>' : '') + '</div></div>';
+    sheet += '<h4>1. 신청인·거래 정보</h4><table class="rf-table"><tbody>';
+    sheet += row('신청인', esc(name || '(미입력)'), '연락처', esc(contact || '(미입력)'));
+    sheet += row('결제일', esc(date ? ymd(date) : '(미입력)'), '결제 금액', esc(money(amt, cur) || '(미입력)'));
+    sheet += row('상점·판매자', esc(merchant || '(미입력)'), '주문번호', esc(order || '(미입력)'));
+    sheet += row('결제수단', esc(method || '(미입력)'), '카드사·결제사', esc(issuer || '(미입력)'));
+    sheet += row('분쟁 사유', esc(reason ? reason.ko : '(미입력)'), '요구 사항', esc(reqKey === 'partial-refund' ? '부분 환불' : (reqKey === 'chargeback' ? '청구 취소·차지백' : '전액 환불')));
+    sheet += '</tbody></table>';
+    sheet += '<h4>2. 사실관계 요약</h4><p class="rf-text">' + esc(summary || '(미입력)') + '</p>';
+    sheet += '<h4>3. 경위 (타임라인)</h4>';
+    if (tl.length) {
+      sheet += '<table class="rf-table"><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody>';
+      tl.forEach(function (r) { sheet += '<tr><td>' + esc(r.date || '—') + '</td><td>' + esc(r.event) + '</td></tr>'; });
+      sheet += '</tbody></table>';
+    } else {
+      sheet += '<p class="rf-text">(미입력)</p>';
+    }
+    sheet += '<h4>4. 상점과의 연락 내용</h4><p class="rf-text">' + esc(chat || '(미입력)') + '</p>';
+    sheet += '<h4>5. 첨부 증빙</h4>';
+    if (ev.length) {
+      sheet += '<ol class="rf-ev-list">' + ev.map(function (e) { return '<li>' + esc(e.ko) + '</li>'; }).join('') + '</ol>';
+    } else {
+      sheet += '<p class="rf-text">(체크된 증빙 없음)</p>';
+    }
+    sheet += '<h4>6. 요구 사항</h4><p class="rf-text">' + esc(req.ko) + '</p>';
+    sheet += '<div class="rf-cert"><span>위 내용은 사실과 다름이 없습니다.</span><span>작성일 ' + esc(ymd(today())) + '</span><span>신청인(서명) ____________________</span></div>';
+    sheet += '</div>';
+
+    var issuerKo = issuer || (targetKey === 'card' ? '(카드사명)' : targetKey === 'pg' ? '(결제대행사명)' : targetKey === 'platform' ? '(플랫폼명)' : targetKey === 'paypal' ? 'PayPal' : '(받는 곳)');
+    var ko = [];
+    ko.push('제목: [결제 이의제기] ' + (date ? ymd(date) : '(결제일)') + ' ' + (merchant || '(상점)') + ' ' + (money(amt, cur) || '(금액)') + ' 건');
+    ko.push('');
+    ko.push('1. 신청인: ' + (name || '(이름)') + (contact ? ' (연락처: ' + contact + ')' : ''));
+    ko.push('2. 거래 정보');
+    ko.push('   - 결제일: ' + (date ? ymd(date) : '(미입력)'));
+    ko.push('   - 결제 금액: ' + (money(amt, cur) || '(미입력)'));
+    ko.push('   - 상점·판매자: ' + (merchant || '(미입력)'));
+    ko.push('   - 주문번호: ' + (order || '(미입력)'));
+    ko.push('   - 결제수단: ' + (method || '(미입력)'));
+    ko.push('   - 카드사·결제사: ' + issuerKo);
+    ko.push('3. 분쟁 사유: ' + (reason ? reason.ko : '(미입력)'));
+    ko.push('4. 사실관계');
+    ko.push(quoteBlock(summary || '(미입력)'));
+    ko.push('5. 경위');
+    if (tl.length) tl.forEach(function (r) { ko.push('   - ' + (r.date ? r.date + ': ' : '') + r.event); });
+    else ko.push('   (미입력)');
+    ko.push('6. 상점과의 연락 내용');
+    ko.push(quoteBlock(chat || '(미입력)'));
+    ko.push('7. 첨부 증빙');
+    if (ev.length) ev.forEach(function (e, i) { ko.push('   ' + (i + 1) + '. ' + e.ko); });
+    else ko.push('   (없음)');
+    ko.push('8. 요구 사항: ' + req.ko);
+    ko.push('');
+    ko.push('위 내용은 사실과 다름이 없습니다.');
+    ko.push('작성일: ' + ymd(today()));
+    ko.push('신청인: ' + (name || '') + ' (서명)');
+    var koText = ko.join('\n');
+
+    var toEn = targetKey === 'paypal' ? 'PayPal Resolution Center' : (issuer ? issuer + ' — ' + tgt.en : tgt.en);
+    var en = [];
+    en.push('Subject: Chargeback / refund request — ' + (date ? ymd(date) : '(date)') + ', ' + (merchant || '(merchant)') + ', ' + (moneyEn(amt, cur) || '(amount)'));
+    en.push('');
+    en.push('To: ' + toEn);
+    en.push('1. Cardholder: ' + (name || '(name)') + (contact ? ' (contact: ' + contact + ')' : ''));
+    en.push('2. Transaction details');
+    en.push('   - Transaction date: ' + (date ? ymd(date) : '(not entered)'));
+    en.push('   - Amount: ' + (moneyEn(amt, cur) || '(not entered)'));
+    en.push('   - Merchant: ' + (merchant || '(not entered)'));
+    en.push('   - Order number: ' + (order || '(not entered)'));
+    en.push('   - Payment method: ' + (method || '(not entered)'));
+    en.push('3. Reason for dispute: ' + (reason ? reason.en : '(not entered)'));
+    en.push('4. Summary of facts');
+    en.push(quoteBlock(summary || '(not entered)'));
+    en.push('5. Timeline');
+    if (tl.length) tl.forEach(function (r) { en.push('   - ' + (r.date ? r.date + ': ' : '') + r.event); });
+    else en.push('   (not entered)');
+    en.push('6. Contact with the merchant');
+    en.push(quoteBlock(chat || '(not entered)'));
+    en.push('7. Evidence enclosed');
+    if (ev.length) ev.forEach(function (e, i) { en.push('   ' + (i + 1) + '. ' + e.en); });
+    else en.push('   (none)');
+    en.push('8. Requested resolution: ' + (reqKey === 'partial-refund' ? 'Partial refund of ' + (moneyEn(amt, cur) || '(amount)') + '. ' : (reqKey === 'chargeback' ? 'Chargeback / reversal of ' + (moneyEn(amt, cur) || '(amount)') + '. ' : '')) + req.en);
+    en.push('');
+    en.push('I certify that the information above is true and correct to the best of my knowledge.');
+    en.push('Date: ' + ymd(today()));
+    en.push('Signature: ____________________');
+    var enText = en.join('\n');
+
+    html += sheet;
+    html += '<div class="rf-texts no-print">'
+      + '<div class="rf-text-card"><div class="rf-head"><b>국문 이의신청 문구</b><button class="lf-copy" type="button" data-copy="rf-ko">복사</button></div><pre id="rf-ko">' + esc(koText) + '</pre></div>'
+      + '<div class="rf-text-card"><div class="rf-head"><b>English dispute statement</b><button class="lf-copy" type="button" data-copy="rf-en">복사</button></div><pre id="rf-en">' + esc(enText) + '</pre></div>'
+      + '</div>';
+    out.innerHTML = html;
+  }
+
+  function fillSample() {
+    $('rf-target').value = 'card';
+    $('rf-issuer').value = '신한카드';
+    $('rf-date').value = '2026-11-20';
+    $('rf-amount').value = '129000';
+    $('rf-currency').value = 'KRW';
+    $('rf-merchant').value = '문구온라인몰';
+    $('rf-order').value = 'ORD-20261120-8842';
+    $('rf-method').value = '신한카드 ****1234';
+    $('rf-reason').value = 'not-delivered';
+    $('rf-request').value = 'full-refund';
+    $('rf-name').value = '홍길동';
+    $('rf-contact').value = '010-0000-0000';
+    $('rf-summary').value = '2026년 11월 20일 문구 세트를 주문하고 129,000원을 결제했습니다. 2주가 지나도 상품이 배송되지 않았고, 배송 조회는 "상품 준비 중"에서 멈춰 있습니다. 판매자에게 세 차례 문의했지만 "확인 중"이라는 답만 받았고, 12월 12일 환불을 요청한 뒤로는 답이 없습니다.';
+    $('rf-chat').value = '11/27 판매자: 확인 중입니다\n12/01 나: 언제 발송되나요?\n12/03 판매자: 다음 주에 보내드리겠습니다\n12/12 나: 환불 요청합니다.\n12/15 판매자: (답 없음)';
+    $('rf-timeline').value = '2026-11-20 상품 주문 및 129,000원 결제\n2026-11-27 판매자에게 배송 문의\n2026-12-03 판매자 "다음 주 발송" 답변\n2026-12-12 환불 요청\n2026-12-15 판매자 무응답';
+    var on = ['receipt', 'order', 'delivery', 'chat', 'refusal', 'ad'];
+    var off = ['photo', 'cancel'];
+    on.forEach(function (id) { var c = $('rf-ev-' + id); if (c) c.checked = true; });
+    off.forEach(function (id) { var c = $('rf-ev-' + id); if (c) c.checked = false; });
+  }
+
+  function clearAll() {
+    ['rf-issuer', 'rf-date', 'rf-amount', 'rf-merchant', 'rf-order', 'rf-method', 'rf-reason', 'rf-summary', 'rf-chat', 'rf-timeline', 'rf-name', 'rf-contact'].forEach(function (id) { var el = $(id); if (el) el.value = ''; });
+    $('rf-target').value = 'card';
+    $('rf-currency').value = 'KRW';
+    $('rf-request').value = 'full-refund';
+    EVIDENCE.forEach(function (e) { var c = $('rf-ev-' + e.id); if (c) c.checked = false; });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.lf-copy') : null;
+    if (!btn) return;
+    var el = $(btn.getAttribute('data-copy'));
+    if (!el) return;
+    var text = el.textContent || el.innerText || '';
+    function done() { var old = btn.textContent; btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = old; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  var FIELD_IDS = ['rf-target', 'rf-issuer', 'rf-date', 'rf-amount', 'rf-currency', 'rf-merchant', 'rf-order', 'rf-method', 'rf-reason', 'rf-summary', 'rf-chat', 'rf-timeline', 'rf-request', 'rf-name', 'rf-contact'];
+  FIELD_IDS.forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () { clearTimeout(window.__rfT); window.__rfT = setTimeout(build, 300); });
+    el.addEventListener('change', function () { build(); });
+  });
+  EVIDENCE.forEach(function (e) { var el = $('rf-ev-' + e.id); if (el) el.addEventListener('change', build); });
+  $('rf-build').addEventListener('click', build);
+  $('rf-sample').addEventListener('click', function () { fillSample(); build(); });
+  $('rf-clear').addEventListener('click', function () { clearAll(); build(); });
+  $('rf-print').addEventListener('click', function () { build(); window.print(); });
+
+  build();
+
+})();
+</script>
+</body>
+</html>
