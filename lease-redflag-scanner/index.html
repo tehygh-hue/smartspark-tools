@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세·월세 특약 레드플래그 스캐너 — 위험 문장만 짚어주는 무료 도구 | SmartSpark Tools</title>
+<meta name="description" content="임대차 계약서 특약사항을 붙여넣으면 수선비 전가, 근저당 동의, 전입신고 제한, 일방 해지, 보증금 반환 미루기 등 위험 문구를 찾아 이유와 대안 문구를 보여줍니다. 가입 없음, 브라우저에서만 동작.">
+<link rel="canonical" href="https://smartspark-tools.dynv6.net/lease-redflag-scanner/">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3477111414429095" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartSpark Tools">
+<meta property="og:title" content="전세·월세 특약 레드플래그 스캐너 — 위험 문장만 짚어주는 무료 도구">
+<meta property="og:description" content="특약사항을 붙여넣으면 위험 문장을 찾아 이유와 바꿔 쓸 문구를 보여줍니다. 무료, 가입 없음, 입력은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://smartspark-tools.dynv6.net/lease-redflag-scanner/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세·월세 특약 레드플래그 스캐너 — 위험 문장만 짚어주는 무료 도구">
+<meta name="twitter:description" content="특약사항을 붙여넣으면 위험 문장을 찾아 이유와 바꿔 쓸 문구를 보여줍니다. 무료, 가입 없음, 입력은 브라우저 밖으로 나가지 않습니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=20261215c">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ss-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved || sys;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전세·월세 특약 레드플래그 스캐너",
+  "url": "https://smartspark-tools.dynv6.net/lease-redflag-scanner/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "임대차 계약서 특약사항을 붙여넣으면 위험 문구를 찾아 이유와 대안 문구를 보여주는 무료 한국어 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "SmartSpark Tools",
+      "item": "https://smartspark-tools.dynv6.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "전세·월세 특약 레드플래그 스캐너",
+      "item": "https://smartspark-tools.dynv6.net/lease-redflag-scanner/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 도구의 결과만 보고 계약해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 도구는 계약서 특약 문장을 키워드 패턴으로 찾아 주는 참고용 도구이며 법률 자문이 아닙니다. 표시되지 않은 위험도 있을 수 있으니, 계약 전 등기부등본·신분증·예금주 확인과 아래 체크리스트를 함께 확인하고, 판단이 어려우면 대한법률구조공단(국번없이 132)이나 공인중개사·법무사에게 상담하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "붙여넣은 계약서 내용이 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 특약 문장은 이 브라우저 탭 안에서만 읽히고 검사됩니다. 저장하거나 전송하지 않으며, 새로고침하면 입력 칸이 비워집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 이 문장이 위험한가요? 기준이 뭔가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "민법상 임대인의 수선의무, 주택임대차보호법의 대항력·갱신요구권, 상가건물임대차보호법의 권리금 회수 기회처럼 임차인을 보호하는 규정과 정면으로 부딪히는 문구, 또는 비용·책임을 한쪽에 몰아주는 문구를 패턴으로 찾습니다. 각 결과 카드의 '왜 위험한가'에 이유를 적어 두었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "패턴에 걸린 문장은 모두 무효인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모두 무효는 아닙니다. 임차인에게 불리한 약정이라도 효력이 인정되는 경우가 있고, 반대로 관계 법령에 어긋나는 범위에서만 무효가 되는 경우도 있습니다. 이 도구는 '서명 전에 확인하고 협의해야 할 문장'을 알려 주는 용도입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계약서 특약이 아닌 다른 서류에도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "임대차 외에 상가 임대차 계약서, 분양·입주 관련 특약 등 '특약사항' 형식의 문장이면 사용할 수 있습니다. 다만 규정이 다르므로 결과는 참고용으로만 보고 전문가 확인을 받으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과를 저장하거나 인쇄할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '결과 인쇄·PDF' 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 'PDF로 저장'을 고르면 현재 결과가 PDF 파일로 저장됩니다. 각 문장의 대안 문구는 '대안 문구 복사' 버튼으로 복사할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .lf-input textarea { width: 100%; min-height: 230px; font: inherit; font-size: .95rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; padding: .8rem .9rem; resize: vertical; }
+  .lf-input textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+  .lf-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .lf-summary { margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card-2); padding: .9rem 1rem; display: none; }
+  .lf-summary.show { display: block; }
+  .lf-summary .verdict { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .lf-summary .verdict strong { font-family: var(--display); font-size: 1.25rem; letter-spacing: -.02em; }
+  .lf-summary .counts { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .lf-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--line-strong); }
+  .lf-chip.high { color: var(--red); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, var(--card)); }
+  .lf-chip.mid { color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); background: var(--accent-wash); }
+  .lf-chip.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--line)); background: var(--green-wash); }
+  .lf-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 1rem; }
+  .lf-card { border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); padding: .9rem 1rem; }
+  .lf-card.high { border-left: 4px solid var(--red); }
+  .lf-card.mid { border-left: 4px solid var(--accent); }
+  .lf-card .lf-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .45rem; }
+  .lf-card .lf-sev { font-size: .7rem; font-weight: 700; letter-spacing: .08em; padding: .16rem .5rem; border-radius: 6px; }
+  .lf-card.high .lf-sev { color: #fff; background: var(--red); }
+  .lf-card.mid .lf-sev { color: var(--accent-ink); background: var(--accent); }
+  .lf-card .lf-label { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+  .lf-clause { font-size: .92rem; line-height: 1.65; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; white-space: pre-wrap; word-break: break-word; }
+  .lf-clause mark { background: color-mix(in srgb, var(--red) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 .12em; }
+  .lf-card.mid .lf-clause mark { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .lf-why { margin-top: .55rem; font-size: .86rem; color: var(--ink-soft); line-height: 1.65; }
+  .lf-fix { margin-top: .55rem; border: 1px dashed var(--line-strong); border-radius: 10px; padding: .55rem .7rem; background: var(--card-2); }
+  .lf-fix .lf-fix-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: .3rem; }
+  .lf-fix p { font-size: .88rem; color: var(--ink); line-height: 1.65; }
+  .lf-copy { border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); border-radius: 8px; padding: .25rem .55rem; font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
+  .lf-copy:hover { border-color: var(--accent); }
+  .lf-empty { margin-top: .8rem; font-size: .88rem; color: var(--muted); }
+  .ck-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem .9rem; }
+  .ck-item { display: flex; gap: .55rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); font-size: .87rem; line-height: 1.55; color: var(--ink-soft); }
+  .ck-item input { margin-top: .2rem; accent-color: var(--accent); }
+  .lf-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .lf-step { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 1rem 1.1rem; }
+  .lf-step b { display: block; font-family: var(--display); font-size: 1rem; margin-bottom: .3rem; }
+  .lf-step p { font-size: .87rem; color: var(--muted); }
+  .lf-note { font-size: .8rem; color: var(--muted); margin-top: .6rem; line-height: 1.6; }
+  .lf-reply { display: flex; flex-direction: column; gap: .55rem; }
+  .lf-reply-row { display: flex; justify-content: space-between; align-items: flex-start; gap: .7rem; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; background: var(--card); }
+  .lf-reply-row p { font-size: .87rem; line-height: 1.6; }
+  .lf-danger { background: color-mix(in srgb, var(--red) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--red) 35%, var(--line)); border-radius: 12px; padding: .7rem .85rem; font-size: .87rem; line-height: 1.65; color: var(--ink-soft); }
+  @media (max-width: 760px) {
+    .lf-steps, .ck-list { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .head, .skip, .lf-actions, .foot, .bcrumb, .lf-copy, .btn, #theme-toggle { display: none !important; }
+    .lf-summary, .lf-card, .lf-fix { break-inside: avoid; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">바로 검사하기</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      SmartSpark <span>Tools</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#directory">All tools</a>
+      <a href="/excel-formula-helper/">엑셀 수식</a>
+      <a href="/csv-json-converter/">CSV ⇄ JSON</a>
+      <a href="/invoice-generator/">Invoice</a>
+    </nav>
+    <span class="badge-free">Free · no sign-up</span>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+<div class="wrap"><nav class="bcrumb" aria-label="Breadcrumb"><a href="/">SmartSpark Tools</a> / 전세·월세 특약 레드플래그 스캐너</nav></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">lease · 계약서 특약 검사</p>
+      <h1>특약사항 붙여넣으면 위험한 문장만 <em>빨갛게</em> 짚어 드립니다.</h1>
+      <p class="hero-lead">부동산 계약서 특약은 길고, 문제가 되는 건 보통 한두 줄입니다. 특약사항을 그대로 붙여넣으면 위험한 문장을 찾아 왜 걸리는지, 어떤 문구로 바꿔야 하는지 보여 드립니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tool">특약 검사하기
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#faq">자주 묻는 질문</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 위험 패턴 20가지</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 대안 문구 복사</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> 브라우저 밖으로 안 나감</span>
+      </div>
+      <div class="hero-facts">
+        <div><span>위험 문장</span><b>빨간 카드</b></div>
+        <div><span>대안 문구</span><b>원클릭 복사</b></div>
+        <div><span>계약 전 확인</span><b>체크리스트 12</b></div>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="이 도구가 찾는 것">
+      <p class="eyebrow" style="margin-bottom:.7rem">이런 문장을 찾습니다</p>
+      <div class="row"><span>수선비 임차인 부담</span><b>위험</b></div>
+      <div class="row"><span>근저당 설정 동의</span><b>위험</b></div>
+      <div class="row"><span>전입신고·확정일자 제한</span><b>위험</b></div>
+      <div class="row"><span>임대인 일방 해지</span><b>위험</b></div>
+      <div class="row"><span>보증금, 다음 세입자에게서</span><b>위험</b></div>
+      <div class="big"><span>결과</span><strong class="mono">위험·주의 카드</strong></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-top:.7rem">붙여넣은 특약 문장은 이 브라우저 탭 밖으로 나가지 않습니다. 결과와 함께 대안 문구를 복사해 협의하세요.</p>
+    </aside>
+  </div>
+</section>
+
+
+<section class="section" id="tool" style="padding-top:.5rem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">the scanner</p>
+      <h2>특약사항을 그대로 붙여넣으세요</h2>
+      <p>계약서에 적힌 특약 문장을 복사해 붙이면 패턴에 걸린 문장을 찾아, 왜 위험한지와 바꿔 쓸 문구를 보여 줍니다. 입력하는 대로 결과가 바뀝니다.</p>
+    </div>
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-num">&#9878;</span>
+        <div>
+          <h3>전세·월세 특약 레드플래그 스캐너</h3>
+          <p>위험 패턴 20가지 · 대안 문구 복사 · 입력은 브라우저 밖으로 나가지 않습니다.</p>
+        </div>
+      </div>
+      <div class="tool-inputs" style="border-right:0;padding-bottom:1.4rem">
+        <div class="field lf-input">
+          <label for="lease-input">특약사항 텍스트 <small>계약서 그대로 복사해 붙여넣기</small></label>
+          <textarea id="lease-input" rows="10" placeholder="예) 1. 임차인은 전입신고를 하지 아니한다. 2. 보증금은 신규 임차인으로부터 받은 후 반환한다."></textarea>
+        </div>
+        <div class="lf-actions">
+          <button class="btn btn-primary" id="lease-scan" type="button">검사하기</button>
+          <button class="btn btn-ghost" id="lease-sample" type="button">예시 특약 넣어 보기</button>
+          <button class="btn btn-ghost" id="lease-clear" type="button">지우기</button>
+          <button class="btn btn-ghost" id="lease-print" type="button">결과 인쇄·PDF</button>
+        </div>
+        <div id="lease-summary" class="lf-summary" aria-live="polite"></div>
+        <div id="lease-list" class="lf-list"></div>
+        <p class="lf-note">이 도구는 문장 패턴만 검사하는 참고용 도구이며 법률 자문이 아닙니다. 계약·분쟁 전에는 전문가(대한법률구조공단 국번없이 132 등)와 상담하세요.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">이렇게 쓰세요</p>
+      <h2>세 단계면 위험 문장이 보입니다</h2>
+    </div>
+    <div class="lf-steps">
+      <div class="lf-step">
+        <b>1. 특약사항을 붙여넣기</b>
+        <p>계약서의 특약사항(또는 추가 합의 문구)을 복사해 그대로 붙여넣고 <code>검사하기</code>를 누릅니다.</p>
+      </div>
+      <div class="lf-step">
+        <b>2. 빨간 카드의 이유 읽기</b>
+        <p>위험·주의로 나뉜 문장마다 왜 걸리는지 적혀 있습니다. 계약서의 다른 문장과 구조가 같은지도 확인하세요.</p>
+      </div>
+      <div class="lf-step">
+        <b>3. 대안 문구로 협의</b>
+        <p>'대안 문구 복사'를 눌러 임대인에게 보내 협의하고, 결과를 PDF로 저장해 두세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">계약 전 체크리스트 12</p>
+      <h2>문장만으로 안 되는 것은 직접 확인합니다</h2>
+      <p>특약에 위험 문장이 없어도 등기부등본과 계좌 명의가 다르면 같은 사고가 납니다. 서명 전에 아래 항목을 직접 체크해 보세요.</p>
+    </div>
+    <div class="ck-list">
+      <label class="ck-item"><input type="checkbox"> <span>계약 직전 발급한 등기부등본으로 소유자와 근저당·가압류를 확인했다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>임대인 신분증의 성명·주민번호가 등기부등본 소유자와 일치한다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>대리인이라면 위임장과 인감증명서(또는 본인확인 서류)를 받았다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>보증금은 등기부등본상 소유자 명의의 계좌로만 이체한다 (예금주 대조)</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>잔금 지급 전에 근저당·가압류 등 담보물권이 모두 말소된 것을 확인했다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>내 보증금 + 선순위 채권(근저당 등)이 집 시세의 70~80% 이내다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>잔금 당일 전입신고와 확정일자를 미루지 않는다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>전세보증보험(HUG·SGI) 가입 가능 여부를 계약 전에 조회했다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>관리비·공과금 항목과 금액이 계약서(별지)에 적혀 있다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>계약서·특약 원본 사진과 금액별 영수증을 보관했다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>특약에 '표준임대차계약서' 또는 '관계 법령에 따른다'는 문구가 있다</span></label>
+      <label class="ck-item"><input type="checkbox"> <span>임대인과의 대화는 문자·카톡 등 기록으로 남긴다 (구두 약속 금지)</span></label>
+    </div>
+    <p class="lf-note">이 리스트는 일반적인 확인 사항 안내입니다. 개별 사안의 권리 판단은 변호사·법무사·공인중개사 등 전문가에게 확인하세요.</p>
+  </div>
+</section>
+
+
+
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">SmartSpark 스토어</p>
+        <h2>이런 확인을 매번 반복하지 않으려면</h2>
+        <p>계약서·거래 대화를 정리해 두는 실무 체크리스트와 템플릿을 SmartSpark 스토어에서 받아 볼 수 있습니다. 이 페이지의 무료 도구와 함께 쓰면 확인할 항목을 놓치지 않습니다.</p>
+        <ul>
+          <li>확인 항목을 한 장으로 정리해 두고 반복 사용</li>
+          <li>계약·거래 전에 빠르게 훑는 체크리스트 형식</li>
+          <li>영문 디지털 상품 · 즉시 다운로드</li>
+        </ul>
+        <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">Gumroad에서 즉시 다운로드 · 가격과 환불은 Gumroad 정책을 따릅니다.</p>
+      </div>
+      <div class="playbook-buy">
+        <span class="price">스마트스파크 스토어</span>
+        <a class="btn btn-primary" style="margin-top:.7rem;justify-content:center;width:100%" href="https://tehygh2.gumroad.com/" target="_blank" rel="sponsored noopener">스토어 보기 &nearr;</a>
+        <small>Instant download on Gumroad</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ex-faq" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details open>
+      <summary>이 도구의 결과만 보고 계약해도 되나요?</summary>
+      <p>아니요. 이 도구는 계약서 특약 문장을 키워드 패턴으로 찾아 주는 참고용 도구이며 법률 자문이 아닙니다. 표시되지 않은 위험도 있을 수 있으니, 계약 전 등기부등본·신분증·예금주 확인과 아래 체크리스트를 함께 확인하고, 판단이 어려우면 대한법률구조공단(국번없이 132)이나 공인중개사·법무사에게 상담하세요.</p>
+    </details>
+    <details>
+      <summary>붙여넣은 계약서 내용이 서버로 전송되나요?</summary>
+      <p>아니요. 특약 문장은 이 브라우저 탭 안에서만 읽히고 검사됩니다. 저장하거나 전송하지 않으며, 새로고침하면 입력 칸이 비워집니다.</p>
+    </details>
+    <details>
+      <summary>왜 이 문장이 위험한가요? 기준이 뭔가요?</summary>
+      <p>민법상 임대인의 수선의무, 주택임대차보호법의 대항력·갱신요구권, 상가건물임대차보호법의 권리금 회수 기회처럼 임차인을 보호하는 규정과 정면으로 부딪히는 문구, 또는 비용·책임을 한쪽에 몰아주는 문구를 패턴으로 찾습니다. 각 결과 카드의 '왜 위험한가'에 이유를 적어 두었습니다.</p>
+    </details>
+    <details>
+      <summary>패턴에 걸린 문장은 모두 무효인가요?</summary>
+      <p>모두 무효는 아닙니다. 임차인에게 불리한 약정이라도 효력이 인정되는 경우가 있고, 반대로 관계 법령에 어긋나는 범위에서만 무효가 되는 경우도 있습니다. 이 도구는 '서명 전에 확인하고 협의해야 할 문장'을 알려 주는 용도입니다.</p>
+    </details>
+    <details>
+      <summary>계약서 특약이 아닌 다른 서류에도 쓸 수 있나요?</summary>
+      <p>임대차 외에 상가 임대차 계약서, 분양·입주 관련 특약 등 '특약사항' 형식의 문장이면 사용할 수 있습니다. 다만 규정이 다르므로 결과는 참고용으로만 보고 전문가 확인을 받으세요.</p>
+    </details>
+    <details>
+      <summary>결과를 저장하거나 인쇄할 수 있나요?</summary>
+      <p>네. '결과 인쇄·PDF' 버튼을 누르면 브라우저 인쇄 창이 열리고, 여기서 'PDF로 저장'을 고르면 현재 결과가 PDF 파일로 저장됩니다. 각 문장의 대안 문구는 '대안 문구 복사' 버튼으로 복사할 수 있습니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="playbook">
+      <div>
+        <p class="eyebrow">related</p>
+        <h2>함께 쓰면 좋은 도구</h2>
+        <ul style="font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:.4rem 0 0">
+          <li><a href="/lease-redflag-scanner/">전세·월세 특약 레드플래그 스캐너</a> &mdash; 계약서 특약에서 위험 문구 찾기</li>
+          <li><a href="/used-market-scam-check/">중고거래 사기·네고 대화 검진기</a> &mdash; 당근·중고나라 대화 속 위험 신호</li>
+          <li><a href="/invoice-generator/">Invoice generator</a> &mdash; 환불·분쟁 때 첨부할 내역서 만들기</li>
+          <li><a href="/#directory">전체 도구 목록</a></li>
+        </ul>
+      </div>
+      <div class="playbook-buy" style="text-align:left">
+        <span class="eyebrow">how this is paid for</span>
+        <p style="font-size:.86rem;color:var(--ink-soft);margin:.5rem 0 0">광고와 몇 개의 제휴 링크로 운영합니다. 붙여넣은 내용은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="/" style="margin-bottom:.7rem">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17.6 2 6 18.4h7.2L12.9 30 25 13.2h-7.4L17.6 2Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          SmartSpark <span>Tools</span>
+        </a>
+        <p>Free calculators and converters for people who would rather see the number than read a 40-page book about it. No sign-up, no card details, nothing leaves your browser.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Home / calculators</a><a href="/lease-redflag-scanner/">전세·월세 특약 스캐너</a><a href="/used-market-scam-check/">중고거래 사기 검진기</a><a href="/excel-formula-helper/">엑셀 수식 생성기</a><a href="/csv-json-converter/">CSV ⇄ JSON</a><a href="/image-compressor/">Image compressor</a><a href="/invoice-generator/">Invoice generator</a><a href="/list-cleaner/">List cleaner</a><a href="/credit-card-interest-calculator/">Credit card interest</a><a href="/year-end-tax/">Year-end tax moves</a><a href="/holiday-money-traps/">Holiday money traps</a><a href="/bonus-tax-calc/">Bonus tax</a><a href="/side-hustle-tax/">Side hustle tax</a><a href="/fsa-deadline-calc/">FSA deadline</a><a href="/space-heater-cost/">Space heater cost</a><a href="/gym-cost-calc/">Gym cost</a><a href="/deductible-reset/">Deductible reset</a><a href="/annual-fee-worth-it/">Annual fee worth it</a><a href="/christmas-budget-calculator/">Christmas budget</a><a href="/electricity-cost-calculator/">Electricity cost</a><a href="/emergency-fund-calculator/">Emergency fund</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/roth-vs-traditional-calculator/">Roth vs traditional</a><a href="/savings-challenge-calculator/">Savings challenge</a><a href="/unit-price-calculator/">Unit price</a><a href="/grocery-budget-calculator/">Grocery budget</a><a href="/debt-consolidation-calculator/">Debt consolidation</a><a href="/mortgage-calculator/">Mortgage</a><a href="/auto-loan-calculator/">Auto loan</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>이 도구는 참고용 정보이며 법률 자문이 아닙니다. 계약·분쟁 전에는 변호사·법무사·공인중개사 등 전문가와 상담하세요. 일부 링크는 제휴 링크입니다.</p>
+      <p>&copy; 2026 SmartSpark Tools &middot; Updated 23 Dec 2026</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  $('theme-toggle').addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ss-theme', next); } catch (e) {}
+  });
+
+  var RULES = [
+    { id: 'repair', sev: 'high', label: '수선·수리비 전가',
+      re: /(?:수리|수선|보수|누수|배관|보일러|교체)[^\n.。]{0,20}(?:임차인|세입자)[^\n.。]{0,8}(?:부담|책임)|(?:임차인|세입자)[^\n.。]{0,12}(?:수리|수선|보수|교체|누수|배관|보일러)[^\n.。]{0,10}(?:부담|책임)|(?:임대인|집주인)[^\n.。]{0,12}(?:수리|수선|보수)[^\n.。]{0,10}(?:책임|의무)[^\n.。]{0,6}(?:없|면제|지지\s*않|부담하지)/g,
+      why: '민법상 임대인에게 있는 수선 의무를 특약으로 임차인에게 넘기는 문구입니다. 보일러·누수처럼 비싼 수리가 임차인 부담이 될 수 있습니다.',
+      fix: '주택의 주요 설비(보일러·배관·누수·전기)의 수리·교체는 임대인이 부담한다. 단, 임차인의 고의·과실로 인한 파손은 임차인이 부담한다.' },
+    { id: 'mortgage', sev: 'high', label: '근저당·담보 설정 동의',
+      re: /(?:근저당|저당권|담보권)[^\n.。]{0,12}(?:설정|동의|허용|부과)|(?:담보|근저당)[^\n.。]{0,8}제공[^\n.。]{0,6}동의/g,
+      why: '임차인이 동의한 근저당이 잡히면 보증금보다 앞선 채권이 생겨, 계약이 끝날 때 보증금을 못 받을 위험이 커집니다.',
+      fix: '잔금 지급 전까지 임대인은 목적물에 새로운 담보물권을 설정하지 않는다. 기존 담보물권은 잔금 지급 전 모두 말소한다.' },
+    { id: 'entry', sev: 'high', label: '전입신고·확정일자 제한',
+      re: /(?:전입신고|확정일자|전세권)[^\n.。]{0,12}(?:금지|불가|제한|못\s*하|하지\s*않|하지\s*못|포기)|(?:전입신고|확정일자)[^\n.。]{0,8}(?:해주지\s*않|하지\s*않는다|못\s*하게)/g,
+      why: '전입신고·확정일자는 보증금을 지키는 대항력과 우선변제권의 근거입니다. 이를 막는 특약은 임차인에게 불리합니다.',
+      fix: '임차인은 계약 후 즉시 전입신고와 확정일자를 받을 수 있으며, 임대인은 이에 협조한다.' },
+    { id: 'one-sided-end', sev: 'high', label: '임대인 일방 해지·명도',
+      re: /(?:임대인|집주인)[^\n.。]{0,16}(?:사정|필요|요청|원할\s*경우)[^\n.。]{0,16}(?:해지|해제|명도|퇴거)|(?:언제든지|수시로)[^\n.。]{0,12}(?:해지|해제|명도)|(?:임대인|집주인)[^\n.。]{0,20}(?:해지|해제)[^\n.。]{0,8}(?:할\s*수\s*있다|수\s*있다)/g,
+      why: '임대인이 원하면 계약을 끝낼 수 있다는 뜻이라, 계약 기간 내내 거주를 보장받지 못합니다.',
+      fix: '계약 기간 중에는 쌍방 합의 없이 해지할 수 없다. 임대인의 귀책으로 해지되는 경우 임대인은 남은 기간의 손해를 배상한다.' },
+    { id: 'deposit-next-tenant', sev: 'high', label: '보증금 반환을 다음 임차인에게 전가',
+      re: /(?:보증금)[^\n.。]{0,20}(?:신규|새|다음|후임)\s*임차인[^\n.。]{0,14}(?:받은\s*후|받으면|확정된\s*후|입금된\s*후|들어오면)|(?:신규|새|다음)\s*임차인[^\n.。]{0,15}(?:받은\s*후|받으면|입금하면)[^\n.。]{0,10}(?:반환|지급)/g,
+      why: '"다음 세입자가 보증금을 넣어 주면 돌려준다"는 구조는 보증금 반환 의무를 사실상 다음 임차인에게 넘기는 문구입니다. 새 세입자가 없으면 보증금을 못 받을 수 있습니다.',
+      fix: '임대차 기간이 끝나면 임대인은 보증금 전액을 지체 없이 반환한다.' },
+    { id: 'law-exclude', sev: 'high', label: '임대차보호법 적용 배제',
+      re: /(?:주택임대차\s*보호법|주택임대차보호법|상가건물\s*임대차|임대차\s*보호법|임대차보호법)[^\n.。]{0,14}(?:적용\s*배제|적용하지\s*않|적용되지\s*않|미적용|배제)/g,
+      why: '주택임대차보호법의 핵심 조항은 임차인을 두껍게 보호하는 규정이라, 계약서 특약으로 임차인에게 불리하게 배제되기 어렵습니다.',
+      fix: '이 계약에 정하지 않은 사항은 주택임대차보호법 및 민법에 따른다.' },
+    { id: 'premium', sev: 'high', label: '권리금 회수 포기·방해',
+      re: /권리금[^\n.。]{0,12}(?:포기|회수[^\n.。]{0,8}(?:금지|불가|포기)|보상하지\s*않|반환하지\s*않)|(?:신규\s*임차인|새\s*임차인)[^\n.。]{0,10}주선[^\n.。]{0,8}(?:하지\s*않|방해|거부)/g,
+      why: '상가 임차인의 권리금 회수 기회는 법으로 보호됩니다. 포기 특약은 임차인의 큰 돈을 날릴 수 있습니다.',
+      fix: '임대인은 계약 만료 6개월 전부터 1개월 전까지 임차인이 신규 임차인을 주선하는 것을 방해하지 않는다.' },
+    { id: 'restore', sev: 'high', label: '원상복구 과다 부담',
+      re: /원상복구[^\n.。]{0,15}(?:임차인|세입자)[^\n.。]{0,8}부담|(?:임차인|세입자)[^\n.。]{0,10}원상복구[^\n.。]{0,8}(?:하여야|해야|부담|책임)/g,
+      why: '입주 중 생긴 자연스러운 마모까지 임차인 부담으로 해석되면 퇴거할 때 예상 밖의 공사비가 붙습니다.',
+      fix: '임차인은 통상적인 사용으로 인한 자연손모를 제외하고 퇴거 시 원상복구한다.' },
+    { id: 'penalty', sev: 'high', label: '위약금 비대칭·과다',
+      re: /(?:중도\s*해지|해약|계약\s*위반)[^\n.。]{0,15}위약금[^\n.。]{0,14}(?:임차인|세입자)[^\n.。]{0,8}(?:부담|[0-9]+\s*(?:개월|%|배))|(?:위약금|위약금은)[^\n.。]{0,12}(?:잔금|보증금|월세)[^\n.。]{0,8}(?:[2-9]|[1-9][0-9])\s*(?:배|개월|%)/g,
+      why: '쌍방 귀책이 아니라 임차인에게만 과한 위약금이 붙는 구조는 협상에서 불리합니다.',
+      fix: '어느 일방의 귀책으로 계약이 해지되는 경우, 귀책 당사자가 상대방에게 위약금을 지급한다.' },
+    { id: 'blanket-cost', sev: 'high', label: '일체 비용 임차인 부담',
+      re: /(?:제반|일체의|모든|각종)\s*(?:비용|세금|수수료|공과금)[^\n.。]{0,10}(?:임차인|세입자)[^\n.。]{0,8}부담/g,
+      why: '어떤 비용이 생길지 알 수 없는 포괄 부담 문구입니다. 예상 못 한 비용이 전부 임차인 몫이 됩니다.',
+      fix: '공과금·관리비는 실제 사용분을 임차인이 부담하고, 그 외 세금·수수료는 법령상 납부 의무자 각자가 부담한다.' },
+    { id: 'defect-waiver', sev: 'high', label: '하자 책임 면제·현 상태 인수',
+      re: /(?:현\s*상태(?:대로)?\s*인수[^\n.。]{0,30}(?:하자|누수|곰팡이|수리)[^\n.。]{0,20}(?:책임|보상)[^\n.。]{0,10}(?:없|면제|지지\s*않))|(?:하자|누수|곰팡이)[^\n.。]{0,25}(?:책임|보상)[^\n.。]{0,15}(?:임대인|집주인)[^\n.。]{0,8}(?:없|면제|지지\s*않|부담하지)|(?:하자|누수|곰팡이)[^\n.。]{0,20}(?:임대인|집주인)[^\n.。]{0,8}(?:책임|의무)[^\n.。]{0,6}(?:없|면제|지지\s*않)/g,
+      why: '입주 전부터 있던 하자까지 임차인이 책임지면 입주 직후 수리비가 발생합니다.',
+      fix: '입주 시 점검에서 확인된 누수·곰팡이·설비 하자는 임대인이 수리한 후 인도한다.' },
+    { id: 'insurance-ban', sev: 'high', label: '전세보증보험·대출 제한',
+      re: /(?:전세보증보험|전세보증금\s*반환보증|보증보험|전세자금대출|전세대출)[^\n.。]{0,12}(?:가입|신청|이용)[^\n.。]{0,8}(?:금지|불가|하지\s*않|받지\s*않|제한|거부)/g,
+      why: '전세보증보험은 보증금을 지키는 안전장치입니다. 가입을 막는 특약은 임차인의 권리를 줄입니다.',
+      fix: '임차인은 전세보증보험 및 전세자금대출을 신청할 수 있으며, 임대인은 필요한 서류 발급에 협조한다.' },
+    { id: 'rights-waiver', sev: 'high', label: '이의·청구권 포기',
+      re: /(?:임차인|세입자)[^\n.。]{0,18}(?:이의|소송|청구|이의\s*제기)[^\n.。]{0,8}(?:제기하지\s*않|포기|하지\s*않는다)/g,
+      why: '분쟁이 생겼을 때 권리를 주장하지 않겠다는 문구입니다. 계약서에 넣어도 효력이 인정되기 어렵지만, 협상에서 임차인을 불리하게 만듭니다.',
+      fix: '이 계약에 정하지 않은 사항은 관계 법령 및 민법에 따른다.' },
+    { id: 'renewal-waiver', sev: 'high', label: '갱신요구·재계약 포기',
+      re: /(?:재계약|갱신|계약\s*연장)[^\n.。]{0,12}(?:거절|불허|포기|하지\s*않|요구하지\s*않|안\s*한다)|(?:갱신\s*요구|재계약\s*요구)[^\n.。]{0,8}포기/g,
+      why: '주택임대차보호법은 일정 요건을 갖춘 임차인에게 계약갱신요구권을 줍니다. 이를 미리 포기시키는 특약은 갱신 협상에서 불리합니다.',
+      fix: '계약 갱신은 주택임대차보호법에 따르며, 임차인은 관계 법령이 정한 요건에 따라 갱신을 요구할 수 있다.' },
+    { id: 'rent-raise', sev: 'mid', label: '임대료 일방 인상',
+      re: /(?:월세|임대료|차임)[^\n.。]{0,10}(?:매년|매\s*\d+\s*개월|갱신\s*시|매\s*달)[^\n.。]{0,14}(?:인상|증액)|(?:월세|임대료)[^\n.。]{0,8}(?:인상|증액)[^\n.。]{0,10}(?:임대인|집주인)[^\n.。]{0,6}(?:정한다|결정)/g,
+      why: '임대인이 정하는 대로 임대료를 올릴 수 있다면 주거비 인상이 통제되지 않습니다.',
+      fix: '계약 갱신 시 임대료 인상은 주택임대차보호법 등 관계 법령이 정한 범위를 넘지 않으며, 인상하려면 만료 전 협의에 따른다.' },
+    { id: 'management-fee', sev: 'mid', label: '관리비 임의 부과·인상',
+      re: /관리비[^\n.。]{0,16}(?:임대인|집주인)[^\n.。]{0,16}(?:정한다|결정한다|부과|청구|인상|별도\s*통지)|관리비[^\n.。]{0,10}(?:변동|인상)[^\n.。]{0,8}(?:수\s*있다|될\s*수\s*있다)/g,
+      why: '관리비 항목·금액이 계약서에 없거나 임대인이 임의로 올릴 수 있다면, 매달 내는 돈이 예측되지 않습니다.',
+      fix: '관리비 항목과 금액은 별지에 명시하며, 변경할 때는 30일 전에 서면으로 통지하고 임차인의 동의를 받는다.' },
+    { id: 'late-return', sev: 'mid', label: '보증금 반환 지연',
+      re: /보증금[^\n.。]{0,15}(?:\d+\s*일|\d+\s*개월|한\s*달|두\s*달|1개월|2개월|3개월)[^\n.。]{0,8}(?:이내|후|뒤)[^\n.。]{0,8}반환/g,
+      why: '보증금 반환을 몇 주~몇 달 뒤로 미루는 특약은, 다음 집 보증금을 바로 넣어야 하는 임차인에게 부담이 됩니다.',
+      fix: '보증금은 계약 만료일 또는 목적물 인도일에 반환한다. 지체되는 경우 지연손해금을 가산한다.' },
+    { id: 'prepaid-rent', sev: 'mid', label: '월세 장기 선납',
+      re: /(?:월세|임대료)[^\n.。]{0,10}(?:선납|선불|선지급|반기|6개월|1년|일괄)/g,
+      why: '월세를 길게 선납하는 조건은 중도에 계약이 깨질 때 돌려받기 어려워집니다.',
+      fix: '월세는 매월 약정일에 지급한다.' },
+    { id: 'return-deduction', sev: 'mid', label: '보증금에서 원상복구비 공제',
+      re: /보증금[^\n.。]{0,12}(?:원상복구|수리비|청소비)[^\n.。]{0,8}(?:공제|차감)/g,
+      why: '공제 기준이 없으면 퇴거할 때 임대인이 임의로 비용을 빼고 돌려줄 수 있습니다.',
+      fix: '원상복구 비용은 임차인의 고의·과실로 인한 손해에 한해, 견적 등 객관적 근거를 제시한 후 정산한다.' },
+    { id: 'special-wins', sev: 'mid', label: '특약이 법에 우선',
+      re: /특약[^\n.。]{0,12}(?:법|보호법|민법)[^\n.。]{0,8}(?:우선|우선한다|따른다)/g,
+      why: '임차인에게 불리한 특약은 관계 법령에 어긋나는 범위에서 효력이 인정되지 않을 수 있습니다. 다만 "특약 우선"이라는 문구는 협상에서 임차인을 위축시킵니다.',
+      fix: '이 계약에 정하지 않은 사항은 관계 법령 및 민법에 따른다.' }
+  ];
+
+  var SEV_NAME = { high: '위험', mid: '주의' };
+
+  var SAMPLE = [
+    '특약사항',
+    '1. 현 상태대로 인수하며, 누수·곰팡이 등 하자에 대한 책임은 임대인에게 없다.',
+    '2. 임차인은 전입신고와 확정일자를 하지 않는다.',
+    '3. 임대인은 필요 시 언제든지 본 계약을 해지할 수 있다.',
+    '4. 보증금은 신규 임차인으로부터 보증금을 받은 후 반환한다.',
+    '5. 수리·수선·보일러 교체 비용은 임차인이 부담한다.',
+    '6. 임대인은 근저당권 설정에 대한 동의를 받은 것으로 본다.',
+    '7. 관리비는 임대인이 정한 금액으로 부과하며 변경 시 별도 통지하지 않는다.',
+    '8. 월세는 매년 10% 인상한다.',
+    '9. 중도 해지 시 위약금은 잔금의 2배로 임차인이 부담한다.',
+    '10. 그 외 제반 비용은 임차인 부담으로 한다.'
+  ].join('\n');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function clauseFor(text, idx, len) {
+    var start = text.lastIndexOf('\n', idx);
+    var d1 = text.lastIndexOf('.', idx), d2 = text.lastIndexOf('。', idx);
+    start = Math.max(start, d1, d2);
+    start = start < 0 ? 0 : start + 1;
+    var ends = [];
+    [text.indexOf('\n', idx + len), text.indexOf('.', idx + len), text.indexOf('。', idx + len)].forEach(function (x) { if (x >= 0) ends.push(x); });
+    var end = ends.length ? Math.min.apply(null, ends) : text.length;
+    return text.slice(start, end).trim();
+  }
+
+  function highlight(clause, match) {
+    var e = esc(clause), m = esc(match);
+    var i = e.indexOf(m);
+    if (i < 0) return e;
+    return e.slice(0, i) + '<mark>' + m + '</mark>' + e.slice(i + m.length);
+  }
+
+  function scan() {
+    var text = $('lease-input').value || '';
+    var summary = $('lease-summary'), list = $('lease-list');
+    if (text.replace(/\s/g, '').length < 10) {
+      summary.classList.remove('show');
+      summary.innerHTML = '';
+      list.innerHTML = '<p class="lf-empty">특약사항을 붙여넣고 <b>검사하기</b>를 누르면 결과가 여기에 나옵니다. 계약서 사진을 글자로 바꾼 것이어도 괜찮습니다.</p>';
+      return;
+    }
+    var findings = [], seen = {};
+    RULES.forEach(function (rule) {
+      rule.re.lastIndex = 0;
+      var m;
+      while ((m = rule.re.exec(text)) !== null) {
+        if (!m[0].length) { rule.re.lastIndex++; continue; }
+        var cl = clauseFor(text, m.index, m[0].length);
+        var key = rule.id + '|' + cl;
+        if (seen[key]) continue;
+        seen[key] = true;
+        findings.push({ sev: rule.sev, label: rule.label, clause: cl, match: m[0], why: rule.why, fix: rule.fix, id: rule.id });
+      }
+    });
+    findings.sort(function (a, b) { return (a.sev === 'high' ? 0 : 1) - (b.sev === 'high' ? 0 : 1); });
+    var high = findings.filter(function (f) { return f.sev === 'high'; }).length;
+    var mid = findings.length - high;
+    var verdict = high > 0 ? '위험한 문장이 ' + high + '개 있습니다 — 서명 전에 고치거나 빼세요.'
+      : (mid > 0 ? '주의할 문장이 ' + mid + '개 있습니다 — 임대인과 협의해 보세요.'
+        : '이 목록의 위험 패턴은 발견되지 않았습니다.');
+
+    summary.classList.add('show');
+    summary.innerHTML = '<div class="verdict"><strong>' + esc(verdict) + '</strong><span class="lf-chip ' + (high ? 'high' : (mid ? 'mid' : 'ok')) + '">' + (high ? '위험' : (mid ? '주의' : '패턴 없음')) + '</span></div>'
+      + '<div class="counts"><span class="lf-chip high">위험 ' + high + '</span><span class="lf-chip mid">주의 ' + mid + '</span><span class="lf-chip">검사한 패턴 ' + RULES.length + '개</span></div>';
+
+    if (!findings.length) {
+      list.innerHTML = '<p class="lf-empty">아래 <a href="#checklist">계약 전 체크리스트</a>로 등기부등본·근저당·예금주 확인까지 마저 확인하세요. 이 도구는 문장만 보는 참고용입니다.</p>';
+      return;
+    }
+    var html = '';
+    findings.forEach(function (f) {
+      html += '<div class="lf-card ' + f.sev + '">'
+        + '<div class="lf-head"><span class="lf-sev">' + SEV_NAME[f.sev] + '</span><span class="lf-label">' + esc(f.label) + '</span></div>'
+        + '<div class="lf-clause">' + highlight(f.clause, f.match) + '</div>'
+        + '<p class="lf-why"><b>왜 위험한가:</b> ' + esc(f.why) + '</p>'
+        + '<div class="lf-fix"><div class="lf-fix-head"><span>이렇게 바꿔 보세요</span><button class="lf-copy" type="button" data-fix="' + esc(f.fix) + '">대안 문구 복사</button></div><p>' + esc(f.fix) + '</p></div>'
+        + '</div>';
+    });
+    list.innerHTML = html;
+  }
+
+  $('lease-scan').addEventListener('click', scan);
+  $('lease-input').addEventListener('input', function () { clearTimeout(window.__lfT); window.__lfT = setTimeout(scan, 400); });
+  $('lease-sample').addEventListener('click', function () { $('lease-input').value = SAMPLE; scan(); $('lease-input').focus(); });
+  $('lease-clear').addEventListener('click', function () { $('lease-input').value = ''; scan(); });
+  $('lease-print').addEventListener('click', function () { window.print(); });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lf-copy') : null;
+    if (!btn) return;
+    var text = btn.getAttribute('data-fix') || '';
+    function done() { var old = btn.textContent; btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = old; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  });
+
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  scan();
+
+})();
+</script>
+</body>
+</html>
